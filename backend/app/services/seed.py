@@ -98,12 +98,12 @@ SEED_PROJECTS: tuple[dict[str, object], ...] = (
             "reconciliation.\n\n"
             "Built role-based dashboards for Admin, Teacher, Student, and Parent "
             "accounts; implemented PHP/MySQL and AJAX workflows for attendance, results, "
-            "study materials, notices, and fee management; and integrated Razorpay "
-            "payment references into the fee module for online transaction tracking."
+            "study materials, notices, and fee management; and added an attendance archive "
+            "to keep the live attendance table bounded."
         ),
         "category": "erp",
         "visibility": "public",
-        "stack": ["PHP", "MySQL", "AJAX", "JavaScript", "Razorpay"],
+        "stack": ["PHP", "MySQL", "AJAX", "JavaScript", "Tailwind CSS"],
         "repo_url": "https://github.com/codeb8624-hash/SVM-school-management-system",
         "demo_url": None,
         "featured": True,

@@ -6,9 +6,9 @@
 
 A neo-brutalist editorial ledger for an engineer: warm paper, exposed structural rules, tight display type, and hard offset shadows. The page should feel like a well-kept technical dossier rather than a SaaS landing page — precise, candid, and confident, with visible evidence of the systems behind the résumé.
 
-- **Density: 4 / 10 — Daily App Balanced.** Generous section spacing and readable line lengths, but information-rich project cards and a technical spec panel.
-- **Variance: 8 / 10 — Offset Asymmetric.** A 12-column editorial grid, an 8/4 hero, an asymmetric 5/4/3 metric row, and a 2×2 project ledger. No centered hero and no three-equal-card feature row.
-- **Motion: 5 / 10 — Fluid CSS, Restrained.** One-time entrance reveals, tactile hover shifts, and a single continuous ticker with an explicit pause control. Motion supports hierarchy; it never delays reading.
+- **Density: 4 / 10 — Daily App Balanced.** Generous section spacing and readable line lengths, with information-rich project rows and a technical spec panel.
+- **Variance: 8 / 10 — Offset Asymmetric.** A 12-column editorial grid, an 8/4 hero, an asymmetric 5/4/3 metric row, and a full-width numbered project ledger. No centered hero and no three-equal-card feature row.
+- **Motion: 5 / 10 — Fluid CSS, Restrained.** One-time entrance reveals, masked title lines, and tactile hover shifts. Motion supports hierarchy; it never delays reading.
 - **Texture:** A faint 64px architectural grid on the paper background. Borders, rules, and offset shadows carry the structure — not glassmorphism, gradients, or glows.
 - **Voice:** First-person, specific, and honest. Public repositories are labeled public; private builds are labeled private case studies and route to contact instead of a dead link.
 
@@ -23,7 +23,7 @@ The result should read as “engineer’s field notebook, art-directed” — wa
 | **Charcoal Ink** | `#121212` | Primary text and structural anchor | Headlines, body copy, borders, footer, dark buttons |
 | **Muted Ash** | `#575652` | Secondary text | Metadata, captions, labels, descriptions |
 | **Hairline** | `#DCDAD2` | Low-contrast separators | Internal card rules, table dividers, input edges |
-| **Signal Vermilion** | `#E63900` | Decorative accent | Large periods, rules, marker bullets, ticker separators, card hover shadow |
+| **Signal Vermilion** | `#E63900` | Decorative accent | Large periods, rules, marker bullets, card hover shadow |
 | **Deep Vermilion** | `#C23000` | Accessible action accent | Small labels, section indices, primary buttons, link hovers, focus rings |
 | **Amber** | `#FFB27A` | Dark-surface signal | Hover and focus states inside the charcoal footer |
 | **Sage** | `#1B6B4A` | Status signal | Availability dot, “completed” credential state |
@@ -44,7 +44,7 @@ The result should read as “engineer’s field notebook, art-directed” — wa
 **Color rules:**
 
 1. `#E63900` is a display accent only. At 3.89:1 on Paper and 4.42:1 on Ink it is **not** approved for small text, body copy, or button fills.
-2. Use `#C23000` for every small text accent, primary button fill, active filter state, and focus ring on light surfaces.
+2. Use `#C23000` for every small text accent, primary button fill, active nav state, and focus ring on light surfaces.
 3. Never use pure black (`#000000`). The darkest value is Charcoal Ink `#121212`.
 4. Never introduce purple, blue-neon, or multicolor gradient accents. The palette is one warm neutral family plus signal vermilion.
 5. On charcoal surfaces, switch interactive hover/focus color to Amber `#FFB27A`; never use Deep Vermilion there.
@@ -54,7 +54,7 @@ The result should read as “engineer’s field notebook, art-directed” — wa
 
 | Role | Family | Character | Usage |
 | --- | --- | --- | --- |
-| **Display** | `Space Grotesk` | Geometric, tight, confident | `h1`–`h3`, metric numbers, modal titles |
+| **Display** | `Space Grotesk` | Geometric, tight, confident | `h1`–`h3`, metric numbers, case titles |
 | **Body** | `Plus Jakarta Sans` | Warm, readable, neutral | Paragraphs, project summaries, form copy |
 | **Technical** | `JetBrains Mono` | Precise, mechanical | Section indices, metadata, tags, buttons, timestamps, URLs |
 
@@ -73,7 +73,7 @@ The result should read as “engineer’s field notebook, art-directed” — wa
 2. Keep body measure near 60–70 characters. Hero supporting copy uses `max-w-2xl`; narrative sections use an 8-column measure.
 3. Uppercase is reserved for display headlines, technical labels, buttons, and status chips. Paragraphs stay sentence case.
 4. `Inter` is banned. Generic serifs (`Times New Roman`, `Georgia`, `Garamond`, `Palatino`) are banned. If an editorial serif is ever introduced, it must be a distinctive modern cut such as `Fraunces`, `Instrument Serif`, or `Editorial New` — never a system default.
-5. Fonts load from Google Fonts with `preconnect`; the system sans fallback must remain readable if the network fails.
+5. Fonts are self-hosted WOFF2 files from `assets/fonts/`, preloaded with `font-display: swap`; the system sans fallback must remain readable if a font fails.
 6. Never use gradient text on headlines. The vermilion period is the only decorative typographic color.
 
 ## 4. Component Stylings
@@ -90,7 +90,7 @@ The result should read as “engineer’s field notebook, art-directed” — wa
 
 - **Editorial card:** Paper fill, `1px` Ink border, `4px 4px 0` Ink shadow, `12px` radius. Hover translates `-3px, -3px` and turns the shadow Signal Vermilion `7px 7px 0`.
 - **Flat information panel:** Paper or Surface fill, `1px` Ink border, `12px` radius, no shadow. Used for timeline entries, form container, and education tiles.
-- **Project ledger:** Exactly two columns at `lg` (`2×2` grid); a single column below. No 3-equal-card row.
+- **Project ledger:** Full-width numbered rows separated by rules at every breakpoint; copy and figure split 6/6 at `lg`. No 3-equal-card row.
 - **Metric bento:** 12-column row split `5 / 4 / 3` at `lg`; stacks to two columns at `sm` and one column on mobile.
 - **Skill matrix:** Four columns only at `lg`; two at `sm`; one on mobile. These are reference tables, not marketing feature cards.
 
@@ -112,20 +112,21 @@ The result should read as “engineer’s field notebook, art-directed” — wa
 - `422` messages map to the affected fields with `aria-invalid`; `429`, timeout, and network failures use the inline status region and offer a prefilled `mailto:` draft. Never use `alert()` for form feedback.
 - When JavaScript is unavailable, hide the composer and show a direct email link instead.
 
-### Modal / Architecture Inspector
+### Project ledger
 
-- Paper panel, `2px` Ink border, `12px` radius, `8px 8px 0` Signal Vermilion shadow, `max-height: 90vh`, internal scroll.
-- A native `<dialog>` opened with `showModal()` supplies the dialog role and modal state; it is labelled by the title and described by the problem statement.
-- Focus moves to the close button, `Tab`/`Shift+Tab` are trapped, `Escape` closes, background scroll is locked, and focus returns to the opening trigger.
-- Private case studies show “Request Walkthrough” and route to `#contact` without `target="_blank"`. Public repositories show “Open Source Code on GitHub” with `target="_blank"` and `rel="noopener noreferrer"`.
-- Dynamic content is rendered with `textContent`/`createElement`, never interpolated HTML.
+- Full-width numbered rows separated by `1px` Ink rules; no card grid and no filters.
+- Each row pairs editorial copy with a figure: a reconstructed architecture diagram, a labeled module map, or a sanitized real UI frame.
+- Desktop is a 6/6 split inside a 12-column grid; alternating rows place the figure first. Below `lg`, copy and figure stack.
+- Public projects show a GitHub link only when the repository exists. Private projects show “Request walkthrough” and route to `#contact`; they never receive a repo or demo URL.
+- API data patches `data-field` hooks by slug. The static row remains visible if the request fails.
 
-### Ticker / marquee
+### Case files
 
-- Ink strip, Paper mono text, Signal Vermilion `//` separators.
-- A dedicated Pause/Play button sits outside the moving track, at least `44px` high, with `aria-pressed` and an updating label.
-- The track pauses on hover. Keyboard and touch users pause it through the dedicated button, which reflects state with `aria-pressed` and a text label. It is disabled and marked paused under `prefers-reduced-motion`.
-- No-JS fallback: the track is static and the control is hidden.
+- Dedicated pages at `work/<slug>.html` with a 10–11 section dossier and a sticky table of contents at `lg`.
+- Sections use numbered mono indexes, large display headings, and a narrow prose measure.
+- Figures carry a label bar, `Fig.` number, and a caption stating the evidence source and limitation.
+- Every case page ends with a next-case link and a walkthrough/contact path.
+- Architecture and data-model content for private work is explicitly labeled as reconstructed from documented scope, never as audited source.
 
 ### Toast and status
 
@@ -144,28 +145,27 @@ The result should read as “engineer’s field notebook, art-directed” — wa
 
 - **Canvas:** `max-width: 80rem` (`max-w-7xl`), centered, with `16px` mobile / `24px` tablet / `32px` desktop gutters.
 - **Grid:** CSS Grid with a 12-column desktop system. Flexbox is used only for inline groups and rows, never percentage math.
-- **Hero:** Asymmetric 8/4 split at `lg`; headline and action copy on the left, a bordered profile/spec card on the right. Single column below `lg`.
+- **Hero:** Asymmetric 8/4 split at `lg`; headline and action copy on the left, a numbered selected-work index on the right. Single column below `lg`.
 - **Sections:** Alternating Paper and Surface bands, separated by `1px` Ink rules. Section rhythm is `64px` mobile and `96px` desktop.
 - **About:** 4-column heading / 8-column narrative at `lg`; metric bento `5 / 4 / 3`.
-- **Work:** Header and filter group share a row on desktop; project grid is `2×2` at `lg`.
+- **Work:** Section intro at 4/8, then a full-width ledger of four project rows; each row is a 6/6 copy/figure split at `lg`.
 - **Experience:** 4-column heading / 8-column timeline at `lg`; education and certification split 2-up at `sm`.
 - **Contact:** 6/6 split at `lg`; direct contact chips on the left, framed composer on the right.
 - **Anchor navigation:** Sections use `scroll-margin-top: 5rem` so in-page links clear the 65px sticky header. `#contact` is a programmatic focus target (`tabindex="-1"`, labelled by its heading), so walkthrough CTAs land with focus in the contact section.
 - **Footer:** Ink band with Paper mono text, three 44px social/action targets.
 - **Responsive contract:** Verified zero horizontal overflow at `320`, `360`, `375`, `390`, `768`, `1024`, and `1440px`. All multi-column layouts collapse to one column below `768px`, except intentional two-up chips and education tiles.
-- **Print:** All reveal states are forced visible, transitions and animations stop, the header becomes static, and interactive-only chrome (toast, ticker control, skip link, mobile menu) is hidden.
-- **No-JS:** Content is visible by default because hidden reveal states are gated behind `.js`. The compiled stylesheet carries the full layout; the mobile nav opens statically, the ticker stops, filter/modal controls are hidden, and the contact composer is replaced by a direct email link.
+- **Print:** All reveal states are forced visible, transitions and animations stop, the header becomes static, the case sidebar is hidden, and interactive-only chrome (toast, skip link, mobile menu) is hidden.
+- **No-JS:** Content is visible by default because hidden reveal states are gated behind `.js`. The compiled stylesheet carries the full layout; the mobile nav links display statically, and the contact composer is replaced by a direct email link.
 
 ## 6. Motion & Interaction
 
-- **Easing:** `cubic-bezier(0.16, 1, 0.3, 1)` for entrances and hover shifts. No linear easing except the continuous ticker.
+- **Easing:** `cubic-bezier(0.16, 1, 0.3, 1)` for entrances and hover shifts. No linear easing.
 - **Entrance reveal:** `.reveal-up` moves `28px` up and fades from `0` to `1` over `0.75s`; stagger delays are `100 / 200 / 300 / 400ms`.
 - **Hero line reveal:** masked lines slide from `translateY(105%)` to `0` over `0.85s`, with `80 / 200 / 320ms` delays. The mask prevents ascender/descender clipping.
 - **Hover:** cards and buttons translate by `-2px` or `-3px`; the offset shadow deepens. No scale-up, no glow, no rotation.
-- **Ticker:** `32s` linear infinite loop, `translateX(0)` → `translateX(-50%)` on a duplicated track. Pause on hover and via the explicit button; keyboard and touch users use the button.
 - **Performance:** animate only `transform` and `opacity` for movement. Color transitions are allowed for hover/focus feedback. Never animate `top`, `left`, `width`, or `height` for motion. The background grid is a static CSS image, not a filter or animated canvas.
-- **Reduced motion:** `prefers-reduced-motion: reduce` sets scroll behavior to auto, disables the ticker and pulsing dot, collapses all transition/animation durations, and forces reveals visible. The ticker button is disabled and labelled as paused by system preference.
-- **Keyboard parity:** every mouse interaction has a keyboard path. Modal focus is trapped and restored; the ticker has a real button; the mobile drawer closes on `Escape`.
+- **Reduced motion:** `prefers-reduced-motion: reduce` sets scroll behavior to auto, disables the pulsing dot and repeated motion, collapses all transition/animation durations, and forces reveals visible.
+- **Keyboard parity:** every mouse interaction has a keyboard path. The mobile drawer closes on `Escape` and returns focus to its button; the code block is focusable so it can be scrolled with the keyboard.
 - **No custom cursor.** Native cursor affordances only.
 
 ## 7. Anti-Patterns (Banned)
@@ -178,7 +178,7 @@ The result should read as “engineer’s field notebook, art-directed” — wa
 - No decorative gradient meshes, aurora backgrounds, or gradient text. The architectural grid is the only background treatment.
 - No glassmorphism, frosted panels, or translucent cards beyond the header’s functional `backdrop-blur`.
 - No centered hero at desktop; keep the asymmetric 8/4 composition.
-- No 3-equal-card feature rows. Use the 2×2 ledger, asymmetric bento, or divider-based lists.
+- No 3-equal-card feature rows. Use the numbered ledger, asymmetric bento, or divider-based lists.
 - No overlapping text and images; every element gets its own spatial zone.
 - No custom mouse cursors, cursor trails, or magnetic cursor effects.
 - No oversized rounded pills for primary actions; `6px` radius is the default for buttons and fields.
@@ -199,7 +199,7 @@ The result should read as “engineer’s field notebook, art-directed” — wa
 - No animation of layout properties (`top`, `left`, `width`, `height`) for visual movement.
 - No hover-only affordances that hide essential information.
 - No `alert()` for feedback; use the status toast.
-- No modal that leaves background content focusable, scrollable, or unlabeled.
+- No oversized modal that hides essential case-study content from direct links or search.
 
 ### Content integrity
 
@@ -207,7 +207,7 @@ The result should read as “engineer’s field notebook, art-directed” — wa
 - Never claim “production,” “verified,” file-count, table-count, or deployment facts that cannot be evidenced.
 - Private work uses the “Private Case Study” badge and “Request Walkthrough” CTA to `#contact`.
 - Public work links only to the verified repositories.
-- API-loaded project cards use the same ledger, badge, stack-pill, and CTA rules as the fallback cards. The fallback copy must stay aligned with the backend seed, and API failures must never blank the ledger or invent links.
+- API-loaded project rows use the same ledger, badge, stack, and CTA rules as the fallback rows. The fallback copy must stay aligned with the backend seed, and API failures must never blank the ledger or invent links.
 - An unconfigured static deployment must not call `/api/v1` or surface API errors. It uses the built-in cards and the email composer without console noise; same-origin API hosting is enabled explicitly.
 - No placeholder names, fake companies, dead Unsplash links, or filler copy such as “Scroll to explore.”
 - No AI copywriting clichés: “Elevate,” “Seamless,” “Unleash,” “Next-Gen,” “Revolutionize.”

@@ -1,76 +1,78 @@
 # Yug Sathavara — Portfolio Website
 
-A single-page editorial portfolio for a junior full-stack developer, built with semantic HTML5, locally compiled Tailwind CSS, and vanilla JavaScript. The visual system is documented in [`DESIGN.md`](DESIGN.md).
+An editorial, project-first portfolio for a full-stack developer, built with semantic HTML5, locally compiled Tailwind CSS, locally hosted fonts, and vanilla JavaScript. The visual system is documented in [`DESIGN.md`](DESIGN.md).
 
-**Live URL:** https://yug-sathavara-portfolio-v2.vercel.app/
+The site is API-aware but fully usable as a static deployment. Project case files live on dedicated pages, not in a modal.
 
 ## Repository contents
 
-| File | Purpose |
+| Path | Purpose |
 | --- | --- |
-| `index.html` | Complete page: content, metadata, styles, interactions, and progressive enhancement |
+| `index.html` | Home page: hero, selected-work ledger, engineering, about/experience, toolkit, contact |
+| `work/` | Four case files: Summra AI, SVM, GCET, and Hariom Machinery ERP |
+| `resume.html` | Print-ready résumé page with print and PDF download actions |
+| `404.html` | Static not-found page |
 | `styles.css` | Generated Tailwind build; committed so deployment needs no build step |
-| `tailwind.input.css` | Tailwind source entry (`@tailwind base/components/utilities`) |
-| `tailwind.config.js` | Design tokens, font stacks, and content scan path |
+| `tailwind.input.css` | Tailwind source: tokens, components, case-study and resume styles |
+| `tailwind.config.js` | Design tokens, font stacks, and content scan paths |
+| `site.js` | Shared nav, reveal, copy, toast, year, local-time, and active-nav behavior |
+| `case-study.js` | Case-page table-of-contents scrollspy |
+| `assets/fonts/` | Self-hosted latin WOFF2 variable fonts |
+| `assets/projects/` | Sanitized SVM admin-panel frame from the public showcase video |
+| `assets/resume/` | Generated one-page résumé PDF |
 | `og-image.png` | 1200×630 social preview card |
-| `robots.txt` | Crawler allow-list |
-| `DESIGN.md` | Canonical visual system, component rules, motion, and banned patterns |
+| `robots.txt`, `sitemap.xml` | Crawler metadata |
 | `backend/` | FastAPI API, database models, auth/RBAC, telemetry, audit trail, and tests |
-| `doc/` | Product, technical, and agent specifications |
-
-The repository contains the API-aware portfolio frontend and the FastAPI backend in [`backend/`](backend/README.md). API access is opt-in through `window.PORTFOLIO_API_BASE`. When configured and reachable, the frontend loads project data from `/api/v1/projects`, submits inquiries to `/api/v1/inquiries`, and records one privacy-safe view per project. Without a configured API, it makes no API request: the built-in project cards and a prefilled `mailto:` draft keep the static deployment usable and console-clean. The backend has not been deployed.
+| `doc/` | Product, technical, redesign, and agent specifications |
 
 ## Features
 
-- **Editorial systems layout:** asymmetric 12-column hero, 5/4/3 metric bento, 2×2 project ledger, and a four-column technical matrix.
-- **Live project data (opt-in):** when `window.PORTFOLIO_API_BASE` is configured, `GET /api/v1/projects` replaces the ledger with validated, safely rendered cards; the static cards remain the no-JS and offline fallback.
-- **Project filtering:** race-free category and repository-visibility filters with `role="group"`, `aria-pressed`, and an active state that keeps its contrast on hover.
-- **Architecture inspector:** accessible modal with focus trapping, `Escape` dismissal, scroll lock, focus restoration, inert background content, and safe DOM rendering.
-- **Inquiry dispatch (opt-in):** with an API base configured, the composer posts `name`, `email`, and `message` as JSON, shows loading/double-submit protection, explains `422` field errors, honors `429`/`Retry-After`, and offers a prefilled email draft if the API is unreachable. Without an API base, the composer prepares the email draft directly.
-- **Honest project actions:** public repositories open on GitHub; private case studies route to `#contact` as “Request Walkthrough,” landing focus in the contact section.
-- **Clipboard feedback:** copy buttons report success only after a resolved write; failures return a manual-copy message.
-- **Mobile navigation:** absolute overlay drawer with `aria-expanded`, accurate labels, outside-click close, `Escape` close, and a header that does not grow.
-- **Motion with control:** reveal-on-scroll, tactile button/card shifts, and a ticker with a dedicated Pause/Play button.
-- **Resilience:** content remains visible with JavaScript disabled, when the API is not configured or unreachable, and in print; non-functional filter/modal controls are hidden, and reduced-motion preferences stop continuous motion.
-- **Accessibility:** skip link, strong `:focus-visible` rings, 44px targets, AA contrast for small text and controls, labelled form fields, and status live regions.
-- **Metadata:** canonical URL, description, Open Graph/Twitter cards, theme color, inline SVG favicon, and JSON-LD `Person` schema.
+- **Editorial systems layout:** oversized masked hero type, a numbered project ledger, hard rules, a 64px grid, and ink-panel diagrams.
+- **Four durable case files:** each covers overview, problem, solution, features, architecture, decisions, data model, challenges, testing, and future work. Every page states its evidence level.
+- **Truthful project actions:** Summra AI and SVM link to their public repositories; GCET and Hariom are private case studies that offer a walkthrough request instead of a fake repo or demo.
+- **Engineering section:** backend/API, database, auth/security, retrieval, and testing notes with a real FastAPI endpoint excerpt.
+- **Live project data (opt-in):** when `window.PORTFOLIO_API_BASE` is configured, `GET /api/v1/projects` patches curated rows by slug. The static rows remain the no-JS and offline fallback.
+- **Inquiry dispatch (opt-in):** with an API base configured, the composer posts `name`, `email`, and `message` as JSON, prevents double submits, maps `422` field errors, honors `429`/`Retry-After`, and falls back to a prefilled email draft. Without an API base it prepares the email draft directly.
+- **Résumé:** `resume.html` prints to one A4 page and links to a generated PDF built from verified facts.
+- **Mobile navigation:** disclosure drawer with `aria-expanded`, accurate labels, outside-click and `Escape` close, and focus return.
+- **Motion with control:** masked hero lines, one-time reveals, tactile hovers; reduced-motion users get static content.
+- **Resilience:** content remains visible with JavaScript disabled, when the API is not configured or unreachable, and in print.
+- **Accessibility:** skip link, visible focus rings, 44px targets, AA contrast, labelled fields, status live regions, and a focusable code block.
+- **Performance:** self-hosted variable fonts, no third-party font requests, CLS 0, and no horizontal overflow from 320–1440px.
+- **Metadata:** canonical URLs, descriptions, Open Graph/Twitter cards, JSON-LD `Person` schema, sitemap, and robots rules.
 
 ## Backend API
 
 The [`backend/`](backend/README.md) service provides:
 
-- Health, filtered project listing, and stable project slugs.
+- Health, project listing, and stable project slugs.
 - Validated, rate-limited inquiry intake with an admin-only inbox.
 - JWT access tokens, `HttpOnly` refresh cookies, admin RBAC, and audit logs.
 - Privacy-safe daily project-view telemetry using keyed visitor hashes.
 - XAMPP MariaDB/MySQL persistence on port `3307` via PyMySQL, with SQLite fallback for isolated tests.
 - Security headers, explicit CORS, sanitized validation errors, and adversarial pytest coverage.
+- The backend has not been deployed. There are no live project demo URLs.
 
-Run `python -m pytest -v` from `backend/` to execute the current **72-test** suite. The frontend integration was verified separately in Chromium: the live API path, category/visibility filters, modal telemetry, inquiry submission, fallback, `422`, `429`, network failure, no-JS, print, links/labels, in-flight filter races, focus preservation, and double-submit protection all passed. A static-only run also confirmed zero API requests, zero console/page errors, and the email-composer fallback. See [Quality checks](#quality-checks).
+Run `python -m pytest -q` from `backend/`. The current suite collects **72 tests** (71 passed, 1 optional MySQL integration test skipped when XAMPP is unavailable).
 
 ## Editing content
 
-### Project cards
+### Project rows
 
-The backend is the source of truth when it is configured and reachable. The four `<article class="project-card">` blocks inside `#projectsGrid` in `index.html` are the no-JS/offline fallback and are also the visual reference for dynamically loaded cards. Each fallback card carries `data-category`, `data-visibility`, and `data-slug` for filtering and modal lookup:
+The four `<article data-project-row>` blocks inside `.ledger` in `index.html` are the static source of truth and the no-JS/offline fallback. Each row carries `data-slug` and `data-field` hooks for the API patch. Keep row copy, case-study pages, and `backend/app/services/seed.py` aligned.
 
-- `web` — GCET Event Management System
-- `ai` — Summra AI
-- `erp web` — SVM School Management System
-- `erp` — Hariom Machinery ERP
+- `summra-ai` — public; Kotlin/Compose/Room, FastAPI, ChromaDB, OpenRouter.
+- `svm-school-management-system` — public; PHP/MySQL/AJAX, four roles, Tailwind CSS.
+- `gcet-event-management-system` — private case study; documented workflow reconstructed, no repo or demo.
+- `hariom-machinery-erp` — private client work; documented module scope, no repo or demo.
 
-The “All” count updates from the API response; keep the fallback count and the “04 Selected Systems” copy in the hero, metric bento, and footer aligned when the seeded project set changes.
+If the seeded project set changes, update the ledger count, the hero index, `sitemap.xml`, and the footer's “04 case files” copy.
 
-### Architecture modal
+### Case files
 
-Update the `projectDetails` object in the script near the bottom of `index.html` for curated copy. API projects are merged by slug and reuse this content; unknown slugs derive modal content from the API fields. Keep this data aligned with the backend seed and the visible card copy. Private entries must use:
+Case pages live in `work/` and share `styles.css`, `site.js`, and `case-study.js`. They use root-relative paths to return to the home page (`../index.html#work`) and the résumé (`../resume.html`).
 
-```js
-repoUrl: '#contact',
-private: true
-```
-
-Public entries must use a verified repository URL and `private: false`. The modal switches its CTA label, target, and `rel` attributes automatically.
+Do not add a repository, demo, screenshot, metric, or customer claim that is not evidenced. GCET and Hariom diagrams are explicitly labeled as reconstructed from documented scope, not audited source.
 
 ### API connection
 
@@ -86,41 +88,44 @@ For an API served from the same origin, use:
 <script>window.PORTFOLIO_API_BASE = '/api/v1';</script>
 ```
 
-The value may be an origin or an API path. A bare origin gets `/api/v1` appended, an `/api` ending gets `/v1`, and an explicit `/api/v1` path is preserved. Root-relative (`/api/v1`), `http:`, and `https:` values are accepted; empty, malformed, protocol-relative, query-bearing, and hash-bearing values disable API access. Requests time out after 8 seconds. Project failures keep the static cards; inquiry failures surface a status message and a prefilled email link.
+The value may be an origin or an API path. A bare origin gets `/api/v1` appended, an `/api` ending gets `/v1`, and an explicit `/api/v1` path is preserved. Root-relative (`/api/v1`), `http:`, and `https:` values are accepted; empty, malformed, protocol-relative, query-bearing, and hash-bearing values disable API access. Project requests time out after 8 seconds. Project failures keep the static ledger; inquiry failures surface a status message and a prefilled email link.
 
 ### Contact details
 
-Update the email and phone in all of these places:
+Update the email in all of these places:
 
-- Contact chip buttons and `mailto:`/`tel:` links
-- Footer email link
+- Contact section and `mailto:` links
+- Footer links
 - `CONTACT_EMAIL` and `buildMailtoUrl()` in the inline script
 - JSON-LD `email` field
-- Metadata/descriptions if they mention contact details
+- `resume.html` header and PDF regeneration
 
-### Metadata before deployment
+The LinkedIn profile URL is still pending confirmation and is intentionally omitted rather than guessed.
 
-If the domain differs from `yug-sathavara-portfolio-v2.vercel.app`, update:
+### Metadata and deployment
 
-- `<link rel="canonical">`
-- `og:url`, `og:image`, `twitter:image`
-- JSON-LD `url`
+The canonical metadata targets `https://yug-sathavara-portfolio-v2.vercel.app/`. If the final domain differs, update:
 
-The social image must stay at the repository root as `og-image.png` (1200×630).
+- `<link rel="canonical">` and `og:url` in every HTML page
+- `og:image` and `twitter:image` absolute URLs
+- JSON-LD `url` on the home page
+- `sitemap.xml` and `robots.txt`
+- `README.md` deployment notes
+
+The repository has no configured Git remote and deployment could not be verified from this environment. Treat the target URL as pending until the site responds.
 
 ## Design tokens
 
 The source of truth is [`DESIGN.md`](DESIGN.md). The implementation uses:
 
 - Tailwind color tokens: `paper`, `surface`, `ink`, `ash`, `hairline`, `vermilion`, `vermilionDark`, `amber`, `sage`
-- Inline component CSS in `index.html` uses the same literal hex values for cards, buttons, the skip link, focus rings, and the ticker
-- Fonts: Space Grotesk (display), Plus Jakarta Sans (body), JetBrains Mono (technical)
-
-`#C23000` is the accessible small-text/button accent. `#E63900` is reserved for large or decorative accents. Do not use pure black; the darkest value is `#121212`.
+- Fonts: Space Grotesk (display), Plus Jakarta Sans (body), JetBrains Mono (technical), self-hosted from `assets/fonts/`
+- `#C23000` for accessible small-text/button accents; `#E63900` for large or decorative accents
+- `#121212` as the darkest value; no pure black
 
 ## Local preview
 
-The frontend works alone, using its static project cards and the email fallback:
+The frontend works alone, using its static ledger and the email fallback:
 
 ```powershell
 python -m http.server 8123 --bind 127.0.0.1
@@ -162,52 +167,39 @@ The site is fully static. Deploy the repository root with any static host:
 - **Vercel / Netlify:** no build command; publish the repository root.
 - **GitHub Pages:** publish the root branch/folder.
 
-Required deploy files:
+Required deploy files include `index.html`, `work/`, `resume.html`, `404.html`, `styles.css`, `site.js`, `case-study.js`, `assets/`, `og-image.png`, `robots.txt`, and `sitemap.xml`.
 
-```text
-index.html
-styles.css
-og-image.png
-robots.txt
-```
-
-Keep `tailwind.config.js` and `tailwind.input.css` in the repository for future style rebuilds. External requests are limited to Google Fonts; if fonts fail, the system sans/mono fallbacks remain readable.
-
-The static site still renders without the backend and makes no API request until one is configured. For a same-origin API, set `window.PORTFOLIO_API_BASE = '/api/v1'` before the main script; for a split deployment, set the full API origin and add the site origin to the backend's `CORS_ORIGINS`. The FastAPI service is a separate deployable and remains undeployed; see [`backend/README.md`](backend/README.md) for its environment, database, and production requirements.
+All fonts are local; there are no third-party font requests. The static site renders without the backend and makes no API request until one is configured. For a split deployment, set the full API origin and add the site origin to the backend's `CORS_ORIGINS`. The FastAPI service remains a separate, undeployed deployable.
 
 ## Quality checks
 
-```powershell
-npx --yes html-validate index.html
+Current verification:
+
+```text
+html-validate         7 pages, 0 errors
+axe-core              home + 4 case files + résumé + 404, desktop & mobile, 0 violations
+Chromium integration  11/11 checks
+Responsive            320 / 390 / 768 / 1024 / 1440, 0 horizontal overflow
+Lighthouse (mobile)   Performance 98, Accessibility 100, Best Practices 100, SEO 100
+CLS                   0
+Backend               pytest 72 collected (71 passed, 1 skipped)
+PDF                   1 page, selectable text, verified content
 ```
 
-Automated Chromium integration checks used for this build (12/12 passed):
-
-- Live API render: 4 validated projects, correct public/private badges, truthful GitHub vs. “Request Walkthrough” actions.
-- Category and visibility filters, including filters selected while the project request is still in flight.
-- Modal data merge and exactly one `POST /api/v1/telemetry/view` per project per page load.
-- Inquiry `201` receipt, form reset, and preserved values after failure.
-- Project API `503` fallback to static cards.
-- Inquiry `422` field highlighting, `429` with `Retry-After` cooldown, and network-failure `mailto:` fallback.
-- No-JS and print layouts: static cards remain visible; filters, inspect controls, and the JS composer are hidden.
-- No broken internal anchors, correct labels/autocomplete/status regions, zero page errors, and zero console errors on the live path.
-
-Additional race checks (5/5 passed) covered API-base normalization, in-flight filter state, double-submit prevention, keyboard-focus preservation across the API render, and active-filter hover contrast. A static-only browser check (2/2 passed) confirmed no `/api/v1` request, zero console/page errors and failed requests, the built-in project fallback, and the email-composer path.
-
-Earlier responsive/motion/copy checks are unchanged: no horizontal overflow from 320–1440px, 44px targets, ticker Pause/Play and reduced-motion behavior, and accurate clipboard feedback.
-
-Lighthouse reference runs (mobile, static fallback): Performance 95–97, Accessibility 100, Best Practices 100, SEO 100, with zero console errors.
+The Chromium suite covers live API patch, case navigation and telemetry, inquiry `201`, `422`, `429`, network failure, project `503` fallback, the no-API static path, no-JS behavior, case-file structure, and the résumé/mobile-nav checks. The Playwright scripts live outside the repository under the local QA workspace.
 
 ## Content integrity
 
 - Public repositories: [Summra-AI](https://github.com/codeb8624-hash/Summra-AI) and [SVM-school-management-system](https://github.com/codeb8624-hash/SVM-school-management-system).
 - GCET and Hariom are private case studies. Do not invent public URLs or live demos for them.
-- Do not add unverified production, deployment, file-count, table-count, or “verified” claims.
-- Keep project descriptions aligned with what the repositories and case-study walkthroughs can actually demonstrate.
+- Do not claim automated tests, production uptime, customers, certifications, or metrics that cannot be shown.
+- Keep project descriptions aligned with what the repositories and case files can actually demonstrate.
+- Summra has no supplied app screenshot; its lead figure is a labeled architecture reconstruction.
+- The SVM image is a sanitized crop of a generic admin panel from the public showcase video; no school branding or personal data is visible.
 
 ## Contact
 
 - Email: kadiyayug3110@gmail.com
-- Phone: +91 95861 70176
 - GitHub: https://github.com/codeb8624-hash
 - Location: Anand, Gujarat, India
+- LinkedIn: pending verified URL

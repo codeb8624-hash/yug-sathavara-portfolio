@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hariom Machinery ERP — Case File | Yug Sathavara</title>
+  <meta name="description"
+    content="Case study of Hariom Machinery ERP: a private client system for machinery inventory, stock movement, supplier and client records, orders, quotation-to-invoice billing, and operational reporting.">
+  <meta name="author" content="Yug Sathavara">
+  <meta name="theme-color" content="#F6F5F0">
+  <link rel="canonical" href="https://yug-sathavara-portfolio-v2.vercel.app/work/hariom-machinery-erp.html">
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121212'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='28' font-weight='700' fill='%23F6F5F0' text-anchor='middle'%3EYS%3C/text%3E%3C/svg%3E">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Yug Sathavara — Portfolio">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:title" content="Hariom Machinery ERP — Case File">
+  <meta property="og:description"
+    content="A private client ERP for machinery inventory, stock movement, orders, billing, and operational reporting.">
+  <meta property="og:url" content="https://yug-sathavara-portfolio-v2.vercel.app/work/hariom-machinery-erp.html">
+  <meta property="og:image" content="https://yug-sathavara-portfolio-v2.vercel.app/og-image.png">
+
+  <script>document.documentElement.classList.add('js');</script>
+
+  <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../site.js" defer></script>
+  <script src="../case-study.js" defer></script>
+</head>
+
+<body class="antialiased bg-paper text-ink selection:bg-vermilion selection:text-paper">
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div id="toastNotification" class="toast" role="status" aria-live="polite" aria-atomic="true">
+    <div
+      class="bg-ink text-paper border border-ink px-5 py-3.5 rounded-lg shadow-[4px_4px_0px_#E63900] flex items-center gap-3 font-mono text-xs sm:text-sm">
+      <span class="w-2.5 h-2.5 rounded-full bg-sage inline-block" aria-hidden="true"></span>
+      <span id="toastMessage"></span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="shell site-header__inner">
+      <a href="../index.html" class="wordmark" aria-label="YS, Yug Sathavara — home">
+        <span class="wordmark__mark" aria-hidden="true">YS</span>
+        <span class="hidden sm:flex flex-col">
+          <span class="wordmark__name">YUG SATHAVARA</span>
+          <span class="wordmark__meta">FULL-STACK / ANAND, IN</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-4 lg:gap-6">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="../index.html#work" class="nav-link" aria-current="location">Work</a>
+        <a href="../index.html#engineering" class="nav-link">Engineering</a>
+        <a href="../index.html#about" class="nav-link">About</a>
+        <a href="../index.html#contact" class="nav-link">Contact</a>
+        <a href="../resume.html" class="btn-secondary ml-1 !min-h-[2.5rem] !px-3 !py-1.5 !text-[10px]">
+          Résumé
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"
+            aria-hidden="true">
+            <path stroke-linecap="square" d="M7 17L17 7M7 7h10v10" />
+          </svg>
+        </a>
+      </nav>
+
+      <button type="button" id="mobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false"
+        aria-controls="mobileMenuDrawer"
+        class="md:hidden p-2.5 min-w-[44px] min-h-[44px] border border-ink rounded-md bg-paper hover:bg-surface active:scale-95 transition inline-flex items-center justify-center">
+        <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+          aria-hidden="true">
+          <path stroke-linecap="square" stroke-linejoin="miter" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="menuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2"
+          viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="square" stroke-linejoin="miter" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobileMenuDrawer"
+      class="hidden md:hidden absolute top-full left-0 right-0 border-t border-ink bg-paper px-5 py-4 shadow-[0_6px_0_#121212] max-h-[calc(100dvh-4rem)] overflow-y-auto">
+      <nav aria-label="Mobile primary" class="grid">
+        <a href="../index.html" class="mobile-nav-link">Home</a>
+        <a href="../index.html#work" class="mobile-nav-link" aria-current="location">Work</a>
+        <a href="../index.html#engineering" class="mobile-nav-link">Engineering</a>
+        <a href="../index.html#about" class="mobile-nav-link">About</a>
+        <a href="../index.html#contact" class="mobile-nav-link">Contact</a>
+        <a href="../resume.html" class="mobile-nav-link text-vermilionDark">Résumé ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="hero" aria-labelledby="case-title">
+      <div class="shell">
+        <a href="../index.html#work" class="link-muted">← All case files</a>
+
+        <div class="mt-8 max-w-5xl">
+          <p class="eyebrow">Case file 04 / Industrial ERP</p>
+          <h1 id="case-title" class="case-title mt-4">Hariom Machinery ERP.</h1>
+          <p class="case-deck">
+            A private client system for machinery inventory, stock movement, supplier and client records, orders, and
+            quotation-to-invoice billing — built around fast data entry and clear operational reporting.
+          </p>
+
+          <dl class="case-meta">
+            <div class="case-meta__item">
+              <dt class="case-meta__label">Scope</dt>
+              <dd class="case-meta__value">Client operations</dd>
+            </div>
+            <div class="case-meta__item">
+              <dt class="case-meta__label">Role</dt>
+              <dd class="case-meta__value">Builder — modules, data model, interface</dd>
+            </div>
+            <div class="case-meta__item">
+              <dt class="case-meta__label">Documented stack</dt>
+              <dd class="case-meta__value">Full-stack web · relational SQL</dd>
+            </div>
+            <div class="case-meta__item">
+              <dt class="case-meta__label">Visibility</dt>
+              <dd class="case-meta__value"><span class="badge badge--private">Private case study</span></dd>
+            </div>
+          </dl>
+        </div>
+
+        <figure class="case-lead">
+          <div class="figure-frame">
+            <div class="figure-frame__label"><span>Module map</span><span>Fig. 01 / documented scope</span></div>
+            <div class="plate plate--auto p-5 sm:p-7" role="img"
+              aria-label="Hariom Machinery ERP module map. Inventory holds spares and equipment. Stock records inward and outward movement. Master records hold suppliers and clients. Orders connect to quotations, which become invoices. Reports provide tabular operational views.">
+              <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+                <div class="node"><strong>Inventory</strong><span>spares · equipment</span></div>
+                <div class="node"><strong>Stock</strong><span>inward · outward</span></div>
+                <div class="node"><strong>Master</strong><span>suppliers · clients</span></div>
+                <div class="node"><strong>Orders</strong><span>purchase · sales</span></div>
+              </div>
+              <div class="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <div class="node"><strong>01 / Quote</strong><span>line items · pricing</span></div>
+                <div class="node"><strong>02 / Order</strong><span>confirmed requirement</span></div>
+                <div class="node"><strong>03 / Invoice</strong><span>billing record</span></div>
+              </div>
+              <div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-hairline pt-3 font-mono text-[10px] uppercase tracking-[0.1em] text-ash">
+                <span>Data entry</span>
+                <span aria-hidden="true">→</span>
+                <span>Stock ledger</span>
+                <span aria-hidden="true">→</span>
+                <span>Billing</span>
+                <span aria-hidden="true">→</span>
+                <span>Tabular reports</span>
+              </div>
+            </div>
+          </div>
+          <figcaption class="figure-caption">
+            <span>Reconstructed from the documented module scope</span>
+            <span>Source and UI are private</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="shell">
+      <div class="case-layout">
+        <div class="case-aside">
+          <nav class="toc" aria-label="On this page">
+            <p class="toc__title">Case file index</p>
+            <a href="#overview" class="toc-link"><span class="toc-link__num">01</span> Overview</a>
+            <a href="#problem" class="toc-link"><span class="toc-link__num">02</span> Problem</a>
+            <a href="#solution" class="toc-link"><span class="toc-link__num">03</span> Solution</a>
+            <a href="#features" class="toc-link"><span class="toc-link__num">04</span> Features</a>
+            <a href="#architecture" class="toc-link"><span class="toc-link__num">05</span> Architecture</a>
+            <a href="#decisions" class="toc-link"><span class="toc-link__num">06</span> Decisions</a>
+            <a href="#data" class="toc-link"><span class="toc-link__num">07</span> Data model</a>
+            <a href="#challenges" class="toc-link"><span class="toc-link__num">08</span> Challenges</a>
+            <a href="#testing" class="toc-link"><span class="toc-link__num">09</span> Testing</a>
+            <a href="#future" class="toc-link"><span class="toc-link__num">10</span> Future work</a>
+          </nav>
+          <a href="../index.html#contact" class="link-arrow mt-5">
+            Request a walkthrough
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"
+              aria-hidden="true">
+              <path stroke-linecap="square" d="M7 17L17 7M7 7h10v10" />
+            </svg>
+          </a>
+          <p class="mt-3 font-mono text-[10px] uppercase leading-relaxed tracking-[0.08em] text-ash">
+            Private client source. No public repository or live demo is claimed.
+          </p>
+        </div>
+
+        <article>
+          <section id="overview" class="case-section">
+            <span class="case-section__index">01 / Overview</span>
+            <h2>A ledger for the work that keeps a machinery business moving.</h2>
+            <div class="prose-dossier">
+              <p>
+                Hariom Machinery ERP is a private client build covering the operational core of a machinery business:
+                inventory, stock movement, supplier and client records, orders, and quotation-to-invoice billing.
+              </p>
+              <p>
+                The system is designed around daily use by operational staff. The interface prioritizes fast data entry
+                and clear tabular reporting over decorative dashboards, because the value is in accurate records and
+                quick retrieval, not in a chart.
+              </p>
+              <p class="case-note">
+                <strong>Evidence note:</strong> the source and UI are private. The documented scope covers the modules
+                above, a full-stack web implementation, and a relational SQL store. This page does not claim a specific
+                framework, schema, or deployment topology that cannot be publicly verified.
+              </p>
+            </div>
+          </section>
+
+          <section id="problem" class="case-section">
+            <span class="case-section__index">02 / Problem</span>
+            <h2>Manual ledgers drift.</h2>
+            <div class="prose-dossier">
+              <p>
+                When stock inward and outward entries live in notebooks or loose spreadsheets, the current quantity
+                becomes a matter of reconciliation rather than a fact. Supplier and client details get duplicated.
+                A quotation and its eventual invoice may not agree.
+              </p>
+              <p>
+                The cost is not only clerical. Slow lookups during a customer call, unclear stock availability, and
+                inconsistent invoice references all make the business harder to run.
+              </p>
+            </div>
+          </section>
+
+          <section id="solution" class="case-section">
+            <span class="case-section__index">03 / Solution</span>
+            <h2>One operational record, entered once.</h2>
+            <div class="prose-dossier">
+              <p>
+                The ERP connects inventory items to stock movements, parties, orders, and billing. A stock movement
+                changes the ledger; a quote can become an order and then an invoice; a report reads the same underlying
+                records instead of a separately maintained sheet.
+              </p>
+              <p>
+                The design goal is continuity: the person entering a quotation should not have to re-enter the same
+                client, item, and pricing data when the invoice is created.
+              </p>
+              <div class="schema-list mt-6">
+                <div class="schema-item"><strong>Inventory item</strong><span>spares · equipment · quantity</span></div>
+                <div class="schema-item"><strong>Stock movement</strong><span>inward / outward entry</span></div>
+                <div class="schema-item"><strong>Order</strong><span>party · items · commercial terms</span></div>
+                <div class="schema-item"><strong>Invoice</strong><span>billing record from the order</span></div>
+              </div>
+            </div>
+          </section>
+
+          <section id="features" class="case-section">
+            <span class="case-section__index">04 / Features</span>
+            <h2>What the documented scope covers.</h2>
+            <div class="prose-dossier">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-6">
+                <div class="border-t-2 border-ink pt-3">
+                  <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-vermilionDark">Inventory</p>
+                  <ul class="mt-2">
+                    <li>Machinery spares and equipment records.</li>
+                    <li>Stock inward and outward logs.</li>
+                    <li>Current quantity visibility for operational staff.</li>
+                  </ul>
+                </div>
+                <div class="border-t-2 border-ink pt-3">
+                  <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-vermilionDark">Parties</p>
+                  <ul class="mt-2">
+                    <li>Supplier records.</li>
+                    <li>Client records.</li>
+                    <li>Reusable party details across orders and billing.</li>
+                  </ul>
+                </div>
+                <div class="border-t-2 border-ink pt-3">
+                  <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-vermilionDark">Orders &amp; billing</p>
+                  <ul class="mt-2">
+                    <li>Order lifecycle.</li>
+                    <li>Quotation to invoice generation.</li>
+                    <li>Line-item pricing and billing records.</li>
+                  </ul>
+                </div>
+                <div class="border-t-2 border-ink pt-3">
+                  <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-vermilionDark">Reporting</p>
+                  <ul class="mt-2">
+                    <li>Clear tabular operational reports.</li>
+                    <li>Fast data-entry ergonomics.</li>
+                    <li>Records designed for day-to-day retrieval.</li>
+                  </ul>
+                </div>
+              </div>
+              <p class="case-note mt-6">
+                <strong>Not claimed:</strong> online payments, GST filing integration, multi-branch accounting,
+                barcode hardware, or mobile apps. None are part of the documented scope.
+              </p>
+            </div>
+          </section>
+
+          <section id="architecture" class="case-section">
+            <span class="case-section__index">05 / Architecture</span>
+            <h2>A relational core with task-shaped modules.</h2>
+            <div class="prose-dossier">
+              <p>
+                The documented implementation is a full-stack web application over a relational SQL database. The
+                modules are organized around operational tasks — inventory, stock, parties, orders, billing, and
+                reports — rather than around a generic admin dashboard.
+              </p>
+              <p>
+                The architectural center is the relationship between an item, a stock movement, an order line, and an
+                invoice line. If those records are not consistent, the reports are fiction. The module boundaries exist
+                to keep that chain clear.
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-4 gap-2 items-stretch mt-6">
+                <div class="node"><strong>Web UI</strong><span>fast entry forms</span></div>
+                <div class="node"><strong>App layer</strong><span>order + billing rules</span></div>
+                <div class="node"><strong>Relational SQL</strong><span>inventory · parties</span></div>
+                <div class="node"><strong>Reports</strong><span>tabular operational views</span></div>
+              </div>
+              <p class="case-note mt-6">
+                <strong>Evidence limit:</strong> no public source, schema, or deployment diagram exists. The stack is
+                described only at the level confirmed by the documented project scope.
+              </p>
+            </div>
+          </section>
+
+          <section id="decisions" class="case-section">
+            <span class="case-section__index">06 / Technical decisions</span>
+            <h2>Make the common task the shortest path.</h2>
+            <div class="prose-dossier">
+              <h3>Task-shaped modules</h3>
+              <p>
+                Inventory, stock entry, orders, and billing are separate working areas. Staff go to the task they need
+                rather than navigating a monolithic settings screen.
+              </p>
+              <h3>Quotation as the start of billing</h3>
+              <p>
+                Carrying a quotation into an order and then an invoice reduces re-keying and keeps the commercial
+                reference attached to the final bill.
+              </p>
+              <h3>Tabular reporting over dashboard decoration</h3>
+              <p>
+                Operational staff need to find a record, check a quantity, and reconcile an invoice. Dense, readable
+                tables are more useful than summary cards that hide the rows.
+              </p>
+              <h3>Relational consistency</h3>
+              <p>
+                Parties, items, orders, and invoices are related records rather than duplicated text. That is what makes
+                stock and billing reporting trustworthy.
+              </p>
+              <h3>Entry speed as a requirement</h3>
+              <p>
+                If recording a stock movement takes too many steps, staff will defer it and the ledger will drift. Data
+                entry speed is a system requirement, not a UI preference.
+              </p>
+            </div>
+          </section>
+
+          <section id="data" class="case-section">
+            <span class="case-section__index">07 / Data model</span>
+            <h2>The entities the modules imply.</h2>
+            <div class="prose-dossier">
+              <p>
+                The private source and schema are not public. The documented module scope implies the entity groups
+                below. They are described as operational concepts, not as verified table names or column definitions.
+              </p>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8">
+                <div class="schema-list mt-6 !grid-cols-1">
+                  <div class="schema-item"><strong>items</strong><span>spares · equipment · stock level</span></div>
+                  <div class="schema-item"><strong>stock movements</strong><span>inward · outward · date</span></div>
+                  <div class="schema-item"><strong>suppliers</strong><span>party master</span></div>
+                  <div class="schema-item"><strong>clients</strong><span>party master</span></div>
+                </div>
+                <div class="schema-list mt-6 !grid-cols-1">
+                  <div class="schema-item"><strong>orders</strong><span>party · status · lines</span></div>
+                  <div class="schema-item"><strong>quotations</strong><span>commercial offer</span></div>
+                  <div class="schema-item"><strong>invoices</strong><span>billing record · lines</span></div>
+                  <div class="schema-item"><strong>reports</strong><span>derived views, not duplicate tables</span></div>
+                </div>
+              </div>
+              <p class="case-note mt-6">
+                <strong>Evidence limit:</strong> exact keys, relationships, and constraints are private. No schema is
+                fabricated for presentation.
+              </p>
+            </div>
+          </section>
+
+          <section id="challenges" class="case-section">
+            <span class="case-section__index">08 / Challenges</span>
+            <h2>Stock, money, and trust.</h2>
+            <div class="prose-dossier">
+              <h3>Stock is a derived number</h3>
+              <p>
+                Current quantity is only as reliable as the movement history behind it. Corrections and returns need a
+                clear record, otherwise the ledger quietly diverges from physical stock.
+              </p>
+              <h3>Quotation and invoice drift</h3>
+              <p>
+                Prices, quantities, and terms can change between quote and invoice. The system has to preserve what was
+                quoted while still allowing a valid final bill.
+              </p>
+              <h3>Data entry under time pressure</h3>
+              <p>
+                Operational staff enter records while a customer is waiting. Every extra field and every slow lookup
+                increases the chance the work is postponed.
+              </p>
+              <h3>Private evidence</h3>
+              <p>
+                The system cannot be shown publicly in its real form. A redacted workflow walkthrough is the only
+                responsible way to make the work reviewable without exposing client data.
+              </p>
+            </div>
+          </section>
+
+          <section id="testing" class="case-section">
+            <span class="case-section__index">09 / Testing</span>
+            <h2>Not publicly documented.</h2>
+            <div class="prose-dossier">
+              <p>
+                There is no public test suite, test report, or reproducible demo for this private client project.
+                Verification happened during development, but it cannot be independently confirmed from the public
+                record.
+              </p>
+              <p>
+                This case file makes no claim about automated coverage, production uptime, or transaction volume. A
+                responsible next step is a documented test matrix for stock movement reconciliation, quotation-to-invoice
+                transitions, permissions, and report totals.
+              </p>
+            </div>
+          </section>
+
+          <section id="future" class="case-section">
+            <span class="case-section__index">10 / Future work</span>
+            <h2>Preserve the operational truth.</h2>
+            <div class="prose-dossier">
+              <ul>
+                <li>Publish a redacted module walkthrough with real (sanitized) screens.</li>
+                <li>Document the schema and the stock reconciliation rules.</li>
+                <li>Add automated tests for invoice totals, stock movements, and quotation conversion.</li>
+                <li>Add an audit trail for corrections and cancelled documents.</li>
+                <li>Add export and backup procedures that operations staff can run without developer help.</li>
+              </ul>
+              <p>
+                To request a private walkthrough, use the
+                <a href="../index.html#contact">contact section</a> and mention the Hariom ERP.
+              </p>
+            </div>
+          </section>
+
+          <a href="summra-ai.html" class="next-project mt-14">
+            <span>
+              <span class="next-project__label">Back to case file / 01</span>
+              <span class="next-project__title">Summra AI</span>
+            </span>
+            <span class="next-project__arrow" aria-hidden="true">→</span>
+          </a>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="border-t border-ink bg-ink text-paper py-10 mt-16">
+    <div class="shell grid grid-cols-1 md:grid-cols-12 gap-8">
+      <div class="md:col-span-5">
+        <a href="../index.html" class="inline-flex items-center gap-3">
+          <span
+            class="w-9 h-9 bg-paper text-ink font-mono font-bold text-sm flex items-center justify-center rounded-md">YS</span>
+          <span class="font-display text-sm font-bold tracking-tight">YUG SATHAVARA</span>
+        </a>
+        <p class="mt-4 max-w-[36ch] text-sm leading-relaxed text-paper/60">
+          Full-stack developer in Anand, Gujarat. Backend systems, retrieval pipelines, and operational software.
+        </p>
+      </div>
+
+      <nav aria-label="Footer" class="md:col-span-4">
+        <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-paper/60">Index</p>
+        <div class="mt-3 grid grid-cols-2 gap-x-6">
+          <a href="../index.html#work" class="inline-flex min-h-[44px] items-center font-mono text-xs uppercase tracking-wider text-paper/75 hover:text-amber">Work</a>
+          <a href="../index.html#engineering" class="inline-flex min-h-[44px] items-center font-mono text-xs uppercase tracking-wider text-paper/75 hover:text-amber">Engineering</a>
+          <a href="../index.html#about" class="inline-flex min-h-[44px] items-center font-mono text-xs uppercase tracking-wider text-paper/75 hover:text-amber">About</a>
+          <a href="../index.html#contact" class="inline-flex min-h-[44px] items-center font-mono text-xs uppercase tracking-wider text-paper/75 hover:text-amber">Contact</a>
+          <a href="../resume.html" class="inline-flex min-h-[44px] items-center font-mono text-xs uppercase tracking-wider text-paper/75 hover:text-amber">Résumé</a>
+          <a href="https://github.com/codeb8624-hash" target="_blank" rel="noopener noreferrer"
+            class="inline-flex min-h-[44px] items-center font-mono text-xs uppercase tracking-wider text-paper/75 hover:text-amber">GitHub ↗</a>
+        </div>
+      </nav>
+
+      <div class="md:col-span-3">
+        <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-paper/60">Colophon</p>
+        <p class="mt-3 text-xs leading-relaxed text-paper/60">
+          Semantic HTML, compiled Tailwind, and a FastAPI backend. Set in Space Grotesk, Plus Jakarta Sans, and
+          JetBrains Mono.
+        </p>
+        <p class="mt-4 font-mono text-[10px] uppercase tracking-wider text-paper/60">
+          © <span id="currentYear">2026</span> Yug Sathavara
+        </p>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>

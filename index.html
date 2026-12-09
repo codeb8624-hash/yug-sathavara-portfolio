@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Yug Sathavara — Full-Stack Developer &amp; Systems Builder</title>
   <meta name="description"
-    content="Portfolio of Yug Sathavara, Junior Full-Stack Developer specializing in Python, FastAPI, JavaScript, PHP/MySQL, RAG AI systems, and Android development.">
+    content="Portfolio of Yug Sathavara, a full-stack developer in Anand, Gujarat, building FastAPI services, RAG pipelines, PHP/MySQL ERP systems, and native Android clients.">
   <meta name="author" content="Yug Sathavara">
   <meta name="theme-color" content="#F6F5F0">
 
@@ -19,7 +19,7 @@
   <meta property="og:locale" content="en_IN">
   <meta property="og:title" content="Yug Sathavara — Full-Stack Developer &amp; Systems Builder">
   <meta property="og:description"
-    content="Junior Full-Stack Developer building REST APIs, RAG AI pipelines, ERP systems, and native Android applications.">
+    content="Full-stack developer building REST APIs, RAG pipelines, ERP systems, and native Android clients. Four systems documented as case files.">
   <meta property="og:url" content="https://yug-sathavara-portfolio-v2.vercel.app/">
   <meta property="og:image" content="https://yug-sathavara-portfolio-v2.vercel.app/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -28,16 +28,16 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Yug Sathavara — Full-Stack Developer &amp; Systems Builder">
   <meta name="twitter:description"
-    content="Junior Full-Stack Developer building REST APIs, RAG AI pipelines, ERP systems, and native Android applications.">
+    content="Full-stack developer building REST APIs, RAG pipelines, ERP systems, and native Android clients. Four systems documented as case files.">
   <meta name="twitter:image" content="https://yug-sathavara-portfolio-v2.vercel.app/og-image.png">
+  <meta name="twitter:image:alt" content="Yug Sathavara — Full-Stack Developer portfolio cover">
 
-  <!-- Structured Data -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Yug Sathavara",
-    "jobTitle": "Junior Full-Stack Developer",
+    "jobTitle": "Full-Stack Developer",
     "url": "https://yug-sathavara-portfolio-v2.vercel.app/",
     "email": "mailto:kadiyayug3110@gmail.com",
     "address": {
@@ -58,6 +58,7 @@
       "FastAPI",
       "PHP",
       "MySQL",
+      "PostgreSQL",
       "JavaScript",
       "Android",
       "Kotlin",
@@ -69,507 +70,45 @@
 
   <script>document.documentElement.classList.add('js');</script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap"
-    rel="stylesheet">
+  <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- Rebuild styles.css after editing classes: npx tailwindcss@3.4.17 -c tailwind.config.js -i tailwind.input.css -o styles.css --minify -->
   <link rel="stylesheet" href="styles.css">
-
-  <style>
-    body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      overflow-x: hidden;
-      background-image:
-        linear-gradient(to right, rgba(18, 18, 18, 0.035) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(18, 18, 18, 0.035) 1px, transparent 1px);
-      background-size: 64px 64px;
-    }
-
-    ::selection {
-      background-color: #E63900;
-      color: #F6F5F0;
-    }
-
-    .reveal-up {
-      opacity: 1;
-      transform: none;
-    }
-
-    .visually-hidden {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0 0 0 0);
-      white-space: nowrap;
-      border: 0;
-    }
-
-    .form-status {
-      min-height: 1.25rem;
-    }
-
-    .form-status:empty {
-      display: none;
-    }
-
-    .form-status[data-state="success"] {
-      color: #1B6B4A;
-    }
-
-    .form-status[data-state="error"] {
-      color: #C23000;
-    }
-
-    .form-status[data-state="info"] {
-      color: #575652;
-    }
-
-    .form-status a {
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    .form-submit:disabled {
-      opacity: 0.65;
-      cursor: default;
-    }
-
-    .js .reveal-up {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
-      will-change: opacity, transform;
-    }
-
-    .js .reveal-up.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .delay-100 {
-      transition-delay: 100ms;
-    }
-
-    .delay-200 {
-      transition-delay: 200ms;
-    }
-
-    .delay-300 {
-      transition-delay: 300ms;
-    }
-
-    .delay-400 {
-      transition-delay: 400ms;
-    }
-
-    .line-mask {
-      overflow: hidden;
-      display: block;
-    }
-
-    .line-reveal {
-      display: block;
-      transform: translateY(105%);
-      animation: slideUpLine 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    .line-reveal-delay-1 {
-      animation-delay: 0.08s;
-    }
-
-    .line-reveal-delay-2 {
-      animation-delay: 0.2s;
-    }
-
-    .line-reveal-delay-3 {
-      animation-delay: 0.32s;
-    }
-
-    @keyframes slideUpLine {
-      to {
-        transform: translateY(0);
-      }
-    }
-
-    .editorial-card {
-      background-color: #F6F5F0;
-      border: 1px solid #121212;
-      box-shadow: 4px 4px 0px #121212;
-      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease;
-    }
-
-    .editorial-card:hover {
-      transform: translate(-3px, -3px);
-      box-shadow: 7px 7px 0px #E63900;
-    }
-
-    .project-card {
-      position: relative;
-      opacity: 1;
-      translate: 0 0;
-      scale: 1;
-      transition:
-        display 0.35s,
-        opacity 0.55s cubic-bezier(0.22, 1.28, 0.36, 1),
-        translate 0.55s cubic-bezier(0.22, 1.28, 0.36, 1),
-        scale 0.55s cubic-bezier(0.22, 1.28, 0.36, 1),
-        box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-        background-color 0.25s ease;
-      transition-behavior: allow-discrete;
-      will-change: opacity, transform;
-    }
-
-    .project-card[data-popped] {
-      transition-duration: 0.35s, 0.25s, 0.26s, 0.26s, 0.25s, 0.25s;
-    }
-
-    .js :where(.project-card.reveal-up) {
-      opacity: 0;
-      translate: 0 32px;
-      scale: 0.9;
-      transform: none;
-    }
-
-    .js :where(.project-card.reveal-up.is-visible) {
-      opacity: 1;
-      translate: 0 0;
-      scale: 1;
-      transform: none;
-    }
-
-    @starting-style {
-      .project-card {
-        opacity: 0;
-        translate: 0 24px;
-        scale: 0.92;
-      }
-    }
-
-    .project-card:where([hidden], [data-closing]) {
-      opacity: 0;
-      translate: 0 18px;
-      scale: 0.92;
-    }
-
-    .project-card[hidden] {
-      display: none;
-    }
-
-    .project-card.editorial-card:hover {
-      z-index: 10;
-      transform: none;
-      translate: -5px -8px;
-      scale: 1.025;
-      box-shadow: 10px 12px 0px #E63900;
-      transition-duration: 0.35s, 0.25s, 0.26s, 0.26s, 0.25s, 0.25s;
-      transition-delay: 0ms !important;
-    }
-
-    .btn-brutal {
-      border: 1px solid #121212;
-      box-shadow: 3px 3px 0px #121212;
-      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease, color 0.2s ease;
-    }
-
-    .btn-brutal:hover {
-      transform: translate(-2px, -2px);
-      box-shadow: 5px 5px 0px #121212;
-    }
-
-    .btn-brutal:active {
-      transform: translate(1px, 1px);
-      box-shadow: 1px 1px 0px #121212;
-    }
-
-    @keyframes marqueeScroll {
-      0% {
-        transform: translateX(0%);
-      }
-
-      100% {
-        transform: translateX(-50%);
-      }
-    }
-
-    .marquee-track {
-      display: flex;
-      width: max-content;
-    }
-
-    .js .marquee-track {
-      animation: marqueeScroll 32s linear infinite;
-    }
-
-    .js .marquee-track:hover,
-    .js .marquee-track.is-paused {
-      animation-play-state: paused;
-    }
-
-    .skip-link {
-      position: fixed;
-      left: 1rem;
-      top: 0.75rem;
-      z-index: 100;
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-      padding: 0.75rem 1.1rem;
-      background-color: #121212;
-      color: #F6F5F0;
-      border: 1px solid #F6F5F0;
-      border-radius: 0.375rem;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      transform: translateY(-150%);
-    }
-
-    .skip-link:focus,
-    .skip-link:focus-visible {
-      transform: translateY(0);
-    }
-
-    :focus-visible {
-      outline: 3px solid #C23000;
-      outline-offset: 3px;
-    }
-
-    .bg-ink :focus-visible,
-    footer :focus-visible {
-      outline-color: #FFB27A;
-    }
-
-    section[id],
-    main[id] {
-      scroll-margin-top: 5rem;
-    }
-
-    #contact:focus-visible {
-      outline-offset: -3px;
-    }
-
-    .filter-btn,
-    .mobile-nav-link,
-    #mobileMenuBtn,
-    #modalCloseBtn,
-    .marquee-toggle,
-    .interactive-target {
-      min-height: 44px;
-    }
-
-    .filter-btn:not(.active):hover {
-      background-color: #EFECE4;
-    }
-
-    .filter-btn.active,
-    .filter-btn.active:hover {
-      background-color: #121212;
-      color: #F6F5F0;
-    }
-
-    .marquee-toggle:disabled {
-      opacity: 0.65;
-      cursor: default;
-    }
-
-    a.interactive-target {
-      display: inline-flex;
-      align-items: center;
-    }
-
-    dialog:modal {
-      width: calc(100% - 2rem);
-      margin: auto;
-      overscroll-behavior: contain;
-    }
-
-    dialog#projectModal {
-      opacity: 0;
-      transition:
-        opacity 0.28s ease-out,
-        scale 0.28s cubic-bezier(0.22, 1.28, 0.36, 1),
-        translate 0.28s cubic-bezier(0.22, 1.28, 0.36, 1),
-        display 0.28s,
-        overlay 0.28s;
-      transition-behavior: allow-discrete;
-    }
-
-    @media (prefers-reduced-motion: no-preference) {
-      dialog#projectModal {
-        scale: 0.94;
-        translate: 0 12px;
-      }
-    }
-
-    dialog#projectModal[open]:not([data-closing]) {
-      opacity: 1;
-      scale: 1;
-      translate: 0 0;
-    }
-
-    @starting-style {
-      dialog#projectModal[open]:not([data-closing]) {
-        opacity: 0;
-      }
-    }
-
-    @media (prefers-reduced-motion: no-preference) {
-      @starting-style {
-        dialog#projectModal[open]:not([data-closing]) {
-          scale: 0.94;
-          translate: 0 12px;
-        }
-      }
-    }
-
-    dialog#projectModal::backdrop {
-      overflow: hidden;
-      overscroll-behavior: contain;
-      background-color: rgba(18, 18, 18, 0);
-      backdrop-filter: blur(0px);
-      transition:
-        background-color 0.25s ease-out,
-        backdrop-filter 0.25s ease-out,
-        display 0.25s,
-        overlay 0.25s;
-      transition-behavior: allow-discrete;
-    }
-
-    dialog#projectModal[open]:not([data-closing])::backdrop {
-      background-color: rgba(18, 18, 18, 0.7);
-      backdrop-filter: blur(2px);
-    }
-
-    @starting-style {
-      dialog#projectModal[open]:not([data-closing])::backdrop {
-        background-color: rgba(18, 18, 18, 0);
-        backdrop-filter: blur(0px);
-      }
-    }
-
-    @media print {
-
-      .js .reveal-up,
-      .line-reveal {
-        opacity: 1 !important;
-        transform: none !important;
-        translate: none !important;
-        scale: 1 !important;
-        animation: none !important;
-        transition: none !important;
-      }
-
-      #toastNotification,
-      #mobileMenuBtn,
-      #mobileMenuDrawer,
-      #projectFilters,
-      #visibilityFilters,
-      [data-project],
-      .marquee-toggle,
-      .skip-link {
-        display: none !important;
-      }
-
-      header {
-        position: static !important;
-      }
-
-      body {
-        background-image: none !important;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-
-      *,
-      *::before,
-      *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-      }
-
-      .marquee-track,
-      .line-reveal,
-      .animate-ping,
-      .animate-pulse {
-        animation: none !important;
-      }
-
-      .line-reveal {
-        transform: none !important;
-      }
-
-      .js .reveal-up,
-      .project-card,
-      .project-card.editorial-card:hover,
-      .project-card:where([hidden], [data-closing]),
-      dialog#projectModal {
-        opacity: 1;
-        transform: none;
-        translate: none;
-        scale: 1;
-      }
-
-      .project-card:where([hidden], [data-closing]),
-      dialog#projectModal:where(:not([open]), [data-closing]) {
-        opacity: 0;
-      }
-    }
-
-    ::-webkit-scrollbar {
-      width: 8px;
-    }
-
-    ::-webkit-scrollbar-track {
-      background: #F6F5F0;
-      border-left: 1px solid #DCDAD2;
-    }
-
-    ::-webkit-scrollbar-thumb {
-      background: #121212;
-    }
-
-    ::-webkit-scrollbar-thumb:hover {
-      background: #E63900;
-    }
-  </style>
+  <script src="site.js" defer></script>
 
   <noscript>
     <style>
-      .marquee-toggle,
-      #projectFilters,
-      #visibilityFilters,
-      [data-project],
-      #formHint,
-      #contactForm {
+      .reveal-up,
+      .line-reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+      }
+
+      #mobileMenuBtn {
         display: none !important;
       }
 
-      @media (max-width: 767px) {
-        #mobileMenuBtn {
+      #mobileMenuDrawer {
+        display: block !important;
+        position: static !important;
+        max-height: none !important;
+        overflow: visible !important;
+        border-top: 0 !important;
+        box-shadow: none !important;
+      }
+
+      @media (min-width: 768px) {
+        #mobileMenuDrawer {
           display: none !important;
         }
+      }
 
-        #mobileMenuDrawer {
-          display: block !important;
-          position: static !important;
-          max-height: none !important;
-          overflow: visible !important;
-          box-shadow: none !important;
-        }
+      #contactForm,
+      #formHint {
+        display: none !important;
       }
     </style>
   </noscript>
@@ -577,44 +116,44 @@
 
 <body class="antialiased bg-paper text-ink selection:bg-vermilion selection:text-paper">
 
-  <a href="#top" class="skip-link">Skip to main content</a>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <div id="toastNotification" role="status" aria-live="polite" aria-atomic="true"
-    class="fixed bottom-6 right-6 z-50 translate-y-24 opacity-0 pointer-events-none transition-all duration-300 ease-out">
+  <div id="toastNotification" class="toast" role="status" aria-live="polite" aria-atomic="true">
     <div
       class="bg-ink text-paper border border-ink px-5 py-3.5 rounded-lg shadow-[4px_4px_0px_#E63900] flex items-center gap-3 font-mono text-xs sm:text-sm">
-      <span class="w-2.5 h-2.5 rounded-full bg-sage inline-block animate-pulse" aria-hidden="true"></span>
+      <span class="w-2.5 h-2.5 rounded-full bg-sage inline-block" aria-hidden="true"></span>
       <span id="toastMessage"></span>
     </div>
   </div>
 
-  <header class="sticky top-0 z-40 bg-paper/90 backdrop-blur-md border-b border-ink">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <a href="#top" class="flex items-center gap-3 group interactive-target">
-        <div
-          class="w-9 h-9 bg-ink text-paper font-mono font-bold text-sm flex items-center justify-center rounded-md group-hover:bg-vermilionDark transition-colors">
-          YS
-        </div>
-        <div class="flex flex-col">
-          <span class="font-display font-bold text-sm tracking-tight leading-none">YUG SATHAVARA</span>
-          <span class="font-mono text-[10px] text-ash tracking-wider uppercase mt-0.5">DEV // ANAND, IN</span>
-        </div>
+  <header class="site-header">
+    <div class="shell site-header__inner">
+      <a href="#main-content" class="wordmark interactive-target" aria-label="YS, Yug Sathavara — back to top">
+        <span class="wordmark__mark" aria-hidden="true">YS</span>
+        <span class="hidden sm:flex flex-col">
+          <span class="wordmark__name">YUG SATHAVARA</span>
+          <span class="wordmark__meta">FULL-STACK / ANAND, IN</span>
+        </span>
       </a>
 
-      <nav aria-label="Primary"
-        class="hidden md:flex items-center gap-6 lg:gap-7 font-mono text-xs uppercase tracking-wider">
-        <a href="#about" class="hover:text-vermilionDark transition-colors interactive-target">01. About</a>
-        <a href="#projects" class="hover:text-vermilionDark transition-colors interactive-target">02. Systems</a>
-        <a href="#experience" class="hover:text-vermilionDark transition-colors interactive-target">03. Track</a>
-        <a href="#skills" class="hover:text-vermilionDark transition-colors interactive-target">04. Matrix</a>
-        <a href="#contact"
-          class="px-4 py-2 bg-ink text-paper rounded-md hover:bg-vermilionDark transition-colors interactive-target">05.
-          Collaborate</a>
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-4 lg:gap-6">
+        <a href="#main-content" class="nav-link" data-nav-section="main-content">Home</a>
+        <a href="#work" class="nav-link" data-nav-section="work">Work</a>
+        <a href="#engineering" class="nav-link" data-nav-section="engineering">Engineering</a>
+        <a href="#about" class="nav-link" data-nav-section="about">About</a>
+        <a href="#contact" class="nav-link" data-nav-section="contact">Contact</a>
+        <a href="resume.html" class="btn-secondary ml-1 !min-h-[2.5rem] !px-3 !py-1.5 !text-[10px]">
+          Résumé
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"
+            aria-hidden="true">
+            <path stroke-linecap="square" d="M7 17L17 7M7 7h10v10" />
+          </svg>
+        </a>
       </nav>
 
       <button type="button" id="mobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false"
         aria-controls="mobileMenuDrawer"
-        class="md:hidden p-2.5 min-w-[44px] border border-ink rounded-md bg-paper hover:bg-surface active:scale-95 transition inline-flex items-center justify-center">
+        class="md:hidden p-2.5 min-w-[44px] min-h-[44px] border border-ink rounded-md bg-paper hover:bg-surface active:scale-95 transition inline-flex items-center justify-center">
         <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
           aria-hidden="true">
           <path stroke-linecap="square" stroke-linejoin="miter" d="M4 6h16M4 12h16M4 18h16" />
@@ -627,724 +166,752 @@
     </div>
 
     <div id="mobileMenuDrawer"
-      class="hidden md:hidden absolute top-full left-0 right-0 border-t border-ink bg-paper px-4 py-5 space-y-3 font-mono text-sm shadow-[0_6px_0_#121212] max-h-[calc(100dvh-4rem)] overflow-y-auto">
-      <a href="#about"
-        class="mobile-nav-link flex items-center py-2 border-b border-hairline hover:text-vermilionDark">01 // ABOUT
-        &amp; METRICS</a>
-      <a href="#projects"
-        class="mobile-nav-link flex items-center py-2 border-b border-hairline hover:text-vermilionDark">02 // SELECTED
-        SYSTEMS</a>
-      <a href="#experience"
-        class="mobile-nav-link flex items-center py-2 border-b border-hairline hover:text-vermilionDark">03 //
-        EXPERIENCE &amp; EDUCATION</a>
-      <a href="#skills"
-        class="mobile-nav-link flex items-center py-2 border-b border-hairline hover:text-vermilionDark">04 // TECHNICAL
-        MATRIX</a>
-      <a href="#contact"
-        class="mobile-nav-link flex items-center justify-center py-2.5 text-center bg-vermilionDark text-paper font-semibold rounded-md mt-2">05
-        // START A PROJECT</a>
+      class="hidden md:hidden absolute top-full left-0 right-0 border-t border-ink bg-paper px-5 py-4 shadow-[0_6px_0_#121212] max-h-[calc(100dvh-4rem)] overflow-y-auto">
+      <nav aria-label="Mobile primary" class="grid">
+        <a href="#main-content" class="mobile-nav-link">Home</a>
+        <a href="#work" class="mobile-nav-link">Work</a>
+        <a href="#engineering" class="mobile-nav-link">Engineering</a>
+        <a href="#about" class="mobile-nav-link">About</a>
+        <a href="#contact" class="mobile-nav-link">Contact</a>
+        <a href="resume.html" class="mobile-nav-link text-vermilionDark">Résumé ↗</a>
+      </nav>
     </div>
   </header>
 
-  <main id="top" tabindex="-1">
-    <section class="border-b border-ink pt-12 pb-16 sm:pt-20 sm:pb-24">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div
-          class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-ink bg-surface mb-8 reveal-up is-visible">
-          <span class="relative flex h-2.5 w-2.5">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sage opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-sage"></span>
-          </span>
-          <span class="font-mono text-[11px] sm:text-xs font-medium tracking-wide uppercase text-ink">
-            Available for Full-Stack &amp; Backend Roles • Anand, Gujarat
-          </span>
+  <main id="main-content" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="shell">
+        <div class="hero-meta">
+          <span>Portfolio / 2026</span>
+          <span class="hero-meta__dot" aria-hidden="true"></span>
+          <span>Anand, Gujarat, IN</span>
+          <span class="hero-meta__dot hidden sm:inline-block" aria-hidden="true"></span>
+          <span class="hidden sm:inline">Local <time class="hero-time" data-local-time>--:--</time> IST</span>
+          <span class="ml-auto hidden lg:inline">02 public repos / 02 private builds</span>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-end">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end mt-9">
           <div class="lg:col-span-8">
-            <h1
-              class="font-display font-bold text-5xl sm:text-7xl lg:text-[84px] tracking-tight leading-[0.96] text-ink uppercase">
+            <span class="availability reveal-up is-visible">
+              <span class="availability__dot" aria-hidden="true"></span>
+              Open to full-stack &amp; backend roles
+            </span>
+
+            <h1 id="hero-title" class="hero-title mt-6">
               <span class="line-mask"><span class="line-reveal">Yug</span></span>
               <span class="line-mask"><span class="line-reveal line-reveal-delay-1">Sathavara<span
                     class="text-vermilion">.</span></span></span>
             </h1>
 
-            <p class="mt-6 sm:mt-8 text-lg sm:text-2xl text-ash font-normal max-w-2xl leading-relaxed line-mask">
-              <span class="line-reveal line-reveal-delay-2">
-                Junior Full-Stack Developer engineering resilient <span
-                  class="text-ink font-semibold underline decoration-vermilion decoration-2 underline-offset-4">REST
-                  APIs</span>, <span
-                  class="text-ink font-semibold underline decoration-vermilion decoration-2 underline-offset-4">RAG AI
-                  pipelines</span>, and <span
-                  class="text-ink font-semibold underline decoration-vermilion decoration-2 underline-offset-4">enterprise
-                  ERP systems</span>.
-              </span>
+            <p class="hero-lede">
+              I build backend systems, retrieval pipelines, and operational software — from schema to interface.
             </p>
 
-            <!-- Primary Action Row -->
-            <div class="mt-8 sm:mt-10 flex flex-wrap items-center gap-4">
-              <a href="#projects"
-                class="btn-brutal bg-vermilionDark text-paper font-mono text-xs sm:text-sm font-semibold uppercase tracking-wider px-6 py-3.5 rounded-md inline-flex items-center gap-2.5 interactive-target">
-                <span>Explore 4 Selected Systems</span>
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                  <path stroke-linecap="square" stroke-linejoin="miter" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            <div class="mt-8 flex flex-wrap items-center gap-3">
+              <a href="#work" class="btn-primary">
+                Selected work
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"
+                  aria-hidden="true">
+                  <path stroke-linecap="square" d="M17 8l4 4m0 0l-4 4m4-4H3" />
                 </svg>
               </a>
-
               <a href="https://github.com/codeb8624-hash" target="_blank" rel="noopener noreferrer"
-                class="btn-brutal bg-paper text-ink font-mono text-xs sm:text-sm font-semibold uppercase tracking-wider px-6 py-3.5 rounded-md inline-flex items-center gap-2.5 hover:bg-surface interactive-target">
-                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                  <path fill-rule="evenodd" clip-rule="evenodd"
-                    d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                class="btn-secondary">
+                GitHub
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"
+                  aria-hidden="true">
+                  <path stroke-linecap="square" d="M7 17L17 7M7 7h10v10" />
                 </svg>
-                <span>github.com/codeb8624-hash</span>
+              </a>
+              <a href="resume.html" class="link-arrow ml-1">
+                Résumé
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"
+                  aria-hidden="true">
+                  <path stroke-linecap="square" d="M7 17L17 7M7 7h10v10" />
+                </svg>
               </a>
             </div>
+
+            <p class="mt-7 font-mono text-[10px] uppercase tracking-[0.14em] text-ash">
+              FastAPI / RAG / PHP + MySQL / Android
+            </p>
           </div>
 
-          <!-- Right 4 Columns: Architectural Spec Card -->
+          <nav class="lg:col-span-4 reveal-up delay-100" aria-label="Selected work index">
+            <div class="hero-index">
+              <div class="hero-index__head">
+                <span>Selected index</span>
+                <span>04 case files</span>
+              </div>
+              <a href="#work-summra-ai" class="hero-index__row">
+                <span class="hero-index__num">01</span>
+                <span>Summra AI <span class="normal-case tracking-normal text-ash">— AI &amp; RAG</span></span>
+                <span class="hero-index__arrow" aria-hidden="true">→</span>
+              </a>
+              <a href="#work-svm" class="hero-index__row">
+                <span class="hero-index__num">02</span>
+                <span>SVM ERP <span class="normal-case tracking-normal text-ash">— School systems</span></span>
+                <span class="hero-index__arrow" aria-hidden="true">→</span>
+              </a>
+              <a href="#work-gcet" class="hero-index__row">
+                <span class="hero-index__num">03</span>
+                <span>GCET Events <span class="normal-case tracking-normal text-ash">— Campus ops</span></span>
+                <span class="hero-index__arrow" aria-hidden="true">→</span>
+              </a>
+              <a href="#work-hariom" class="hero-index__row">
+                <span class="hero-index__num">04</span>
+                <span>Hariom ERP <span class="normal-case tracking-normal text-ash">— Industrial ops</span></span>
+                <span class="hero-index__arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+            <p class="mt-3 font-mono text-[10px] leading-relaxed tracking-[0.06em] uppercase text-ash">
+              Public repositories and private case files. No demo links that do not exist.
+            </p>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="section" aria-labelledby="work-title">
+      <div class="shell">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 reveal-up">
           <div class="lg:col-span-4">
-            <div class="editorial-card rounded-xl p-5 sm:p-6 bg-paper">
-              <div class="flex items-center justify-between border-b border-hairline pb-3 mb-4">
-                <span class="font-mono text-xs font-semibold uppercase tracking-wider text-ash">SYSTEM_SPEC //
-                  PROFILE</span>
-                <div class="flex items-center gap-1.5">
-                  <span class="w-2.5 h-2.5 rounded-full bg-vermilion"></span>
-                  <span class="w-2.5 h-2.5 rounded-full bg-ink"></span>
-                  <span class="w-2.5 h-2.5 rounded-full border border-ink"></span>
+            <p class="eyebrow">01 / Selected Work</p>
+          </div>
+          <div class="lg:col-span-8">
+            <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+              <h2 id="work-title" class="section-title">Four systems, documented end to end.</h2>
+              <p class="shrink-0 font-mono text-[10px] uppercase tracking-[0.12em] text-ash">
+                <span data-project-count>04</span> case files / 02 public / 02 private
+              </p>
+            </div>
+            <p class="section-lede mt-5">
+              Two public repositories and two private builds. Each case file covers the problem, the system,
+              the decisions, and the limits — not just a stack list.
+            </p>
+          </div>
+        </div>
+
+        <p id="projectDataStatus" class="visually-hidden" role="status" aria-live="polite"></p>
+
+        <div class="ledger">
+          <article id="work-summra-ai" class="ledger-row reveal-up" data-project-row data-slug="summra-ai">
+            <div class="ledger-text">
+              <div class="ledger-kicker">
+                <span class="ledger-number">01 / AI &amp; RAG</span>
+                <span class="badge" data-field="visibility">Public repo</span>
+              </div>
+              <h3 class="ledger-title" data-field="title">Summra AI — PDF Summarizer &amp; Q&amp;A</h3>
+              <p class="ledger-summary" data-field="summary">
+                A native Android client backed by a FastAPI RAG service. PDFs are parsed into semantic chunks,
+                embedded into ChromaDB, and used as grounded context for summaries, document Q&amp;A, and study tasks.
+              </p>
+              <p class="ledger-stack" data-field="stack">
+                Kotlin / Jetpack Compose / Room / FastAPI / ChromaDB / OpenRouter
+              </p>
+              <div class="ledger-actions">
+                <a href="work/summra-ai.html" class="link-arrow" data-case-link data-slug="summra-ai">
+                  Read case study
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"
+                    aria-hidden="true">
+                    <path stroke-linecap="square" d="M7 17L17 7M7 7h10v10" />
+                  </svg>
+                </a>
+                <a href="https://github.com/codeb8624-hash/Summra-AI" target="_blank" rel="noopener noreferrer"
+                  class="link-muted" data-field="repo">
+                  GitHub
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"
+                    aria-hidden="true">
+                    <path stroke-linecap="square" d="M7 17L17 7M7 7h10v10" />
+                  </svg>
+                </a>
+                <a href="#contact" class="link-muted" data-field="walkthrough" hidden>
+                  Request walkthrough
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"
+                    aria-hidden="true">
+                    <path stroke-linecap="square" d="M7 17L17 7M7 7h10v10" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <figure class="ledger-figure">
+              <div class="figure-frame">
+                <div class="figure-frame__label"><span>System map</span><span>Fig. 01</span></div>
+                <div class="plate plate--ink" role="img"
+                  aria-label="Summra AI architecture: a Kotlin Android client with Compose and Room calls a FastAPI service, which uses ChromaDB vector search and OpenRouter GPT-4o-mini. PDFs are chunked at 1,000 characters with 200-character overlap.">
+                  <div class="flex items-start justify-between gap-4">
+                    <div class="plate__index">01<em>.</em></div>
+                    <div class="plate__top text-right">RAG / Document<br>intelligence</div>
+                  </div>
+                  <div class="space-y-2">
+                    <div class="flow">
+                      <div class="node"><strong>Android</strong><span>Compose · Room</span></div>
+                      <div class="flow-arrow" aria-hidden="true">→</div>
+                      <div class="node"><strong>FastAPI</strong><span>async REST</span></div>
+                    </div>
+                    <div class="flow">
+                      <div class="node"><strong>ChromaDB</strong><span>384-d vectors</span></div>
+                      <div class="flow-arrow" aria-hidden="true">+</div>
+                      <div class="node"><strong>OpenRouter</strong><span>GPT-4o-mini</span></div>
+                    </div>
+                  </div>
+                  <div class="plate__caption">PDF → 1,000-char chunks / 200 overlap → retrieval → answer</div>
                 </div>
               </div>
+              <figcaption class="figure-caption">
+                <span>Architecture reconstructed from the public README</span>
+                <span>No UI screenshot supplied</span>
+              </figcaption>
+            </figure>
+          </article>
 
-              <dl class="space-y-3 font-mono text-xs">
-                <div class="flex justify-between gap-2 py-1 border-b border-hairline/70">
-                  <dt class="text-ash">CORE_STACK</dt>
-                  <dd class="text-ink font-semibold text-right">Python, FastAPI, JS, PHP, Java</dd>
-                </div>
-                <div class="flex justify-between gap-2 py-1 border-b border-hairline/70">
-                  <dt class="text-ash">AI_&amp;_DATA</dt>
-                  <dd class="text-ink font-semibold text-right">RAG, ChromaDB, MySQL, SQLite</dd>
-                </div>
-                <div class="flex justify-between gap-2 py-1 border-b border-hairline/70">
-                  <dt class="text-ash">MOBILE_ENV</dt>
-                  <dd class="text-ink font-semibold text-right">Android (Kotlin &amp; Java)</dd>
-                </div>
-                <div class="flex justify-between gap-2 py-1 border-b border-hairline/70">
-                  <dt class="text-ash">ACADEMICS</dt>
-                  <dd class="text-ink font-semibold text-right">Diploma IT • 8.31 CGPA</dd>
-                </div>
-                <div class="flex justify-between gap-2 pt-1">
-                  <dt class="text-ash">DIRECT_MAIL</dt>
-                  <dd>
-                    <button type="button" data-copy="kadiyayug3110@gmail.com"
-                      data-copy-msg="Email copied: kadiyayug3110@gmail.com"
-                      class="text-vermilionDark font-semibold hover:underline cursor-pointer interactive-target">
-                      kadiyayug3110@gmail.com
-                    </button>
-                  </dd>
-                </div>
-              </dl>
+          <article id="work-svm" class="ledger-row reveal-up" data-project-row data-slug="svm-school-management-system">
+            <div class="ledger-text">
+              <div class="ledger-kicker">
+                <span class="ledger-number">02 / ENTERPRISE ERP</span>
+                <span class="badge" data-field="visibility">Public repo</span>
+              </div>
+              <h3 class="ledger-title" data-field="title">SVM School Management System</h3>
+              <p class="ledger-summary" data-field="summary">
+                A PHP/MySQL school ERP with four role portals — Admin, Teacher, Student, and Parent. Attendance,
+                results, study materials, notices, fees, and student records live in one operational system.
+              </p>
+              <p class="ledger-stack" data-field="stack">
+                PHP / MySQL / AJAX / JavaScript / Tailwind CSS
+              </p>
+              <div class="ledger-actions">
+                <a href="work/svm-school-management-system.html" class="link-arrow" data-case-link
+                  data-slug="svm-school-management-system">
+                  Read case study
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"
+                    aria-hidden="true">
+                    <path stroke-linecap="square" d="M7 17L17 7M7 7h10v10" />
+                  </svg>
+                </a>
+                <a href="https://github.com/codeb8624-hash/SVM-school-management-system" target="_blank"
+                  rel="noopener noreferrer" class="link-muted" data-field="repo">
+                  GitHub
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"
+                    aria-hidden="true">
+                    <path stroke-linecap="square" d="M7 17L17 7M7 7h10v10" />
+                  </svg>
+                </a>
+                <a href="#contact" class="link-muted" data-field="walkthrough" hidden>
+                  Request walkthrough
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"
+                    aria-hidden="true">
+                    <path stroke-linecap="square" d="M7 17L17 7M7 7h10v10" />
+                  </svg>
+                </a>
+              </div>
             </div>
+
+            <figure class="ledger-figure">
+              <div class="figure-frame">
+                <div class="figure-frame__label"><span>Role + UI</span><span>Fig. 02</span></div>
+                <div class="plate" role="img"
+                  aria-label="SVM school ERP: four role portals for admin, teacher, student, and parent, backed by PHP and MySQL. A screenshot shows the real admin dashboard module cards.">
+                  <div class="flex items-start justify-between gap-4">
+                    <div class="plate__index">02<em>.</em></div>
+                    <div class="plate__top text-right">Four roles /<br>one ledger</div>
+                  </div>
+                  <div class="grid gap-2">
+                    <div class="border border-ink bg-paper p-1">
+                      <img src="assets/projects/svm-admin-dashboard.webp"
+                        alt="Admin dashboard from the SVM public showcase video, showing cards for teacher, student, and parent registration, attendance, fees, results, and notifications."
+                        width="1200" height="517" loading="lazy" decoding="async" class="block w-full h-auto">
+                    </div>
+                    <div class="grid grid-cols-4 gap-1.5 font-mono text-[9px] uppercase tracking-wider">
+                      <span class="border-t border-ink pt-1">Admin</span>
+                      <span class="border-t border-ink pt-1">Teacher</span>
+                      <span class="border-t border-ink pt-1">Student</span>
+                      <span class="border-t border-ink pt-1">Parent</span>
+                    </div>
+                  </div>
+                  <div class="plate__caption">Actual UI still / public showcase video / PHP + MySQL</div>
+                </div>
+              </div>
+              <figcaption class="figure-caption">
+                <span>Sanitized crop from the project’s public showcase video</span>
+                <span>No school branding or personal data</span>
+              </figcaption>
+            </figure>
+          </article>
+
+          <article id="work-gcet" class="ledger-row reveal-up" data-project-row
+            data-slug="gcet-event-management-system">
+            <div class="ledger-text">
+              <div class="ledger-kicker">
+                <span class="ledger-number">03 / CAMPUS OPERATIONS</span>
+                <span class="badge badge--private" data-field="visibility">Private case study</span>
+              </div>
+              <h3 class="ledger-title" data-field="title">GCET Event Management System</h3>
+              <p class="ledger-summary" data-field="summary">
+                A private academic portal for college-wide technical and cultural events. Proposals, registrations,
+                coordinator and admin approvals, scheduling, participant status, and attendance verification move
+                through one role-based workflow.
+              </p>
+              <p class="ledger-stack" data-field="stack">
+                PHP / MySQL / JavaScript / HTML5 + CSS3 / Role-based access
+              </p>
+              <div class="ledger-actions">
+                <a href="work/gcet-event-management-system.html" class="link-arrow" data-case-link
+                  data-slug="gcet-event-management-system">
+                  Read case study
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"
+                    aria-hidden="true">
+                    <path stroke-linecap="square" d="M7 17L17 7M7 7h10v10" />
+                  </svg>
+                </a>
+                <a href="#contact" class="link-muted" data-field="walkthrough">
+                  Request walkthrough
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"
+                    aria-hidden="true">
+                    <path stroke-linecap="square" d="M7 17L17 7M7 7h10v10" />
+                  </svg>
+                </a>
+                <a href="https://github.com/codeb8624-hash" target="_blank" rel="noopener noreferrer" class="link-muted"
+                  data-field="repo" hidden>
+                  GitHub
+                </a>
+              </div>
+            </div>
+
+            <figure class="ledger-figure">
+              <div class="figure-frame">
+                <div class="figure-frame__label"><span>Documented workflow</span><span>Fig. 03</span></div>
+                <div class="plate" role="img"
+                  aria-label="GCET event workflow: a proposal is reviewed, an event is scheduled, students register within capacity, and participation is verified. Roles are student, coordinator, and administrator.">
+                  <div class="flex items-start justify-between gap-4">
+                    <div class="plate__index">03<em>.</em></div>
+                    <div class="plate__top text-right">Campus<br>operations</div>
+                  </div>
+                  <div class="border-l border-ink pl-3 space-y-2">
+                    <div class="node"><strong>01 / Proposal</strong><span>coordinator submits</span></div>
+                    <div class="node"><strong>02 / Approval</strong><span>admin reviews</span></div>
+                    <div class="node"><strong>03 / Registration</strong><span>capacity validated</span></div>
+                    <div class="node"><strong>04 / Attendance</strong><span>participation verified</span></div>
+                  </div>
+                  <div class="plate__caption">Private source / documented scope / role-based access</div>
+                </div>
+              </div>
+              <figcaption class="figure-caption">
+                <span>Workflow reconstructed from documented scope</span>
+                <span>Source and UI private</span>
+              </figcaption>
+            </figure>
+          </article>
+
+          <article id="work-hariom" class="ledger-row reveal-up" data-project-row data-slug="hariom-machinery-erp">
+            <div class="ledger-text">
+              <div class="ledger-kicker">
+                <span class="ledger-number">04 / INDUSTRIAL ERP</span>
+                <span class="badge badge--private" data-field="visibility">Private case study</span>
+              </div>
+              <h3 class="ledger-title" data-field="title">Hariom Machinery ERP</h3>
+              <p class="ledger-summary" data-field="summary">
+                A private client ERP for machinery inventory, stock movement, supplier and client records, orders,
+                and quotation-to-invoice billing. Built around fast data entry and clear tabular reporting for
+                day-to-day operations.
+              </p>
+              <p class="ledger-stack" data-field="stack">
+                Full-stack web / Relational SQL / Inventory / Billing workflows
+              </p>
+              <div class="ledger-actions">
+                <a href="work/hariom-machinery-erp.html" class="link-arrow" data-case-link
+                  data-slug="hariom-machinery-erp">
+                  Read case study
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"
+                    aria-hidden="true">
+                    <path stroke-linecap="square" d="M7 17L17 7M7 7h10v10" />
+                  </svg>
+                </a>
+                <a href="#contact" class="link-muted" data-field="walkthrough">
+                  Request walkthrough
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"
+                    aria-hidden="true">
+                    <path stroke-linecap="square" d="M7 17L17 7M7 7h10v10" />
+                  </svg>
+                </a>
+                <a href="https://github.com/codeb8624-hash" target="_blank" rel="noopener noreferrer" class="link-muted"
+                  data-field="repo" hidden>
+                  GitHub
+                </a>
+              </div>
+            </div>
+
+            <figure class="ledger-figure">
+              <div class="figure-frame">
+                <div class="figure-frame__label"><span>Module map</span><span>Fig. 04</span></div>
+                <div class="plate" role="img"
+                  aria-label="Hariom Machinery ERP module map: inventory, stock inward and outward, supplier and client records, orders, quotation-to-invoice billing, and tabular operational reporting.">
+                  <div class="flex items-start justify-between gap-4">
+                    <div class="plate__index">04<em>.</em></div>
+                    <div class="plate__top text-right">Industrial<br>operations</div>
+                  </div>
+                  <div class="grid grid-cols-2 gap-2">
+                    <div class="node"><strong>Inventory</strong><span>spares / equipment</span></div>
+                    <div class="node"><strong>Stock</strong><span>inward / outward</span></div>
+                    <div class="node"><strong>Orders</strong><span>quote → invoice</span></div>
+                    <div class="node"><strong>Reports</strong><span>tabular / daily</span></div>
+                  </div>
+                  <div class="plate__caption">Private client build / documented module map</div>
+                </div>
+              </div>
+              <figcaption class="figure-caption">
+                <span>Module map reconstructed from documented scope</span>
+                <span>Source and UI private</span>
+              </figcaption>
+            </figure>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="engineering" class="section section--surface" aria-labelledby="engineering-title">
+      <div class="shell">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 reveal-up">
+          <div class="lg:col-span-4">
+            <p class="eyebrow">02 / Engineering</p>
+          </div>
+          <div class="lg:col-span-8">
+            <h2 id="engineering-title" class="section-title">The decisions behind the interface.</h2>
+            <p class="section-lede mt-5">
+              I care about the parts that are easy to skip: what the API promises, what the schema protects,
+              where authentication stops, and whether a retrieved answer still points back to its source.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <article class="lg:col-span-7 ink-panel reveal-up">
+            <p class="eyebrow">API / Inquiry intake</p>
+            <h3 class="mt-4 font-display text-2xl sm:text-3xl font-bold tracking-tight text-paper">
+              A 201 is a promise, not a spinner.
+            </h3>
+            <p class="mt-3 max-w-[58ch] text-sm leading-relaxed text-paper/70">
+              The inquiry route validates the payload, applies a rate limit, writes the record, and returns a
+              receipt with the created ID and timestamp. The form only claims success after that response.
+            </p>
+            <div class="code-block mt-6">
+              <div class="code-block__bar"><span>backend / app / api / v1 / inquiries.py</span><span>Python</span></div>
+              <pre tabindex="0" aria-label="FastAPI inquiry endpoint code sample"><code><span class="tok-key">@router</span>.post(
+    "",
+    response_model=InquiryReceipt,
+    status_code=<span class="tok-key">status</span>.HTTP_201_CREATED,
+    dependencies=[<span class="tok-key">Depends</span>(inquiry_rate_limit)],
+)
+<span class="tok-key">def</span> create_inquiry(
+    payload: InquiryCreate,
+    db: Session = <span class="tok-key">Depends</span>(get_db),
+) -&gt; InquiryReceipt:
+    inquiry = InquiryService(db).create(payload)
+    <span class="tok-key">return</span> InquiryReceipt(
+        id=inquiry.id,
+        created_at=inquiry.created_at,
+    )</code></pre>
+            </div>
+          </article>
+
+          <article class="lg:col-span-5 border border-ink bg-paper p-6 reveal-up delay-100">
+            <p class="eyebrow">Data / Relational boundaries</p>
+            <h3 class="mt-4 font-display text-2xl font-bold tracking-tight text-ink">Schema before screens.</h3>
+            <p class="mt-3 text-sm leading-relaxed text-ash">
+              The portfolio backend keeps its own public data, private inquiries, admin identity, audit trail,
+              and privacy-safe view counts in separate tables with explicit constraints.
+            </p>
+            <div class="mt-5 border-t border-ink">
+              <div class="flex items-baseline justify-between gap-3 border-b border-hairline py-2.5">
+                <span class="font-mono text-xs font-semibold">projects</span>
+                <span class="font-mono text-[10px] uppercase tracking-wider text-ash">catalog</span>
+              </div>
+              <div class="flex items-baseline justify-between gap-3 border-b border-hairline py-2.5">
+                <span class="font-mono text-xs font-semibold">project_views</span>
+                <span class="font-mono text-[10px] uppercase tracking-wider text-ash">1 / project / day</span>
+              </div>
+              <div class="flex items-baseline justify-between gap-3 border-b border-hairline py-2.5">
+                <span class="font-mono text-xs font-semibold">inquiries</span>
+                <span class="font-mono text-[10px] uppercase tracking-wider text-ash">private</span>
+              </div>
+              <div class="flex items-baseline justify-between gap-3 border-b border-hairline py-2.5">
+                <span class="font-mono text-xs font-semibold">users</span>
+                <span class="font-mono text-[10px] uppercase tracking-wider text-ash">admin RBAC</span>
+              </div>
+              <div class="flex items-baseline justify-between gap-3 py-2.5">
+                <span class="font-mono text-xs font-semibold">audit_logs</span>
+                <span class="font-mono text-[10px] uppercase tracking-wider text-ash">trail</span>
+              </div>
+            </div>
+            <p class="mt-4 text-xs leading-relaxed text-ash">
+              View records store a keyed visitor hash, not the raw IP address or user agent.
+            </p>
+          </article>
+
+          <article class="lg:col-span-5 border border-ink bg-paper p-6 reveal-up">
+            <p class="eyebrow">Auth / Trust boundary</p>
+            <h3 class="mt-4 font-display text-2xl font-bold tracking-tight text-ink">Every protected route asks twice.</h3>
+            <p class="mt-3 text-sm leading-relaxed text-ash">
+              Is the token valid, and is this role allowed to do the thing? The API checks both. Passwords use
+              PBKDF2-SHA256 at 600,000 iterations; refresh cookies are HttpOnly.
+            </p>
+            <div class="mt-5 border-l border-ink pl-4 space-y-2 font-mono text-[10px] uppercase tracking-wider">
+              <p class="border-b border-hairline pb-2">PBKDF2-SHA256 / 600k</p>
+              <p class="border-b border-hairline pb-2">JWT access + refresh / jti</p>
+              <p class="border-b border-hairline pb-2">Role check / admin-only reads</p>
+              <p>Audit log / actor + request ID</p>
+            </div>
+          </article>
+
+          <article class="lg:col-span-7 border border-ink bg-paper p-6 reveal-up delay-100">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <p class="eyebrow">AI / Retrieval pipeline</p>
+                <h3 class="mt-4 font-display text-2xl sm:text-3xl font-bold tracking-tight text-ink">
+                  Retrieve first. Generate second.
+                </h3>
+              </div>
+              <span class="badge">Summra AI</span>
+            </div>
+            <p class="mt-3 max-w-[62ch] text-sm leading-relaxed text-ash">
+              A PDF is extracted, split into 1,000-character chunks with 200-character overlap, and embedded with a
+              384-dimensional sentence-transformer model. ChromaDB returns the context; the model answers from it.
+            </p>
+            <div class="mt-6 grid grid-cols-2 sm:grid-cols-5 gap-2 items-stretch">
+              <div class="node"><strong>PDF</strong><span>extract</span></div>
+              <div class="node"><strong>Chunk</strong><span>1,000 / 200</span></div>
+              <div class="node"><strong>Embed</strong><span>384-d</span></div>
+              <div class="node"><strong>Retrieve</strong><span>ChromaDB</span></div>
+              <div class="node"><strong>Answer</strong><span>GPT-4o-mini</span></div>
+            </div>
+            <p class="mt-4 font-mono text-[10px] uppercase tracking-wider text-ash">
+              Grounded context / document metadata / page numbers
+            </p>
+          </article>
+        </div>
+
+        <div class="mt-14 reveal-up">
+          <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 border-t border-ink pt-5">
+            <div>
+              <p class="eyebrow">Working set</p>
+              <h3 class="mt-2 font-display text-2xl font-bold tracking-tight text-ink">Tools I can defend in a review.</h3>
+            </div>
+            <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-ash">No proficiency percentages</p>
+          </div>
+
+          <div class="mt-5 grid grid-cols-1 lg:grid-cols-2 gap-x-12">
+            <dl class="tech-table">
+              <div class="tech-row"><dt>Languages</dt><dd>Python, JavaScript (ES6+), PHP, Java, Kotlin, SQL, HTML/CSS</dd></div>
+              <div class="tech-row"><dt>Backend</dt><dd>FastAPI, Pydantic, SQLAlchemy, REST, JWT, RBAC, rate limiting</dd></div>
+              <div class="tech-row"><dt>Frontend</dt><dd>React, Vite, Tailwind CSS, semantic HTML, CSS Grid, AJAX/fetch</dd></div>
+              <div class="tech-row"><dt>Databases</dt><dd>MySQL/MariaDB, PostgreSQL, SQLite/Room, ChromaDB</dd></div>
+            </dl>
+            <dl class="tech-table">
+              <div class="tech-row"><dt>AI</dt><dd>RAG, embeddings, ChromaDB, OpenRouter, context design</dd></div>
+              <div class="tech-row"><dt>Android</dt><dd>Kotlin, Jetpack Compose, Room, Retrofit/OkHttp, Material 3</dd></div>
+              <div class="tech-row"><dt>Tools</dt><dd>Git/GitHub, Android Studio, XAMPP, pytest, Playwright</dd></div>
+            </dl>
           </div>
         </div>
       </div>
     </section>
 
-    <div class="border-b border-ink bg-ink text-paper select-none">
-      <div class="flex items-stretch">
-        <div class="flex-1 min-w-0 overflow-hidden py-3">
-          <div id="marqueeTrack" class="marquee-track font-mono text-xs sm:text-sm tracking-widest uppercase">
-            <div class="flex items-center gap-8 px-4">
-              <span>PYTHON &amp; FASTAPI</span><span class="text-vermilion" aria-hidden="true">//</span>
-              <span>RETRIEVAL-AUGMENTED GENERATION (RAG)</span><span class="text-vermilion" aria-hidden="true">//</span>
-              <span>CHROMADB VECTOR SEARCH</span><span class="text-vermilion" aria-hidden="true">//</span>
-              <span>PHP &amp; RELATIONAL MYSQL ERP</span><span class="text-vermilion" aria-hidden="true">//</span>
-              <span>JAVASCRIPT &amp; REACT.JS</span><span class="text-vermilion" aria-hidden="true">//</span>
-              <span>ANDROID NATIVE (KOTLIN / JAVA)</span><span class="text-vermilion" aria-hidden="true">//</span>
-              <span>REST API ARCHITECTURE</span><span class="text-vermilion" aria-hidden="true">//</span>
-            </div>
-          </div>
-        </div>
-        <button type="button" id="marqueeToggle"
-          class="marquee-toggle shrink-0 inline-flex items-center justify-center border-l border-paper/30 bg-ink px-4 font-mono text-[10px] font-bold uppercase tracking-widest text-paper hover:bg-vermilionDark transition-colors cursor-pointer"
-          aria-pressed="false" aria-controls="marqueeTrack" aria-label="Pause scrolling technology ticker">
-          <span id="marqueeToggleLabel">Pause</span>
-        </button>
-      </div>
-    </div>
-
-    <section id="about" class="border-b border-ink py-16 sm:py-24">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="about" class="section" aria-labelledby="about-title">
+      <div class="shell">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
-          <div class="lg:col-span-4 reveal-up">
-            <span class="font-mono text-xs font-bold uppercase tracking-widest text-vermilionDark block mb-2">01 //
-              ENGINEERING PROFILE</span>
-            <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-ink">
-              Building Software That Solves Real Operational Bottlenecks.
-            </h2>
-          </div>
+          <div class="lg:col-span-7 reveal-up">
+            <p class="eyebrow">03 / About</p>
+            <h2 id="about-title" class="section-title mt-4">I build operational software, not demos.</h2>
 
-          <div class="lg:col-span-8 space-y-8 reveal-up delay-100">
-            <p class="text-base sm:text-lg text-ink/90 leading-relaxed">
-              I am a full-stack developer based in Anand, Gujarat, focused on turning messy manual processes and
-              unstructured data into reliable web, mobile, and AI-assisted systems. From designing normalized relational
-              databases for institutions and industrial machinery operations to orchestrating FastAPI + ChromaDB vector
-              search pipelines for document intelligence, I build pragmatic, end-to-end software.
-            </p>
+            <div class="prose-dossier mt-6">
+              <p>
+                I am a full-stack developer based in Anand, Gujarat. My work sits where a real process meets a
+                database: event approvals, attendance registers, inventory ledgers, fee records, document Q&amp;A.
+                I like systems that make the next person’s job easier and still make sense six months later.
+              </p>
+              <p>
+                I move between PHP/MySQL ERP work, FastAPI services, and native Android clients. I care about
+                normalized data, failure states, and the ergonomics of data entry — because a system that is
+                technically correct but slow to use is still a broken system.
+              </p>
+              <p>
+                I studied Information Technology at G H Patel College of Engineering &amp; Technology and interned
+                at AppCrown Infotech in Surat, working on Android screens, REST integration, and local SQLite
+                persistence.
+              </p>
+            </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 pt-2">
-              <div class="border border-ink bg-surface p-5 rounded-xl sm:col-span-2 lg:col-span-5">
-                <div class="font-display font-bold text-3xl sm:text-4xl text-ink">04</div>
-                <div class="font-mono text-xs uppercase tracking-wider text-ash mt-1">Selected Systems</div>
-                <p class="text-xs text-ash mt-2">2 public repos + 2 private case studies across ERP, academic portals,
-                  event ops &amp; RAG AI.</p>
-              </div>
-              <div class="border border-ink bg-surface p-5 rounded-xl lg:col-span-4">
-                <div class="font-display font-bold text-3xl sm:text-4xl text-vermilionDark">11+</div>
-                <div class="font-mono text-xs uppercase tracking-wider text-ash mt-1">Role Portals</div>
-                <p class="text-xs text-ash mt-2">Admin, teacher, student, and parent workflows in the SVM academic ERP ,
-                  Hariom ERP &amp; GCET Diploma Event ERP.
+            <blockquote class="callout mt-8">
+              <strong>The interface is part of the system.</strong> If the data entry is slow, the schema is not
+              finished.
+            </blockquote>
+
+            <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-8">
+              <div class="border-t border-ink pt-4">
+                <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-vermilionDark">
+                  Experience
+                </p>
+                <h3 class="mt-2 font-display text-xl font-bold tracking-tight text-ink">
+                  Android &amp; Backend Developer Intern
+                </h3>
+                <p class="mt-1 text-sm leading-relaxed text-ash">
+                  AppCrown Infotech · Surat, Gujarat
+                </p>
+                <p class="mt-3 text-sm leading-relaxed text-ash">
+                  Native Android screens in Java, REST API integration, SQLite CRUD persistence, and debugging
+                  for screen responsiveness.
                 </p>
               </div>
-              <div class="border border-ink bg-surface p-5 rounded-xl lg:col-span-3">
-                <div class="font-display font-bold text-3xl sm:text-4xl text-ink">8.31</div>
-                <div class="font-mono text-xs uppercase tracking-wider text-ash mt-1">Diploma IT CGPA</div>
-                <p class="text-xs text-ash mt-2">GH Patel College of Engineering &amp; Technology (GCET).</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <section id="projects" class="border-b border-ink py-16 sm:py-24 bg-surface/60">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal-up">
-          <div>
-            <span class="font-mono text-xs font-bold uppercase tracking-widest text-vermilionDark block mb-2">02 //
-              SELECTED WORK</span>
-            <h2 class="font-display font-bold text-3xl sm:text-5xl tracking-tight text-ink">
-              Selected Systems &amp; Case Studies
-            </h2>
-          </div>
-
-          <div class="flex flex-col items-start md:items-end gap-2">
-            <div id="projectFilters" class="flex flex-wrap gap-2" role="group" aria-label="Filter projects by category">
-              <button type="button" data-filter="all" aria-pressed="true"
-                class="filter-btn active px-4 py-2.5 rounded-md font-mono text-xs uppercase tracking-wider border border-ink bg-paper text-ink transition cursor-pointer">
-                All (<span id="allProjectCount">04</span>)
-              </button>
-              <button type="button" data-filter="erp" aria-pressed="false"
-                class="filter-btn px-4 py-2.5 rounded-md font-mono text-xs uppercase tracking-wider border border-ink bg-paper text-ink transition cursor-pointer">
-                Enterprise ERP
-              </button>
-              <button type="button" data-filter="ai" aria-pressed="false"
-                class="filter-btn px-4 py-2.5 rounded-md font-mono text-xs uppercase tracking-wider border border-ink bg-paper text-ink transition cursor-pointer">
-                AI &amp; RAG
-              </button>
-              <button type="button" data-filter="web" aria-pressed="false"
-                class="filter-btn px-4 py-2.5 rounded-md font-mono text-xs uppercase tracking-wider border border-ink bg-paper text-ink transition cursor-pointer">
-                Web Systems
-              </button>
-            </div>
-
-            <div id="visibilityFilters" class="flex flex-wrap items-center gap-2" role="group"
-              aria-label="Filter projects by repository visibility">
-              <span class="font-mono text-[10px] uppercase tracking-widest text-ash"
-                aria-hidden="true">Visibility</span>
-              <button type="button" data-visibility-filter="public" aria-pressed="false"
-                aria-label="Show public repositories only"
-                class="filter-btn px-3 py-2 rounded-md font-mono text-[11px] uppercase tracking-wider border border-ink bg-paper text-ink transition cursor-pointer">
-                Public Repos
-              </button>
-              <button type="button" data-visibility-filter="private" aria-pressed="false"
-                aria-label="Show private case studies only"
-                class="filter-btn px-3 py-2 rounded-md font-mono text-[11px] uppercase tracking-wider border border-ink bg-paper text-ink transition cursor-pointer">
-                Private Studies
-              </button>
-            </div>
-
-            <p id="projectDataStatus" class="visually-hidden" role="status" aria-live="polite"
-              aria-atomic="true"></p>
-          </div>
-        </div>
-
-        <div id="projectsGrid" data-source="static" class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-
-          <!-- PROJECT 01: GCET Event Management System (Private Academic Case Study) -->
-          <article data-category="web" data-visibility="private" data-slug="gcet-event-management-system"
-            class="project-card editorial-card rounded-xl p-6 sm:p-8 flex flex-col justify-between reveal-up">
-            <div>
-              <div class="flex items-center justify-between gap-4 border-b border-hairline pb-4 mb-5">
-                <span class="font-mono text-xs font-bold text-vermilionDark">REPO_01 // CAMPUS OPERATIONS</span>
-                <span class="font-mono text-[11px] px-2.5 py-1 rounded bg-surface border border-ink text-ink">Private
-                  Case Study</span>
-              </div>
-
-              <h3 class="font-display font-bold text-2xl sm:text-3xl text-ink tracking-tight">
-                GCET Event Management System
-              </h3>
-
-              <p class="mt-3 text-sm sm:text-base text-ash leading-relaxed">
-                End-to-end college event orchestration platform built for G H Patel College of Engineering &amp;
-                Technology (GCET). Streamlines event scheduling, student registrations, faculty/coordinator approvals,
-                and automated participation tracking. Source is private; walkthrough available on request.
-              </p>
-
-              <!-- Tech Stack Pills -->
-              <div class="mt-5 flex flex-wrap gap-2 font-mono text-xs">
-                <span class="px-2.5 py-1 bg-surface border border-hairline rounded text-ink">Html.5</span>
-                <span class="px-2.5 py-1 bg-surface border border-hairline rounded text-ink">MySQL</span>
-                <span class="px-2.5 py-1 bg-surface border border-hairline rounded text-ink">JavaScript</span>
-                <span class="px-2.5 py-1 bg-surface border border-hairline rounded text-ink">Role-Based Auth</span>
-                <span class="px-2.5 py-1 bg-surface border border-hairline rounded text-ink">Python</span>
-                <span class="px-2.5 py-1 bg-surface border border-hairline rounded text-ink">CSS</span>
-              </div>
-            </div>
-
-            <!-- Action Bar -->
-            <div class="mt-8 pt-4 border-t border-hairline flex flex-wrap items-center justify-between gap-3">
-              <button type="button" data-project="gcet" aria-haspopup="dialog" aria-controls="projectModal"
-                class="font-mono text-xs font-semibold uppercase tracking-wider text-ink hover:text-vermilionDark inline-flex items-center gap-1.5 cursor-pointer interactive-target">
-                <span>[+] Inspect Architecture</span>
-              </button>
-
-              <a href="#contact"
-                class="btn-brutal bg-ink text-paper hover:bg-vermilionDark font-mono text-xs font-semibold px-4 py-2.5 rounded-md inline-flex items-center gap-2 interactive-target">
-                <span>Request Walkthrough</span>
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"
-                  aria-hidden="true">
-                  <path stroke-linecap="square" d="M7 17L17 7M7 7h10v10" />
-                </svg>
-              </a>
-            </div>
-          </article>
-
-          <!-- PROJECT 02: Summra AI (Public Repository) -->
-          <article data-category="ai" data-visibility="public" data-slug="summra-ai"
-            class="project-card editorial-card rounded-xl p-6 sm:p-8 flex flex-col justify-between reveal-up">
-            <div>
-              <div class="flex items-center justify-between gap-4 border-b border-hairline pb-4 mb-5">
-                <span class="font-mono text-xs font-bold text-vermilionDark">REPO_02 // RAG DOCUMENT INTELLIGENCE</span>
-                <span class="font-mono text-[11px] px-2.5 py-1 rounded bg-surface border border-ink text-ink">Public
-                  Repo</span>
-              </div>
-
-              <h3 class="font-display font-bold text-2xl sm:text-3xl text-ink tracking-tight">
-                Summra AI — PDF Summarizer &amp; Q&amp;A
-              </h3>
-
-              <p class="mt-3 text-sm sm:text-base text-ash leading-relaxed">
-                Native Kotlin Android client (Jetpack Compose, Room, Material 3) paired with a Python FastAPI RAG
-                backend. Parses PDFs, indexes semantic embeddings in ChromaDB, and routes queries through OpenRouter
-                LLMs for context-grounded summaries and document Q&amp;A.
-              </p>
-
-              <!-- Tech Stack Pills -->
-              <div class="mt-5 flex flex-wrap gap-2 font-mono text-xs">
-                <span class="px-2.5 py-1 bg-surface border border-hairline rounded text-ink">Kotlin</span>
-                <span class="px-2.5 py-1 bg-surface border border-hairline rounded text-ink">Jetpack Compose</span>
-                <span class="px-2.5 py-1 bg-surface border border-hairline rounded text-ink">FastAPI</span>
-                <span class="px-2.5 py-1 bg-surface border border-hairline rounded text-ink">ChromaDB</span>
-                <span class="px-2.5 py-1 bg-surface border border-hairline rounded text-ink">OpenRouter API</span>
-                <span class="px-2.5 py-1 bg-surface border border-hairline rounded text-ink">RAG</span>
-              </div>
-            </div>
-
-            <!-- Action Bar -->
-            <div class="mt-8 pt-4 border-t border-hairline flex flex-wrap items-center justify-between gap-3">
-              <button type="button" data-project="summra" aria-haspopup="dialog" aria-controls="projectModal"
-                class="font-mono text-xs font-semibold uppercase tracking-wider text-ink hover:text-vermilionDark inline-flex items-center gap-1.5 cursor-pointer interactive-target">
-                <span>[+] Inspect Architecture</span>
-              </button>
-
-              <a href="https://github.com/codeb8624-hash/Summra-AI" target="_blank" rel="noopener noreferrer"
-                class="btn-brutal bg-ink text-paper hover:bg-vermilionDark font-mono text-xs font-semibold px-4 py-2.5 rounded-md inline-flex items-center gap-2 interactive-target">
-                <span>GitHub Repo</span>
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"
-                  aria-hidden="true">
-                  <path stroke-linecap="square" d="M7 17L17 7M7 7h10v10" />
-                </svg>
-              </a>
-            </div>
-          </article>
-
-          <!-- PROJECT 03: SVM School Management System (Public Repository) -->
-          <article data-category="erp web" data-visibility="public" data-slug="svm-school-management-system"
-            class="project-card editorial-card rounded-xl p-6 sm:p-8 flex flex-col justify-between reveal-up">
-            <div>
-              <div class="flex items-center justify-between gap-4 border-b border-hairline pb-4 mb-5">
-                <span class="font-mono text-xs font-bold text-vermilionDark">REPO_03 // INSTITUTIONAL ERP</span>
-                <span class="font-mono text-[11px] px-2.5 py-1 rounded bg-surface border border-ink text-ink">Public
-                  Repo</span>
-              </div>
-
-              <h3 class="font-display font-bold text-2xl sm:text-3xl text-ink tracking-tight">
-                SVM School Management System
-              </h3>
-
-              <p class="mt-3 text-sm sm:text-base text-ash leading-relaxed">
-                Multi-role academic ERP supporting Admin, Teacher, Student, and Parent portals. PHP/MySQL workflows
-                cover attendance, results, study materials, notices, student records, and fee management with Razorpay
-                payment references.
-              </p>
-
-              <!-- Tech Stack Pills -->
-              <div class="mt-5 flex flex-wrap gap-2 font-mono text-xs">
-                <span class="px-2.5 py-1 bg-surface border border-hairline rounded text-ink">PHP</span>
-                <span class="px-2.5 py-1 bg-surface border border-hairline rounded text-ink">MySQL</span>
-                <span class="px-2.5 py-1 bg-surface border border-hairline rounded text-ink">AJAX</span>
-                <span class="px-2.5 py-1 bg-surface border border-hairline rounded text-ink">4 Role Portals</span>
-                <span class="px-2.5 py-1 bg-surface border border-hairline rounded text-ink">Razorpay</span>
-              </div>
-            </div>
-
-            <!-- Action Bar -->
-            <div class="mt-8 pt-4 border-t border-hairline flex flex-wrap items-center justify-between gap-3">
-              <button type="button" data-project="svm" aria-haspopup="dialog" aria-controls="projectModal"
-                class="font-mono text-xs font-semibold uppercase tracking-wider text-ink hover:text-vermilionDark inline-flex items-center gap-1.5 cursor-pointer interactive-target">
-                <span>[+] Inspect Architecture</span>
-              </button>
-
-              <a href="https://github.com/codeb8624-hash/SVM-school-management-system" target="_blank"
-                rel="noopener noreferrer"
-                class="btn-brutal bg-ink text-paper hover:bg-vermilionDark font-mono text-xs font-semibold px-4 py-2.5 rounded-md inline-flex items-center gap-2 interactive-target">
-                <span>GitHub Repo</span>
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"
-                  aria-hidden="true">
-                  <path stroke-linecap="square" d="M7 17L17 7M7 7h10v10" />
-                </svg>
-              </a>
-            </div>
-          </article>
-
-          <!-- PROJECT 04: Hariom Machinery ERP (Private Client Case Study) -->
-          <article data-category="erp" data-visibility="private" data-slug="hariom-machinery-erp"
-            class="project-card editorial-card rounded-xl p-6 sm:p-8 flex flex-col justify-between reveal-up">
-            <div>
-              <div class="flex items-center justify-between gap-4 border-b border-hairline pb-4 mb-5">
-                <span class="font-mono text-xs font-bold text-vermilionDark">REPO_04 // INDUSTRIAL OPERATIONS</span>
-                <span class="font-mono text-[11px] px-2.5 py-1 rounded bg-surface border border-ink text-ink">Private
-                  Case Study</span>
-              </div>
-
-              <h3 class="font-display font-bold text-2xl sm:text-3xl text-ink tracking-tight">
-                Hariom Machinery ERP
-              </h3>
-
-              <p class="mt-3 text-sm sm:text-base text-ash leading-relaxed">
-                Custom industrial resource planning platform built to digitize machinery inventory management, order
-                tracking, billing/invoicing workflows, and operational reporting—replacing error-prone manual ledger
-                books with structured relational workflows. Source is private; walkthrough available on request.
-              </p>
-
-              <!-- Tech Stack Pills -->
-              <div class="mt-5 flex flex-wrap gap-2 font-mono text-xs">
-                <span class="px-2.5 py-1 bg-surface border border-hairline rounded text-ink">Full-Stack Web</span>
-                <span class="px-2.5 py-1 bg-surface border border-hairline rounded text-ink">Relational SQL</span>
-                <span class="px-2.5 py-1 bg-surface border border-hairline rounded text-ink">Inventory &amp;
-                  Billing</span>
-                <span class="px-2.5 py-1 bg-surface border border-hairline rounded text-ink">ERP Workflows</span>
-              </div>
-            </div>
-
-            <!-- Action Bar -->
-            <div class="mt-8 pt-4 border-t border-hairline flex flex-wrap items-center justify-between gap-3">
-              <button type="button" data-project="hariom" aria-haspopup="dialog" aria-controls="projectModal"
-                class="font-mono text-xs font-semibold uppercase tracking-wider text-ink hover:text-vermilionDark inline-flex items-center gap-1.5 cursor-pointer interactive-target">
-                <span>[+] Inspect Architecture</span>
-              </button>
-
-              <a href="#contact"
-                class="btn-brutal bg-ink text-paper hover:bg-vermilionDark font-mono text-xs font-semibold px-4 py-2.5 rounded-md inline-flex items-center gap-2 interactive-target">
-                <span>Request Walkthrough</span>
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"
-                  aria-hidden="true">
-                  <path stroke-linecap="square" d="M7 17L17 7M7 7h10v10" />
-                </svg>
-              </a>
-            </div>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- 03 // EXPERIENCE & EDUCATION -->
-    <section id="experience" class="border-b border-ink py-16 sm:py-24">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
-          <!-- Left Header -->
-          <div class="lg:col-span-4 reveal-up">
-            <span class="font-mono text-xs font-bold uppercase tracking-widest text-vermilionDark block mb-2">03 //
-              EXPERIENCE &amp; ACADEMICS</span>
-            <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-ink">
-              Industry Internship &amp; Foundation
-            </h2>
-            <p class="mt-4 text-sm text-ash leading-relaxed">
-              Hands-on development exposure across native Android Java &amp; Kotlin clients, RESTful API integration,
-              and
-              local SQLite persistence alongside strong academic standing in Information Technology.
-            </p>
-          </div>
-
-          <!-- Right Timeline Cards -->
-          <div class="lg:col-span-8 space-y-6 reveal-up delay-100">
-            <!-- Internship Card -->
-            <div class="border border-ink bg-paper rounded-xl p-6 sm:p-7 relative">
-              <div class="flex flex-wrap items-start justify-between gap-2 border-b border-hairline pb-4 mb-4">
-                <div>
-                  <span class="font-mono text-xs font-semibold uppercase text-vermilionDark">INTERNSHIP // MOBILE &amp;
-                    BACKEND</span>
-                  <h3 class="font-display font-bold text-xl sm:text-2xl text-ink mt-1">
-                    Android &amp; Backend Developer Intern
-                  </h3>
-                  <p class="font-mono text-xs text-ash mt-0.5">AppCrown Infotech • Surat, Gujarat</p>
-                </div>
-                <span class="font-mono text-xs px-3 py-1 bg-surface border border-ink rounded-full">
-                  Java &amp; Kotlin • Android Studio • REST
-                </span>
-              </div>
-
-              <ul class="space-y-2.5 text-sm sm:text-base text-ink/90 list-disc pl-5 marker:text-vermilion">
-                <li>Engineered native Android UI screens and modular features in Java using Android Studio.</li>
-                <li>Integrated REST API endpoints enabling real-time data synchronization between mobile clients and
-                  backend services.</li>
-                <li>Implemented local SQLite CRUD persistence layers for offline-resilient feature storage.</li>
-                <li>Profiled, debugged, and resolved application bottlenecks to improve screen responsiveness and load
-                  performance.</li>
-              </ul>
-            </div>
-
-            <!-- Education & Certification Grid -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <div class="border border-ink bg-surface rounded-xl p-6">
-                <span class="font-mono text-xs font-semibold uppercase text-vermilionDark">EDUCATION // 2026</span>
-                <h3 class="font-display font-bold text-lg sm:text-xl text-ink mt-1">
+              <div class="border-t border-ink pt-4">
+                <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-vermilionDark">
+                  Education
+                </p>
+                <h3 class="mt-2 font-display text-xl font-bold tracking-tight text-ink">
                   Diploma in Information Technology
                 </h3>
-                <p class="text-sm text-ash mt-1">GH Patel College of Engineering &amp; Technology (GCET), Anand</p>
-                <div class="mt-4 pt-3 border-t border-hairline flex items-center justify-between font-mono text-xs">
-                  <span class="text-ash">CUMULATIVE GPA</span>
-                  <span class="font-bold text-ink bg-paper px-2.5 py-1 border border-ink rounded">8.31 / 10</span>
-                </div>
-              </div>
-
-              <div class="border border-ink bg-surface rounded-xl p-6 flex flex-col justify-between">
-                <div>
-                  <span class="font-mono text-xs font-semibold uppercase text-vermilionDark">CERTIFICATION</span>
-                  <h3 class="font-display font-bold text-lg sm:text-xl text-ink mt-1">
-                    Python Essentials 1
-                  </h3>
-                  <p class="text-sm text-ash mt-1">Cisco Networking Academy</p>
-                </div>
-                <div class="mt-4 pt-3 border-t border-hairline flex items-center justify-between font-mono text-xs">
-                  <span class="text-ash">CREDENTIAL STATUS</span>
-                  <span class="font-bold text-sage">COMPLETED</span>
-                </div>
+                <p class="mt-1 text-sm leading-relaxed text-ash">
+                  GH Patel College of Engineering &amp; Technology · Anand
+                </p>
+                <p class="mt-3 font-mono text-xs uppercase tracking-wider text-ash">
+                  2026 / CGPA 8.31 of 10
+                </p>
               </div>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- 04 // TECHNICAL MATRIX -->
-    <section id="skills" class="border-b border-ink py-16 sm:py-24 bg-surface/60">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="mb-12 reveal-up">
-          <span class="font-mono text-xs font-bold uppercase tracking-widest text-vermilionDark block mb-2">04 //
-            TECHNICAL MATRIX</span>
-          <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-ink">
-            Languages, Frameworks &amp; Infrastructure
-          </h2>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal-up delay-100">
-          <!-- Column 1: Languages -->
-          <div class="border border-ink bg-paper rounded-xl p-6">
-            <div
-              class="font-mono text-xs font-bold uppercase tracking-wider text-vermilionDark border-b border-hairline pb-3 mb-4">
-              01 / LANGUAGES
+          <div class="lg:col-span-5 reveal-up delay-100">
+            <div class="border border-ink bg-surface p-6">
+              <p class="eyebrow">Record</p>
+              <dl class="record-table mt-4">
+                <div class="record-row"><dt>Based in</dt><dd>Anand, Gujarat, India</dd></div>
+                <div class="record-row"><dt>Focus</dt><dd>Backend systems, data, retrieval, Android</dd></div>
+                <div class="record-row"><dt>Certification</dt><dd>Python Essentials 1 — Cisco Networking Academy</dd></div>
+                <div class="record-row"><dt>Availability</dt><dd>Full-stack and backend roles</dd></div>
+                <div class="record-row"><dt>Coordinates</dt><dd class="font-mono text-xs">22.5645° N / 72.9289° E</dd></div>
+              </dl>
             </div>
-            <ul class="space-y-2.5 font-mono text-sm">
-              <li class="flex items-center justify-between"><span>Python</span><span
-                  class="text-xs text-ash">Core</span></li>
-              <li class="flex items-center justify-between"><span>JavaScript (ES6+)</span><span
-                  class="text-xs text-ash">Core</span></li>
-              <li class="flex items-center justify-between"><span>PHP</span><span
-                  class="text-xs text-ash">Backend</span></li>
-              <li class="flex items-center justify-between"><span>Java</span><span
-                  class="text-xs text-ash">Android</span></li>
-              <li class="flex items-center justify-between"><span>Kotlin</span><span
-                  class="text-xs text-ash">Android</span></li>
-              <li class="flex items-center justify-between"><span>SQL</span><span
-                  class="text-xs text-ash">Relational</span></li>
-            </ul>
-          </div>
 
-          <!-- Column 2: Backend & APIs -->
-          <div class="border border-ink bg-paper rounded-xl p-6">
-            <div
-              class="font-mono text-xs font-bold uppercase tracking-wider text-vermilionDark border-b border-hairline pb-3 mb-4">
-              02 / BACKEND &amp; APIS
-            </div>
-            <ul class="space-y-2.5 font-mono text-sm">
-              <li class="flex items-center justify-between"><span>FastAPI</span><span class="text-xs text-ash">Async
-                  REST</span></li>
-              <li class="flex items-center justify-between"><span>Flask</span><span
-                  class="text-xs text-ash">Micro-APIs</span></li>
-              <li class="flex items-center justify-between"><span>RESTful Architecture</span><span
-                  class="text-xs text-ash">JSON</span></li>
-              <li class="flex items-center justify-between"><span>JWT Authentication</span><span
-                  class="text-xs text-ash">Security</span></li>
-              <li class="flex items-center justify-between"><span>Razorpay Webhooks</span><span
-                  class="text-xs text-ash">Payments</span></li>
-            </ul>
-          </div>
-
-          <!-- Column 3: Frontend & Mobile -->
-          <div class="border border-ink bg-paper rounded-xl p-6">
-            <div
-              class="font-mono text-xs font-bold uppercase tracking-wider text-vermilionDark border-b border-hairline pb-3 mb-4">
-              03 / FRONTEND &amp; MOBILE
-            </div>
-            <ul class="space-y-2.5 font-mono text-sm">
-              <li class="flex items-center justify-between"><span>React.js</span><span
-                  class="text-xs text-ash">SPA</span></li>
-              <li class="flex items-center justify-between"><span>Tailwind CSS</span><span class="text-xs text-ash">UI
-                  Systems</span></li>
-              <li class="flex items-center justify-between"><span>HTML5 / CSS3</span><span
-                  class="text-xs text-ash">Semantic</span></li>
-              <li class="flex items-center justify-between"><span>AJAX / Fetch</span><span
-                  class="text-xs text-ash">Dynamic</span></li>
-              <li class="flex items-center justify-between"><span>Jetpack Compose</span><span
-                  class="text-xs text-ash">Native UI</span></li>
-              <li class="flex items-center justify-between"><span>Android Studio</span><span
-                  class="text-xs text-ash">Tooling</span></li>
-            </ul>
-          </div>
-
-          <!-- Column 4: Data, Vector & Tools -->
-          <div class="border border-ink bg-paper rounded-xl p-6">
-            <div
-              class="font-mono text-xs font-bold uppercase tracking-wider text-vermilionDark border-b border-hairline pb-3 mb-4">
-              04 / DATA, AI &amp; DEVOPS
-            </div>
-            <ul class="space-y-2.5 font-mono text-sm">
-              <li class="flex items-center justify-between"><span>MySQL</span><span
-                  class="text-xs text-ash">RDBMS</span></li>
-              <li class="flex items-center justify-between"><span>Room / SQLite</span><span
-                  class="text-xs text-ash">Embedded</span></li>
-              <li class="flex items-center justify-between"><span>ChromaDB</span><span class="text-xs text-ash">Vector
-                  DB</span></li>
-              <li class="flex items-center justify-between"><span>RAG &amp; OpenRouter</span><span
-                  class="text-xs text-ash">LLM Ops</span></li>
-              <li class="flex items-center justify-between"><span>Git &amp; GitHub</span><span
-                  class="text-xs text-ash">Version Ctrl</span></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 05 // DIRECT CONTACT & REAL-WORLD PROBLEM SOLVING -->
-    <section id="contact" tabindex="-1" aria-labelledby="contactTitle" class="py-16 sm:py-24">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="editorial-card rounded-2xl p-6 sm:p-12 bg-paper">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            <!-- Left Pitch -->
-            <div class="lg:col-span-6 space-y-6">
-              <span class="font-mono text-xs font-bold uppercase tracking-widest text-vermilionDark block">05 //
-                INITIATE COLLABORATION</span>
-              <h2 id="contactTitle"
-                class="font-display font-bold text-3xl sm:text-5xl tracking-tight text-ink leading-tight">
-                Ready to Build Real-World Systems Together.
-              </h2>
-              <p class="text-base text-ash leading-relaxed">
-                Looking for a hungry Junior Full-Stack Developer or want to architect a practical product that solves a
-                real operational problem? Reach out directly via email, phone, or GitHub.
+            <div class="mt-4 border border-ink bg-paper p-6">
+              <div class="flex items-start justify-between gap-3">
+                <p class="eyebrow">Currently building</p>
+                <span class="badge badge--progress">Foundation</span>
+              </div>
+              <h3 class="mt-3 font-display text-xl font-bold tracking-tight text-ink">CareerSetu AI</h3>
+              <p class="mt-2 text-sm leading-relaxed text-ash">
+                A Smart India Hackathon foundation for internship discovery: FastAPI, PostgreSQL, JWT auth, and
+                STUDENT / PROVIDER / ADMIN roles. The recommendation engine is planned, not shipped.
               </p>
-
-              <!-- Direct Contact Chips -->
-              <div class="space-y-3 pt-2 font-mono text-xs sm:text-sm">
-                <div class="flex flex-wrap items-center gap-3">
-                  <button type="button" data-copy="kadiyayug3110@gmail.com" data-copy-msg="Email address copied!"
-                    class="btn-brutal bg-surface px-4 py-2.5 rounded-md inline-flex items-center gap-2 hover:bg-vermilionDark hover:text-paper cursor-pointer interactive-target">
-                    <span>EMAIL: kadiyayug3110@gmail.com</span>
-                    <span class="text-[10px] opacity-75">[COPY]</span>
-                  </button>
-                </div>
-
-                <div class="flex flex-wrap items-center gap-3">
-                  <button type="button" data-copy="+91 9586170176" data-copy-msg="Phone number copied!"
-                    class="btn-brutal bg-surface px-4 py-2.5 rounded-md inline-flex items-center gap-2 hover:bg-ink hover:text-paper cursor-pointer interactive-target">
-                    <span>PHONE: +91&nbsp;9586170176</span>
-                    <span class="text-[10px] opacity-75">[COPY]</span>
-                  </button>
-                  <a href="tel:+919586170176"
-                    class="font-mono text-xs underline underline-offset-4 hover:text-vermilionDark interactive-target">CALL&nbsp;↗</a>
-                </div>
-
-                <div class="pt-2 flex items-center gap-4 text-xs text-ash">
-                  <span>LOCATION: Anand, Gujarat, India</span>
-                  <span aria-hidden="true">•</span>
-                  <a href="https://github.com/codeb8624-hash" target="_blank" rel="noopener noreferrer"
-                    class="text-ink underline hover:text-vermilionDark interactive-target">GitHub Profile ↗</a>
-                </div>
-              </div>
+              <a href="https://github.com/codeb8624-hash/CareerSetu-AI" target="_blank" rel="noopener noreferrer"
+                class="link-arrow mt-4">
+                Public repository
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"
+                  aria-hidden="true">
+                  <path stroke-linecap="square" d="M7 17L17 7M7 7h10v10" />
+                </svg>
+              </a>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-            <!-- Right Interactive Quick-Brief Composer -->
-            <div class="lg:col-span-6 bg-surface border border-ink rounded-xl p-6">
-              <div
-                class="font-mono text-xs font-bold uppercase tracking-wider text-ink border-b border-hairline pb-3 mb-3">
-                QUICK_DISPATCH // SEND MESSAGE OR PROBLEM BRIEF
+    <section id="contact" class="section section--surface" tabindex="-1" aria-labelledby="contact-title">
+      <div class="shell">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <div class="lg:col-span-6 reveal-up">
+            <p class="eyebrow">04 / Contact</p>
+            <h2 id="contact-title" class="section-title mt-4">Have a system worth building?</h2>
+            <p class="section-lede mt-5">
+              I am open to full-stack and backend roles, and to focused product work where the problem is real.
+              Email is the fastest route. For a private case-study walkthrough, mention the project in the message.
+            </p>
+
+            <dl class="mt-8 border-t border-ink">
+              <div class="record-row sm:grid-cols-[8rem_1fr]">
+                <dt>Email</dt>
+                <dd>
+                  <a href="mailto:kadiyayug3110@gmail.com" class="font-semibold underline decoration-vermilion decoration-2 underline-offset-4">
+                    kadiyayug3110@gmail.com
+                  </a>
+                  <button type="button" data-copy="kadiyayug3110@gmail.com" data-copy-msg="Email address copied."
+                    class="ml-2 align-middle font-mono text-[10px] uppercase tracking-wider text-ash hover:text-vermilionDark">
+                    [copy]
+                  </button>
+                </dd>
               </div>
-              <p id="formHint" class="text-xs text-ash leading-relaxed mb-5">
-                Sends directly to my secure inquiry inbox. If the API is unavailable, you'll be offered a prefilled
-                email draft instead.
+              <div class="record-row sm:grid-cols-[8rem_1fr]">
+                <dt>GitHub</dt>
+                <dd>
+                  <a href="https://github.com/codeb8624-hash" target="_blank" rel="noopener noreferrer"
+                    class="underline decoration-hairline decoration-2 underline-offset-4 hover:text-vermilionDark">
+                    github.com/codeb8624-hash
+                  </a>
+                </dd>
+              </div>
+              <div class="record-row sm:grid-cols-[8rem_1fr]">
+                <dt>Résumé</dt>
+                <dd><a href="resume.html" class="underline decoration-hairline decoration-2 underline-offset-4 hover:text-vermilionDark">View and download</a></dd>
+              </div>
+              <div class="record-row sm:grid-cols-[8rem_1fr]">
+                <dt>Location</dt>
+                <dd>Anand, Gujarat, India · IST</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="lg:col-span-6 reveal-up delay-100">
+            <div class="editorial-card p-6 sm:p-8">
+              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-hairline pb-3 mb-4">
+                <p class="font-mono text-xs font-bold uppercase tracking-wider text-ink">Direct dispatch</p>
+                <span class="font-mono text-[9px] uppercase tracking-[0.12em] text-ash">API / email fallback</span>
+              </div>
+              <p id="formHint" class="text-xs leading-relaxed text-ash mb-5">
+                Sends to the site’s secure inquiry inbox. If the API is unavailable, the form prepares a
+                prefilled email draft instead.
               </p>
 
               <noscript>
-                <p class="text-sm text-ink leading-relaxed mb-2">
-                  JavaScript is off, so the quick-dispatch composer is unavailable. Email
-                  <a href="mailto:kadiyayug3110@gmail.com"
-                    class="text-vermilionDark underline underline-offset-4">kadiyayug3110@gmail.com</a>
-                  with your role or problem brief.
+                <p class="text-sm leading-relaxed text-ink mb-2">
+                  JavaScript is off, so the composer is unavailable. Email
+                  <a href="mailto:kadiyayug3110@gmail.com" class="text-vermilionDark underline underline-offset-4">kadiyayug3110@gmail.com</a>
+                  with the role or problem brief.
                 </p>
               </noscript>
 
               <form id="contactForm" class="space-y-4" aria-describedby="formHint formStatus">
                 <div>
-                  <label for="senderName" class="block font-mono text-xs uppercase text-ash mb-1.5">Your Name /
-                    Organization</label>
+                  <label for="senderName" class="block font-mono text-xs uppercase text-ash mb-1.5">Your name or
+                    organization</label>
                   <input type="text" id="senderName" name="name" autocomplete="name" required minlength="2"
                     maxlength="100" placeholder="Your name or team"
                     class="w-full min-h-[44px] px-3.5 py-2.5 bg-paper border border-ink rounded-md text-sm focus:ring-2 focus:ring-vermilionDark focus:ring-offset-2 focus:ring-offset-surface">
                 </div>
 
                 <div>
-                  <label for="senderEmail" class="block font-mono text-xs uppercase text-ash mb-1.5">Return
-                    Email</label>
+                  <label for="senderEmail" class="block font-mono text-xs uppercase text-ash mb-1.5">Return email</label>
                   <input type="email" id="senderEmail" name="email" autocomplete="email" required maxlength="254"
                     placeholder="name@company.com"
                     class="w-full min-h-[44px] px-3.5 py-2.5 bg-paper border border-ink rounded-md text-sm focus:ring-2 focus:ring-vermilionDark focus:ring-offset-2 focus:ring-offset-surface">
                 </div>
 
                 <div>
-                  <label for="projectTopic" class="block font-mono text-xs uppercase text-ash mb-1.5">Topic / Real-World
-                    Problem Scope</label>
-                  <textarea id="projectTopic" name="message" rows="4" required minlength="10" maxlength="5000"
-                    placeholder="Tell me about the role, API backend, or real-world problem you want to build..."
+                  <label for="projectTopic" class="block font-mono text-xs uppercase text-ash mb-1.5">Role or problem
+                    scope</label>
+                  <textarea id="projectTopic" name="message" rows="5" required minlength="10" maxlength="5000"
+                    placeholder="Tell me about the role, API, data problem, or system you want to build."
                     class="w-full px-3.5 py-2.5 bg-paper border border-ink rounded-md text-sm focus:ring-2 focus:ring-vermilionDark focus:ring-offset-2 focus:ring-offset-surface"></textarea>
                 </div>
 
                 <button type="submit" id="contactSubmit"
-                  class="form-submit w-full btn-brutal bg-vermilionDark text-paper font-mono text-xs sm:text-sm font-semibold uppercase tracking-wider py-3.5 rounded-md cursor-pointer interactive-target">
-                  <span id="contactSubmitLabel">Compose &amp; Dispatch Brief →</span>
+                  class="form-submit w-full btn-primary">
+                  <span id="contactSubmitLabel">Compose &amp; dispatch brief →</span>
                 </button>
                 <p id="formStatus" class="form-status text-xs leading-relaxed" role="status" aria-live="polite"
                   aria-atomic="true"></p>
+                <p class="text-[10px] leading-relaxed text-ash">
+                  Your details are used to reply to this message. No newsletter, no resale, no automated follow-up.
+                </p>
               </form>
             </div>
           </div>
@@ -1353,1239 +920,521 @@
     </section>
   </main>
 
-  <footer class="border-t border-ink bg-ink text-paper py-8">
-    <div
-      class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs">
-      <div>
-        © <span id="currentYear"></span> YUG SATHAVARA. ENGINEERED WITH PRECISION IN ANAND, GUJARAT.
+  <footer class="border-t border-ink bg-ink text-paper py-10">
+    <div class="shell grid grid-cols-1 md:grid-cols-12 gap-8">
+      <div class="md:col-span-5">
+        <a href="#main-content" class="inline-flex items-center gap-3">
+          <span
+            class="w-9 h-9 bg-paper text-ink font-mono font-bold text-sm flex items-center justify-center rounded-md">YS</span>
+          <span class="font-display text-sm font-bold tracking-tight">YUG SATHAVARA</span>
+        </a>
+        <p class="mt-4 max-w-[36ch] text-sm leading-relaxed text-paper/60">
+          Full-stack developer in Anand, Gujarat. Backend systems, retrieval pipelines, and operational software.
+        </p>
       </div>
-      <div class="flex items-center gap-6">
-        <a href="https://github.com/codeb8624-hash" target="_blank" rel="noopener noreferrer"
-          class="justify-center min-w-[44px] hover:text-amber transition-colors interactive-target">GITHUB</a>
-        <a href="mailto:kadiyayug3110@gmail.com"
-          class="justify-center min-w-[44px] hover:text-amber transition-colors interactive-target">EMAIL</a>
-        <a href="#top" class="justify-center min-w-[44px] hover:text-amber transition-colors interactive-target">BACK TO
-          TOP ↑</a>
+
+      <nav aria-label="Footer" class="md:col-span-4">
+        <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-paper/60">Index</p>
+        <div class="mt-3 grid grid-cols-2 gap-x-6">
+          <a href="#work" class="inline-flex min-h-[44px] items-center font-mono text-xs uppercase tracking-wider text-paper/75 hover:text-amber">Work</a>
+          <a href="#engineering" class="inline-flex min-h-[44px] items-center font-mono text-xs uppercase tracking-wider text-paper/75 hover:text-amber">Engineering</a>
+          <a href="#about" class="inline-flex min-h-[44px] items-center font-mono text-xs uppercase tracking-wider text-paper/75 hover:text-amber">About</a>
+          <a href="#contact" class="inline-flex min-h-[44px] items-center font-mono text-xs uppercase tracking-wider text-paper/75 hover:text-amber">Contact</a>
+          <a href="resume.html" class="inline-flex min-h-[44px] items-center font-mono text-xs uppercase tracking-wider text-paper/75 hover:text-amber">Résumé</a>
+          <a href="https://github.com/codeb8624-hash" target="_blank" rel="noopener noreferrer"
+            class="inline-flex min-h-[44px] items-center font-mono text-xs uppercase tracking-wider text-paper/75 hover:text-amber">GitHub ↗</a>
+        </div>
+      </nav>
+
+      <div class="md:col-span-3">
+        <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-paper/60">Colophon</p>
+        <p class="mt-3 text-xs leading-relaxed text-paper/60">
+          Semantic HTML, compiled Tailwind, and a FastAPI backend. Set in Space Grotesk, Plus Jakarta Sans, and
+          JetBrains Mono.
+        </p>
+        <p class="mt-4 font-mono text-[10px] uppercase tracking-wider text-paper/60">
+          © <span id="currentYear">2026</span> Yug Sathavara
+        </p>
       </div>
     </div>
   </footer>
 
-  <dialog id="projectModal" closedby="any" aria-labelledby="modalTitle" aria-describedby="modalProblem"
-    class="bg-paper border-2 border-ink rounded-xl max-w-2xl w-full p-6 sm:p-8 shadow-[8px_8px_0px_#E63900] max-h-[90vh] overflow-y-auto text-ink">
-    <div class="flex items-start justify-between gap-4 border-b border-hairline pb-4">
-      <div>
-        <span id="modalTag" class="font-mono text-xs font-bold uppercase text-vermilionDark">SYSTEM ARCHITECTURE</span>
-        <h1 id="modalTitle" class="font-display font-bold text-2xl sm:text-3xl text-ink mt-1">Project Title</h1>
-      </div>
-      <form method="dialog">
-        <button type="submit" id="modalCloseBtn" autofocus aria-label="Close Inspector"
-          class="p-2 min-w-[44px] inline-flex items-center justify-center border border-ink rounded-md hover:bg-vermilionDark hover:text-paper transition cursor-pointer">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
-            aria-hidden="true">
-            <path stroke-linecap="square" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </form>
-    </div>
-
-    <div class="mt-5 space-y-5">
-      <div>
-        <h2 class="font-mono text-xs font-bold uppercase text-ash mb-1.5">PROBLEM STATEMENT &amp; SYSTEM GOAL</h2>
-        <p id="modalProblem" class="text-sm sm:text-base text-ink leading-relaxed"></p>
-      </div>
-
-      <div class="bg-surface border border-ink rounded-lg p-4">
-        <h2 class="font-mono text-xs font-bold uppercase text-ink mb-2.5">KEY ARCHITECTURAL HIGHLIGHTS</h2>
-        <ul id="modalHighlights" class="space-y-2 text-sm text-ink/90 list-disc pl-5 marker:text-vermilion"></ul>
-      </div>
-
-      <div>
-        <h2 class="font-mono text-xs font-bold uppercase text-ash mb-2">TECHNOLOGY STACK</h2>
-        <div id="modalStack" class="flex flex-wrap gap-2 font-mono text-xs"></div>
-      </div>
-    </div>
-
-    <div class="mt-8 pt-4 border-t border-hairline flex flex-wrap items-center justify-between gap-3">
-      <form method="dialog">
-        <button type="submit"
-          class="font-mono text-xs uppercase text-ash hover:text-ink cursor-pointer inline-flex items-center interactive-target">
-          [ESC] Close Inspector
-        </button>
-      </form>
-      <a id="modalRepoLink" href="#" target="_blank" rel="noopener noreferrer"
-        class="btn-brutal bg-vermilionDark text-paper font-mono text-xs font-semibold uppercase tracking-wider px-5 py-3 min-h-[44px] rounded-md inline-flex items-center gap-2">
-        <span id="modalRepoLabel">Open Source Code on GitHub</span>
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"
-          aria-hidden="true">
-          <path stroke-linecap="square" d="M7 17L17 7M7 7h10v10" />
-        </svg>
-      </a>
-    </div>
-  </dialog>
-
-  <!-- API access is opt-in. Set window.PORTFOLIO_API_BASE before this script to
-       '/api/v1' for same-origin hosting or to the full API origin/path. -->
   <script>
-    const yearEl = document.getElementById('currentYear');
-    if (yearEl) yearEl.textContent = new Date().getFullYear();
+    (() => {
+      'use strict';
 
-    const projectDetails = {
-      gcet: {
-        tag: 'PRIVATE CASE STUDY // CAMPUS EVENT ORCHESTRATION',
-        title: 'GCET Event Management System',
-        problem: 'Coordinating college-wide technical and cultural events across multiple departments at GCET required centralizing event proposals, student registrations, approvals, and attendance verification into a single reliable portal.',
-        highlights: [
-          'Built structured role-based dashboards separating Student participants, Event Coordinators, and Administrative approvers.',
-          'Implemented conflict-free event scheduling, registration capacity validation, and participant status tracking.',
-          'Designed normalized relational MySQL tables to maintain clean audit trails of event approvals and participation history.'
-        ],
-        stack: ['PHP', 'MySQL', 'JavaScript', 'HTML5/CSS3', 'Role-Based Access Control'],
-        repoUrl: '#contact',
-        private: true
-      },
-      summra: {
-        tag: 'PUBLIC REPO // RAG AI & VECTOR SEARCH ENGINE',
-        title: 'Summra AI — PDF Summarizer & Q&A',
-        problem: 'Extracting useful, context-grounded insights from dense multi-page PDF documents requires semantic retrieval rather than naive prompt stuffing.',
-        highlights: [
-          'Built a native Kotlin Android client with Jetpack Compose, Room persistence, and Material 3 theming.',
-          'Engineered an asynchronous Python and FastAPI backend that parses PDFs into semantic chunks and indexes embeddings in ChromaDB.',
-          'Integrated OpenRouter LLM routing to synthesize summaries and answer questions from retrieved document context.'
-        ],
-        stack: ['Kotlin', 'Jetpack Compose', 'Room', 'FastAPI', 'ChromaDB', 'OpenRouter API', 'RAG'],
-        repoUrl: 'https://github.com/codeb8624-hash/Summra-AI',
-        private: false
-      },
-      svm: {
-        tag: 'PUBLIC REPO // MULTI-ROLE ACADEMIC ERP',
-        title: 'SVM School Management System',
-        problem: 'Schools relying on disconnected spreadsheets and paper registers face delays in daily attendance, student record retrieval, and fee reconciliation.',
-        highlights: [
-          'Built role-based dashboards for Admin, Teacher, Student, and Parent accounts.',
-          'Implemented PHP/MySQL and AJAX workflows for attendance, results, study materials, notices, and fee management.',
-          'Integrated Razorpay payment references into the fee management module for online transaction tracking.'
-        ],
-        stack: ['PHP', 'MySQL', 'AJAX', 'JavaScript', 'Razorpay'],
-        repoUrl: 'https://github.com/codeb8624-hash/SVM-school-management-system',
-        private: false
-      },
-      hariom: {
-        tag: 'PRIVATE CASE STUDY // INDUSTRIAL RESOURCE PLANNING',
-        title: 'Hariom Machinery ERP',
-        problem: 'Industrial machinery businesses need real-time visibility into spare parts and equipment inventory, customer orders, and invoicing to eliminate manual ledger errors.',
-        highlights: [
-          'Digitized end-to-end machinery inventory tracking, stock inward/outward logs, and supplier/client records.',
-          'Built structured billing and order lifecycle modules to streamline quotation-to-invoice generation.',
-          'Focused on fast data entry ergonomics and clear tabular reporting for day-to-day operational staff.'
-        ],
-        stack: ['Full-Stack Web', 'Relational SQL', 'Inventory Management', 'Billing & ERP Logic'],
-        repoUrl: '#contact',
-        private: true
+      const yearEl = document.getElementById('currentYear');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+      function normalizeApiBase(rawBase) {
+        if (typeof rawBase !== 'string') return null;
+        const trimmed = rawBase.trim();
+        if (!trimmed || !/^(https?:\/\/|\/(?!\/))/i.test(trimmed)) return null;
+
+        try {
+          const parsed = new URL(trimmed, window.location.href);
+          if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return null;
+          if (parsed.search || parsed.hash) return null;
+        } catch {
+          return null;
+        }
+
+        const base = trimmed.replace(/\/+$/, '');
+        if (/\/api\/v\d+$/i.test(base)) return base;
+        if (/\/api$/i.test(base)) return `${base}/v1`;
+        return `${base}/api/v1`;
       }
-    };
 
-    const projectSlugByKey = {
-      gcet: 'gcet-event-management-system',
-      summra: 'summra-ai',
-      svm: 'svm-school-management-system',
-      hariom: 'hariom-machinery-erp'
-    };
+      const API_BASE = normalizeApiBase(window.PORTFOLIO_API_BASE);
+      const API_TIMEOUT_MS = 8000;
+      const projectRows = Array.from(document.querySelectorAll('[data-project-row]'));
+      const projectDataStatus = document.getElementById('projectDataStatus');
+      const telemetrySent = new Set();
+      let projectFetchState = 'pending';
 
-    const curatedProjectMeta = {
-      gcet: {
-        key: 'gcet',
-        slug: projectSlugByKey.gcet,
-        label: 'REPO_01 // CAMPUS OPERATIONS',
-        categories: ['web']
-      },
-      summra: {
-        key: 'summra',
-        slug: projectSlugByKey.summra,
-        label: 'REPO_02 // RAG DOCUMENT INTELLIGENCE',
-        categories: ['ai']
-      },
-      svm: {
-        key: 'svm',
-        slug: projectSlugByKey.svm,
-        label: 'REPO_03 // INSTITUTIONAL ERP',
-        categories: ['erp', 'web']
-      },
-      hariom: {
-        key: 'hariom',
-        slug: projectSlugByKey.hariom,
-        label: 'REPO_04 // INDUSTRIAL OPERATIONS',
-        categories: ['erp']
+      function apiUrl(path) {
+        return `${API_BASE}${path.startsWith('/') ? path : `/${path}`}`;
       }
-    };
 
-    const slugToKey = {};
-    Object.keys(curatedProjectMeta).forEach(key => {
-      slugToKey[curatedProjectMeta[key].slug] = key;
-    });
+      async function fetchApi(path, options = {}, timeoutMs = API_TIMEOUT_MS) {
+        if (!API_BASE) throw new Error('Portfolio API is not configured');
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        try {
+          return await fetch(apiUrl(path), { ...options, signal: controller.signal });
+        } finally {
+          clearTimeout(timer);
+        }
+      }
 
-    const projectCategoryLabels = {
-      ai: 'AI & RAG',
-      erp: 'Enterprise ERP',
-      web: 'Web Systems'
-    };
+      function isNonEmptyString(value) {
+        return typeof value === 'string' && value.trim().length > 0;
+      }
 
-    function normalizeApiBase(rawBase) {
-      if (typeof rawBase !== 'string') return null;
-      const trimmed = rawBase.trim();
-      if (!trimmed || !/^(https?:\/\/|\/(?!\/))/i.test(trimmed)) return null;
-
-      try {
-        const parsed = new URL(trimmed, window.location.href);
-        if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return null;
-        if (parsed.search || parsed.hash) return null;
-      } catch {
+      function safeExternalUrl(value) {
+        if (!isNonEmptyString(value)) return null;
+        try {
+          const url = new URL(value, window.location.href);
+          if (url.protocol === 'http:' || url.protocol === 'https:') return url.href;
+        } catch {
+          return null;
+        }
         return null;
       }
 
-      const base = trimmed.replace(/\/+$/, '');
-      if (/\/api\/v\d+$/i.test(base)) return base;
-      if (/\/api$/i.test(base)) return `${base}/v1`;
-      return `${base}/api/v1`;
-    }
-
-    const API_BASE = normalizeApiBase(window.PORTFOLIO_API_BASE);
-    const API_TIMEOUT_MS = 8000;
-    const projectsGrid = document.getElementById('projectsGrid');
-    const projectDataStatus = document.getElementById('projectDataStatus');
-    const allProjectCount = document.getElementById('allProjectCount');
-
-    let apiProjects = [];
-    let projectFetchState = 'pending';
-    let activeProjectFilter = 'all';
-    let activeVisibilityFilter = 'all';
-    const telemetrySent = new Set();
-    const pendingTelemetry = new Set();
-
-    function apiUrl(path) {
-      return `${API_BASE}${path.startsWith('/') ? path : `/${path}`}`;
-    }
-
-    async function fetchApi(path, options = {}, timeoutMs = API_TIMEOUT_MS) {
-      if (!API_BASE) throw new Error('Portfolio API is not configured');
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), timeoutMs);
-      try {
-        return await fetch(apiUrl(path), { ...options, signal: controller.signal });
-      } finally {
-        clearTimeout(timer);
-      }
-    }
-
-    function isNonEmptyString(value) {
-      return typeof value === 'string' && value.trim().length > 0;
-    }
-
-    function safeExternalUrl(value) {
-      if (!isNonEmptyString(value)) return null;
-      try {
-        const url = new URL(value, window.location.href);
-        if (url.protocol === 'http:' || url.protocol === 'https:') return url.href;
-      } catch (error) {
-        return null;
-      }
-      return null;
-    }
-
-    function isValidProjectRecord(record) {
-      return Boolean(record)
-        && typeof record === 'object'
-        && typeof record.slug === 'string'
-        && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(record.slug)
-        && isNonEmptyString(record.title)
-        && isNonEmptyString(record.summary)
-        && ['ai', 'erp', 'web'].includes(record.category)
-        && ['public', 'private'].includes(record.visibility)
-        && Array.isArray(record.stack);
-    }
-
-    function normalizeProject(record) {
-      const key = slugToKey[record.slug] || record.slug;
-      const meta = curatedProjectMeta[key] || {};
-      const displayOrder = Number.isFinite(record.display_order) ? record.display_order : 999;
-      const visibility = record.visibility === 'private' ? 'private' : 'public';
-
-      return {
-        key,
-        slug: record.slug,
-        label: meta.label || `REPO_${String(Math.max(displayOrder, 1)).padStart(2, '0')} // ${(projectCategoryLabels[record.category] || record.category).toUpperCase()}`,
-        title: record.title.trim(),
-        summary: record.summary.trim(),
-        description: typeof record.description === 'string' ? record.description.trim() : '',
-        category: record.category,
-        categories: Array.isArray(meta.categories) ? meta.categories.slice() : [record.category],
-        visibility,
-        stack: record.stack.filter(isNonEmptyString).map(item => item.trim()).slice(0, 20),
-        repoUrl: visibility === 'public' ? safeExternalUrl(record.repo_url) : null,
-        demoUrl: visibility === 'public' ? safeExternalUrl(record.demo_url) : null,
-        displayOrder
-      };
-    }
-
-    function createArrowIcon() {
-      const svgNamespace = 'http://www.w3.org/2000/svg';
-      const svg = document.createElementNS(svgNamespace, 'svg');
-      svg.setAttribute('class', 'w-3.5 h-3.5');
-      svg.setAttribute('fill', 'none');
-      svg.setAttribute('stroke', 'currentColor');
-      svg.setAttribute('stroke-width', '2.2');
-      svg.setAttribute('viewBox', '0 0 24 24');
-      svg.setAttribute('aria-hidden', 'true');
-      const path = document.createElementNS(svgNamespace, 'path');
-      path.setAttribute('stroke-linecap', 'square');
-      path.setAttribute('d', 'M7 17L17 7M7 7h10v10');
-      svg.appendChild(path);
-      return svg;
-    }
-
-    function createProjectCard(project) {
-      const article = document.createElement('article');
-      article.className = 'project-card editorial-card rounded-xl p-6 sm:p-8 flex flex-col justify-between reveal-up';
-      article.dataset.category = project.categories.join(' ');
-      article.dataset.visibility = project.visibility;
-      article.dataset.slug = project.slug;
-
-      const top = document.createElement('div');
-
-      const head = document.createElement('div');
-      head.className = 'flex items-center justify-between gap-4 border-b border-hairline pb-4 mb-5';
-
-      const label = document.createElement('span');
-      label.className = 'font-mono text-xs font-bold text-vermilionDark';
-      label.textContent = project.label;
-
-      const badge = document.createElement('span');
-      badge.className = 'font-mono text-[11px] px-2.5 py-1 rounded bg-surface border border-ink text-ink';
-      badge.textContent = project.visibility === 'private' ? 'Private Case Study' : 'Public Repo';
-
-      head.append(label, badge);
-      top.appendChild(head);
-
-      const title = document.createElement('h3');
-      title.className = 'font-display font-bold text-2xl sm:text-3xl text-ink tracking-tight';
-      title.textContent = project.title;
-
-      const summary = document.createElement('p');
-      summary.className = 'mt-3 text-sm sm:text-base text-ash leading-relaxed';
-      summary.textContent = project.summary;
-
-      top.append(title, summary);
-
-      if (project.stack.length) {
-        const stack = document.createElement('div');
-        stack.className = 'mt-5 flex flex-wrap gap-2 font-mono text-xs';
-        project.stack.forEach(tech => {
-          const pill = document.createElement('span');
-          pill.className = 'px-2.5 py-1 bg-surface border border-hairline rounded text-ink';
-          pill.textContent = tech;
-          stack.appendChild(pill);
-        });
-        top.appendChild(stack);
+      function isValidProjectRecord(record) {
+        return Boolean(record)
+          && typeof record === 'object'
+          && typeof record.slug === 'string'
+          && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(record.slug)
+          && isNonEmptyString(record.title)
+          && isNonEmptyString(record.summary)
+          && ['ai', 'erp', 'web'].includes(record.category)
+          && ['public', 'private'].includes(record.visibility)
+          && Array.isArray(record.stack);
       }
 
-      article.appendChild(top);
-
-      const actions = document.createElement('div');
-      actions.className = 'mt-8 pt-4 border-t border-hairline flex flex-wrap items-center justify-between gap-3';
-
-      const inspect = document.createElement('button');
-      inspect.type = 'button';
-      inspect.dataset.project = project.key;
-      inspect.setAttribute('aria-haspopup', 'dialog');
-      inspect.setAttribute('aria-controls', 'projectModal');
-      inspect.className = 'font-mono text-xs font-semibold uppercase tracking-wider text-ink hover:text-vermilionDark inline-flex items-center gap-1.5 cursor-pointer interactive-target';
-      const inspectLabel = document.createElement('span');
-      inspectLabel.textContent = '[+] Inspect Architecture';
-      inspect.appendChild(inspectLabel);
-
-      const actionLink = document.createElement('a');
-      actionLink.className = 'btn-brutal bg-ink text-paper hover:bg-vermilionDark font-mono text-xs font-semibold px-4 py-2.5 rounded-md inline-flex items-center gap-2 interactive-target';
-
-      if (project.repoUrl || project.demoUrl) {
-        actionLink.href = project.repoUrl || project.demoUrl;
-        actionLink.target = '_blank';
-        actionLink.rel = 'noopener noreferrer';
-        const linkLabel = document.createElement('span');
-        linkLabel.textContent = project.repoUrl ? 'GitHub Repo' : 'Live Demo';
-        actionLink.appendChild(linkLabel);
-      } else {
-        actionLink.href = '#contact';
-        const linkLabel = document.createElement('span');
-        linkLabel.textContent = 'Request Walkthrough';
-        actionLink.appendChild(linkLabel);
-      }
-      actionLink.appendChild(createArrowIcon());
-
-      actions.append(inspect, actionLink);
-      article.appendChild(actions);
-      return article;
-    }
-
-    function renderApiProjects(records) {
-      const fragment = document.createDocumentFragment();
-      records.forEach(project => fragment.appendChild(createProjectCard(project)));
-      projectsGrid.replaceChildren(fragment);
-      projectsGrid.dataset.source = 'api';
-
-      if (allProjectCount) allProjectCount.textContent = String(records.length).padStart(2, '0');
-
-      const cards = Array.from(projectsGrid.querySelectorAll('.project-card'));
-      if (activeProjectFilter === 'all' && activeVisibilityFilter === 'all') {
-        revealProjectCards(cards);
-      } else {
-        applyProjectFilters();
-      }
-    }
-
-    function buildHighlightsFromDescription(text) {
-      const parts = text.split(/;\s+/).map(part => part
-        .replace(/^and\s+/i, '')
-        .replace(/[.;]\s*$/, '')
-        .trim())
-        .filter(Boolean);
-      return parts.length > 1 ? parts : (text ? [text.replace(/[.;]\s*$/, '').trim()] : []);
-    }
-
-    function buildProjectModalData(project, curated) {
-      const paragraphs = project.description.split(/\n{2,}/).map(part => part.trim()).filter(Boolean);
-      const problem = paragraphs[0] || project.summary || curated?.problem || '';
-      let highlights = paragraphs.length > 1
-        ? buildHighlightsFromDescription(paragraphs.slice(1).join(' '))
-        : [];
-      if (!highlights.length && curated?.highlights) highlights = curated.highlights.slice();
-      if (!highlights.length) highlights = [project.summary];
-
-      const categoryLabel = (projectCategoryLabels[project.category] || project.category).toUpperCase();
-      const visibilityLabel = project.visibility === 'private' ? 'PRIVATE CASE STUDY' : 'PUBLIC REPO';
-
-      return {
-        tag: curated?.tag || `${visibilityLabel} // ${categoryLabel}`,
-        title: project.title || curated?.title || 'Project',
-        problem,
-        highlights,
-        stack: project.stack.length ? project.stack : (curated?.stack || []),
-        repoUrl: project.repoUrl || project.demoUrl || '#contact',
-        private: project.visibility === 'private',
-        demo: Boolean(project.demoUrl && !project.repoUrl),
-        slug: project.slug
-      };
-    }
-
-    function getProjectModalData(key) {
-      const curated = projectDetails[key] || null;
-      const live = apiProjects.find(project => project.key === key || project.slug === key);
-      if (live) return buildProjectModalData(live, curated);
-      if (!curated) return null;
-      return { ...curated, slug: projectSlugByKey[key] || key, demo: false };
-    }
-
-    function sendProjectView(slug) {
-      if (!slug || telemetrySent.has(slug)) return;
-      if (projectFetchState === 'pending') {
-        pendingTelemetry.add(slug);
-        return;
-      }
-      if (projectFetchState !== 'success' || navigator.onLine === false) return;
-
-      telemetrySent.add(slug);
-      fetchApi('/telemetry/view', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ project_slug: slug }),
-        keepalive: true
-      }, 5000).catch(() => { });
-    }
-
-    async function loadProjectsFromApi() {
-      if (!projectsGrid) {
-        projectFetchState = 'fallback';
-        return;
+      function normalizeProject(record) {
+        const visibility = record.visibility === 'private' ? 'private' : 'public';
+        return {
+          slug: record.slug,
+          title: record.title.trim(),
+          summary: record.summary.trim(),
+          visibility,
+          stack: record.stack.filter(isNonEmptyString).map(item => item.trim()).slice(0, 20),
+          repoUrl: visibility === 'public' ? safeExternalUrl(record.repo_url) : null,
+          demoUrl: visibility === 'public' ? safeExternalUrl(record.demo_url) : null
+        };
       }
 
-      if (!API_BASE) {
-        projectFetchState = 'fallback';
-        projectsGrid.dataset.source = 'fallback';
-        if (projectDataStatus) {
-          projectDataStatus.textContent = 'Showing the built-in project portfolio.';
-        }
-        return;
+      function setText(root, selector, value) {
+        const target = root.querySelector(selector);
+        if (target && typeof value === 'string') target.textContent = value;
       }
 
-      if (navigator.onLine === false) {
-        projectFetchState = 'fallback';
-        projectsGrid.dataset.source = 'fallback';
-        pendingTelemetry.clear();
-        if (projectDataStatus) {
-          projectDataStatus.textContent = 'You are offline. Showing the built-in project portfolio.';
-        }
-        return;
-      }
+      function applyApiProjects(records) {
+        const bySlug = new Map(records.map(record => [record.slug, record]));
+        let updated = 0;
 
-      projectsGrid.setAttribute('aria-busy', 'true');
-      if (projectDataStatus) projectDataStatus.textContent = 'Loading live project data…';
+        projectRows.forEach(row => {
+          const record = bySlug.get(row.dataset.slug);
+          if (!record) return;
+          updated += 1;
 
-      try {
-        const response = await fetchApi('/projects', {
-          headers: { Accept: 'application/json' },
-          cache: 'no-store'
-        });
-        if (!response.ok) throw new Error(`Project API responded with ${response.status}`);
+          setText(row, '[data-field="title"]', record.title);
+          setText(row, '[data-field="summary"]', record.summary);
+          setText(row, '[data-field="stack"]', record.stack.join(' / '));
 
-        const payload = await response.json();
-        if (!payload || !Array.isArray(payload.items)) throw new Error('Unexpected project payload');
-
-        const records = payload.items
-          .filter(isValidProjectRecord)
-          .map(normalizeProject)
-          .sort((a, b) => a.displayOrder - b.displayOrder || a.title.localeCompare(b.title));
-
-        if (!records.length) throw new Error('No usable projects returned');
-
-        const focusedCard = document.activeElement?.closest?.('#projectsGrid .project-card');
-        const focusedSlug = focusedCard?.dataset.slug || null;
-        const focusedControlIndex = focusedCard
-          ? Array.from(focusedCard.querySelectorAll('a[href], button')).indexOf(document.activeElement)
-          : -1;
-
-        apiProjects = records;
-        projectFetchState = 'success';
-        renderApiProjects(records);
-
-        if (focusedSlug && focusedControlIndex >= 0) {
-          const nextCard = Array.from(projectsGrid.querySelectorAll('.project-card'))
-            .find(card => card.dataset.slug === focusedSlug);
-          const nextControl = nextCard
-            ? Array.from(nextCard.querySelectorAll('a[href], button'))[focusedControlIndex]
-            : null;
-          if (nextCard && !nextCard.hidden && nextControl) {
-            nextControl.focus({ preventScroll: true });
+          const badge = row.querySelector('[data-field="visibility"]');
+          if (badge) {
+            const isPrivate = record.visibility === 'private';
+            badge.textContent = isPrivate ? 'Private case study' : 'Public repo';
+            badge.classList.toggle('badge--private', isPrivate);
           }
-        }
 
-        if (projectDataStatus) {
-          projectDataStatus.textContent = `Live project data loaded: ${records.length} projects.`;
-        }
-        pendingTelemetry.forEach(sendProjectView);
-        pendingTelemetry.clear();
-      } catch {
-        projectFetchState = 'fallback';
-        apiProjects = [];
-        projectsGrid.dataset.source = 'fallback';
-        pendingTelemetry.clear();
-        if (projectDataStatus) {
-          projectDataStatus.textContent = 'Live project data is unavailable. Showing the built-in project portfolio.';
-        }
-      } finally {
-        projectsGrid.removeAttribute('aria-busy');
+          const repo = row.querySelector('[data-field="repo"]');
+          const destination = record.repoUrl || record.demoUrl;
+          if (repo) {
+            if (destination) {
+              repo.href = destination;
+              repo.hidden = false;
+            } else {
+              repo.hidden = true;
+            }
+          }
+
+          const walkthrough = row.querySelector('[data-field="walkthrough"]');
+          if (walkthrough) walkthrough.hidden = record.visibility !== 'private';
+        });
+
+        document.querySelectorAll('[data-project-count]').forEach(el => {
+          el.textContent = String(projectRows.length).padStart(2, '0');
+        });
+
+        return updated;
       }
-    }
 
-
-    const modal = document.getElementById('projectModal');
-    const modalRepoLink = document.getElementById('modalRepoLink');
-    const modalRepoLabel = document.getElementById('modalRepoLabel');
-    let modalScrollPadding = '';
-    let modalHtmlOverflow = '';
-
-    function lockPageScroll() {
-      const gap = window.innerWidth - document.documentElement.clientWidth;
-      modalScrollPadding = document.body.style.paddingRight;
-      modalHtmlOverflow = document.documentElement.style.overflow;
-      if (gap > 0) {
-        const current = parseFloat(getComputedStyle(document.body).paddingRight) || 0;
-        document.body.style.paddingRight = `${current + gap}px`;
+      function sendProjectView(slug) {
+        if (!slug || telemetrySent.has(slug)) return;
+        if (projectFetchState !== 'success' || navigator.onLine === false) return;
+        telemetrySent.add(slug);
+        fetchApi('/telemetry/view', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ project_slug: slug }),
+          keepalive: true
+        }, 5000).catch(() => { });
       }
-      document.documentElement.style.overflow = 'hidden';
-      document.body.style.overflow = 'hidden';
-    }
 
-    function unlockPageScroll() {
-      document.documentElement.style.overflow = modalHtmlOverflow;
-      document.body.style.overflow = '';
-      document.body.style.paddingRight = modalScrollPadding;
-    }
-
-    if (modal) {
-      modal.addEventListener('keydown', (event) => {
-        if (event.key !== 'Tab') return;
-
-        const focusables = Array.from(modal.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'))
-          .filter(el => el.getClientRects().length > 0);
-
-        if (!focusables.length) {
-          event.preventDefault();
+      async function loadProjectsFromApi() {
+        if (!projectRows.length) {
+          projectFetchState = 'fallback';
           return;
         }
 
-        const first = focusables[0];
-        const last = focusables[focusables.length - 1];
-
-        if (!modal.contains(document.activeElement)) {
-          event.preventDefault();
-          (event.shiftKey ? last : first).focus();
-        } else if (event.shiftKey && document.activeElement === first) {
-          event.preventDefault();
-          last.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
-          event.preventDefault();
-          first.focus();
+        if (!API_BASE) {
+          projectFetchState = 'fallback';
+          if (projectDataStatus) projectDataStatus.textContent = 'Showing the built-in project portfolio.';
+          return;
         }
-      });
 
-      modal.addEventListener('cancel', (event) => {
-        event.preventDefault();
-        closeTopLayer(modal);
-      });
-
-      modal.querySelectorAll('form[method="dialog"]').forEach(form => {
-        form.addEventListener('submit', (event) => {
-          event.preventDefault();
-          closeTopLayer(modal);
-        });
-      });
-
-      modal.addEventListener('close', unlockPageScroll);
-    }
-
-    let supportsDisplayTransition;
-    function canTransitionDisplay() {
-      if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
-      if (!window.CSS?.supports?.('transition-behavior', 'allow-discrete') || !document.body) {
-        return false;
-      }
-      const probe = document.createElement('div');
-      probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;';
-      document.body.appendChild(probe);
-      getComputedStyle(probe).display;
-      probe.style.display = 'none';
-      supportsDisplayTransition = getComputedStyle(probe).display === 'block';
-      probe.remove();
-      return supportsDisplayTransition;
-    }
-
-    function supportsTopLayerExit() {
-      return Boolean(window.CSS?.supports?.('overlay', 'auto')) && canTransitionDisplay();
-    }
-
-    async function closeTopLayer(element) {
-      if (!element?.open) return;
-      if (!supportsTopLayerExit()) {
-        element.setAttribute('data-closing', '');
-        const animations = element.getAnimations({ subtree: true });
-        if (animations.length > 0) {
-          await Promise.race([
-            Promise.allSettled(animations.map(a => a.finished)),
-            new Promise(r => setTimeout(r, 1000)),
-          ]);
+        if (navigator.onLine === false) {
+          projectFetchState = 'fallback';
+          if (projectDataStatus) projectDataStatus.textContent = 'You are offline. Showing the built-in project portfolio.';
+          return;
         }
-        if (!element.hasAttribute('data-closing')) return;
-        element.removeAttribute('data-closing');
-      }
-      element.close();
-    }
 
-    function openProjectModal(key) {
-      const data = getProjectModalData(key);
-      if (!data || !modal) return;
+        if (projectDataStatus) projectDataStatus.textContent = 'Loading live project data…';
 
-      modal.removeAttribute('data-closing');
-      modal.dataset.project = data.slug || projectSlugByKey[key] || key;
-      document.getElementById('modalTag').textContent = data.tag;
-      document.getElementById('modalTitle').textContent = data.title;
-      document.getElementById('modalProblem').textContent = data.problem;
-
-      const highlightsList = document.getElementById('modalHighlights');
-      highlightsList.replaceChildren(...data.highlights.map(item => {
-        const li = document.createElement('li');
-        li.textContent = item;
-        return li;
-      }));
-
-      const stackContainer = document.getElementById('modalStack');
-      stackContainer.replaceChildren(...data.stack.map(tech => {
-        const span = document.createElement('span');
-        span.className = 'px-2.5 py-1 bg-surface border border-ink rounded text-ink';
-        span.textContent = tech;
-        return span;
-      }));
-
-      const externalLink = data.repoUrl && data.repoUrl !== '#contact';
-      modalRepoLink.href = externalLink ? data.repoUrl : '#contact';
-      modalRepoLabel.textContent = data.private || !externalLink
-        ? 'Request Walkthrough'
-        : (data.demo ? 'Open Live Demo' : 'Open Source Code on GitHub');
-
-      if (externalLink) {
-        modalRepoLink.setAttribute('target', '_blank');
-        modalRepoLink.setAttribute('rel', 'noopener noreferrer');
-      } else {
-        modalRepoLink.removeAttribute('target');
-        modalRepoLink.removeAttribute('rel');
-      }
-
-      if (!modal.open) {
-        modal.showModal();
-        lockPageScroll();
-      }
-
-      sendProjectView(data.slug || projectSlugByKey[key] || key);
-    }
-
-    projectsGrid?.addEventListener('click', (event) => {
-      const trigger = event.target.closest('[data-project]');
-      if (!trigger || !projectsGrid.contains(trigger)) return;
-      openProjectModal(trigger.dataset.project);
-    });
-
-    modalRepoLink?.addEventListener('click', async (event) => {
-      if (modalRepoLink.getAttribute('href') !== '#contact') return;
-      event.preventDefault();
-
-      await closeTopLayer(modal);
-      const contact = document.getElementById('contact');
-      if (contact) {
-        contact.scrollIntoView({ behavior: prefersReducedMotion.matches ? 'auto' : 'smooth' });
-        contact.focus({ preventScroll: true });
-      }
-    });
-
-    if (modal && !('closedBy' in HTMLDialogElement.prototype)) {
-      const outside = (e) => {
-        const r = modal.getBoundingClientRect();
-        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
-      };
-      let pressedOutside = false;
-      modal.addEventListener('pointerdown', (e) => { pressedOutside = outside(e); });
-      modal.addEventListener('pointerup', (e) => { if (pressedOutside && outside(e)) closeTopLayer(modal); });
-    }
-
-    const filterButtons = Array.from(document.querySelectorAll('.filter-btn[data-filter]'));
-    const visibilityFilterButtons = Array.from(document.querySelectorAll('[data-visibility-filter]'));
-
-    const cardDelayTimers = new WeakMap();
-    const cardFilterRuns = new WeakMap();
-
-    function nextCardFilterRun(card) {
-      const run = (cardFilterRuns.get(card) || 0) + 1;
-      cardFilterRuns.set(card, run);
-      return run;
-    }
-
-    function clearCardDelay(card, delayMs) {
-      clearTimeout(cardDelayTimers.get(card));
-      cardDelayTimers.set(card, setTimeout(() => {
-        card.style.transitionDelay = '';
-        card.setAttribute('data-popped', '');
-        cardDelayTimers.delete(card);
-      }, delayMs + 600));
-    }
-
-    async function hideCard(card) {
-      if (card.hidden || card.hasAttribute('data-closing')) return;
-      const run = nextCardFilterRun(card);
-      clearTimeout(cardDelayTimers.get(card));
-      card.style.transitionDelay = '0ms';
-      if (canTransitionDisplay()) {
-        card.hidden = true;
-      } else {
-        card.setAttribute('data-closing', '');
-      }
-
-      const animations = card.getAnimations();
-      if (animations.length > 0) {
-        await Promise.race([
-          Promise.allSettled(animations.map(a => a.finished)),
-          new Promise(r => setTimeout(r, 1000)),
-        ]);
-      }
-
-      if (cardFilterRuns.get(card) !== run) return;
-
-      if (card.hasAttribute('data-closing')) {
-        card.removeAttribute('data-closing');
-        card.hidden = true;
-      }
-      if (card.hidden) card.style.transitionDelay = '';
-    }
-
-    function showCard(card, staggerIndex) {
-      nextCardFilterRun(card);
-      const wasHidden = card.hidden || card.hasAttribute('data-closing');
-      card.removeAttribute('data-closing');
-      card.classList.add('is-visible');
-      if (wasHidden) {
-        const delayMs = staggerIndex * 80;
-        card.removeAttribute('data-popped');
-        card.style.transitionDelay = `${delayMs}ms`;
-        card.hidden = false;
-        clearCardDelay(card, delayMs);
-      }
-    }
-
-    function applyProjectFilters({ announce = false } = {}) {
-      if (!projectsGrid) return;
-      let visibleIdx = 0;
-      let visibleCount = 0;
-
-      projectsGrid.querySelectorAll('.project-card').forEach(card => {
-        const categories = (card.dataset.category || '').split(/\s+/).filter(Boolean);
-        const visibility = card.dataset.visibility || 'public';
-        const matches = (activeProjectFilter === 'all' || categories.includes(activeProjectFilter))
-          && (activeVisibilityFilter === 'all' || visibility === activeVisibilityFilter);
-
-        if (matches) {
-          showCard(card, visibleIdx++);
-          visibleCount += 1;
-        } else {
-          hideCard(card);
-        }
-      });
-
-      if (announce && projectDataStatus) {
-        projectDataStatus.textContent = visibleCount === 1
-          ? '1 project shown.'
-          : `${visibleCount} projects shown.`;
-      }
-    }
-
-    filterButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        activeProjectFilter = btn.dataset.filter || 'all';
-        filterButtons.forEach(b => {
-          const isActive = b === btn;
-          b.classList.toggle('active', isActive);
-          b.setAttribute('aria-pressed', String(isActive));
-        });
-        applyProjectFilters({ announce: true });
-      });
-    });
-
-    visibilityFilterButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const value = btn.dataset.visibilityFilter;
-        activeVisibilityFilter = activeVisibilityFilter === value ? 'all' : value;
-        visibilityFilterButtons.forEach(b => {
-          const isActive = activeVisibilityFilter !== 'all' && b.dataset.visibilityFilter === activeVisibilityFilter;
-          b.classList.toggle('active', isActive);
-          b.setAttribute('aria-pressed', String(isActive));
-        });
-        applyProjectFilters({ announce: true });
-      });
-    });
-
-    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-    const mobileMenuDrawer = document.getElementById('mobileMenuDrawer');
-    const menuIconOpen = document.getElementById('menuIconOpen');
-    const menuIconClose = document.getElementById('menuIconClose');
-
-    function setMobileMenu(open, returnFocus = false) {
-      mobileMenuDrawer.classList.toggle('hidden', !open);
-      menuIconOpen.classList.toggle('hidden', open);
-      menuIconClose.classList.toggle('hidden', !open);
-      mobileMenuBtn.setAttribute('aria-expanded', String(open));
-      mobileMenuBtn.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
-      if (!open && returnFocus) mobileMenuBtn.focus();
-    }
-
-    mobileMenuBtn.addEventListener('click', () => {
-      setMobileMenu(mobileMenuBtn.getAttribute('aria-expanded') !== 'true');
-    });
-
-    document.querySelectorAll('.mobile-nav-link').forEach(link => {
-      link.addEventListener('click', () => setMobileMenu(false));
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && mobileMenuBtn.getAttribute('aria-expanded') === 'true') {
-        setMobileMenu(false, true);
-      }
-    });
-
-    document.addEventListener('click', (e) => {
-      if (mobileMenuBtn.getAttribute('aria-expanded') === 'true' && !e.target.closest('header')) {
-        setMobileMenu(false);
-      }
-    });
-
-    window.matchMedia('(min-width: 768px)').addEventListener('change', (e) => {
-      if (e.matches) setMobileMenu(false);
-    });
-
-    let toastTimeout;
-    function showToast(message) {
-      const toast = document.getElementById('toastNotification');
-      document.getElementById('toastMessage').textContent = message;
-      toast.classList.remove('translate-y-24', 'opacity-0');
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        toast.classList.add('translate-y-24', 'opacity-0');
-      }, 3600);
-    }
-
-    async function copyToClipboard(text, successMessage) {
-      let copied = false;
-      if (navigator.clipboard && window.isSecureContext) {
         try {
-          await navigator.clipboard.writeText(text);
-          copied = true;
-        } catch { }
-      }
-      if (!copied) {
-        const input = Object.assign(document.createElement('textarea'), {
-          value: text,
-          readOnly: true
-        });
-        input.style.cssText = 'position:fixed;top:0;left:-9999px';
-        document.body.appendChild(input);
-        input.select();
-        try { copied = document.execCommand('copy'); } catch { }
-        input.remove();
-      }
-      showToast(copied ? successMessage : 'Copy failed. Select and copy manually: ' + text);
-    }
+          const response = await fetchApi('/projects', {
+            headers: { Accept: 'application/json' },
+            cache: 'no-store'
+          });
+          if (!response.ok) throw new Error(`Project API responded with ${response.status}`);
 
-    document.querySelectorAll('[data-copy]').forEach(btn => {
-      btn.addEventListener('click', () => copyToClipboard(btn.dataset.copy, btn.dataset.copyMsg));
-    });
+          const payload = await response.json();
+          if (!payload || !Array.isArray(payload.items)) throw new Error('Unexpected project payload');
 
-    const CONTACT_EMAIL = 'kadiyayug3110@gmail.com';
-    const contactForm = document.getElementById('contactForm');
-    const contactSubmit = document.getElementById('contactSubmit');
-    const contactSubmitLabel = document.getElementById('contactSubmitLabel');
-    const formStatus = document.getElementById('formStatus');
-    const formHint = document.getElementById('formHint');
-    const formUsesApi = Boolean(API_BASE);
-    const formFields = {
-      name: document.getElementById('senderName'),
-      email: document.getElementById('senderEmail'),
-      message: document.getElementById('projectTopic')
-    };
-    const fieldLabels = { name: 'Name', email: 'Email', message: 'Message' };
+          const records = payload.items
+            .filter(isValidProjectRecord)
+            .map(normalizeProject);
 
-    if (!formUsesApi) {
-      if (formHint) formHint.textContent = 'Prepares a prefilled email draft to my inbox.';
-      if (contactSubmitLabel) contactSubmitLabel.textContent = 'Compose Email Brief →';
-    }
+          if (!records.length) throw new Error('No usable projects returned');
 
-    const defaultSubmitLabel = contactSubmitLabel?.textContent || 'Compose Email Brief →';
+          const updated = applyApiProjects(records);
+          if (!updated) throw new Error('No curated projects matched the API response');
 
-    let formSubmitting = false;
-    let formCooldownUntil = 0;
-    let cooldownTimer = null;
-    let cooldownMessage = '';
-
-    function setFormStatus(message, state = 'info') {
-      if (!formStatus) return;
-      formStatus.replaceChildren();
-      formStatus.dataset.state = state;
-      if (message) formStatus.textContent = message;
-    }
-
-    function setFormStatusWithLink(message, linkLabel, href, state = 'error') {
-      if (!formStatus) return;
-      const text = document.createElement('span');
-      text.textContent = `${message} `;
-      const link = document.createElement('a');
-      link.href = href;
-      link.textContent = linkLabel;
-      formStatus.replaceChildren(text, link);
-      formStatus.dataset.state = state;
-    }
-
-    function buildMailtoUrl(name, email, message) {
-      const subject = `Portfolio Inquiry from ${name || 'the portfolio contact form'}`;
-      const body = `Hi Yug,\n\nName: ${name}\nReturn Email: ${email}\n\nProject / Role Details:\n${message}\n`;
-      return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    }
-
-    function getCooldownSeconds() {
-      return Math.max(0, Math.ceil((formCooldownUntil - Date.now()) / 1000));
-    }
-
-    function updateSubmitState() {
-      const seconds = getCooldownSeconds();
-      const disabled = formSubmitting || seconds > 0;
-
-      if (contactSubmit) {
-        contactSubmit.disabled = disabled;
-        contactSubmit.setAttribute('aria-busy', String(formSubmitting));
-      }
-      if (contactSubmitLabel) {
-        contactSubmitLabel.textContent = formSubmitting
-          ? 'Dispatching Brief…'
-          : seconds > 0
-            ? `Retry in ${seconds}s`
-            : defaultSubmitLabel;
-      }
-      if (contactForm) contactForm.setAttribute('aria-busy', String(formSubmitting));
-    }
-
-    function startCooldown(seconds) {
-      formCooldownUntil = Date.now() + Math.max(1, seconds) * 1000;
-      updateSubmitState();
-      clearInterval(cooldownTimer);
-      cooldownTimer = setInterval(() => {
-        if (getCooldownSeconds() <= 0) {
-          clearInterval(cooldownTimer);
-          cooldownTimer = null;
-          formCooldownUntil = 0;
-          if (cooldownMessage) {
-            setFormStatus(cooldownMessage, 'info');
-            cooldownMessage = '';
+          projectFetchState = 'success';
+          if (projectDataStatus) {
+            projectDataStatus.textContent = `Live project data loaded for ${updated} case files.`;
+          }
+        } catch {
+          projectFetchState = 'fallback';
+          if (projectDataStatus) {
+            projectDataStatus.textContent = 'Live project data is unavailable. Showing the built-in project portfolio.';
           }
         }
-        updateSubmitState();
-      }, 500);
-    }
-
-    function parseRetryAfter(value) {
-      if (!value) return 60;
-      const seconds = Number(value);
-      if (Number.isFinite(seconds) && seconds > 0) return Math.ceil(seconds);
-      const retryAt = Date.parse(value);
-      if (!Number.isNaN(retryAt)) return Math.max(1, Math.ceil((retryAt - Date.now()) / 1000));
-      return 60;
-    }
-
-    function formatDuration(seconds) {
-      if (seconds < 60) return `${seconds} second${seconds === 1 ? '' : 's'}`;
-      const minutes = Math.ceil(seconds / 60);
-      return `${minutes} minute${minutes === 1 ? '' : 's'}`;
-    }
-
-    function clearFieldErrors() {
-      Object.values(formFields).forEach(field => {
-        if (field) field.removeAttribute('aria-invalid');
-      });
-    }
-
-    function showValidationErrors(payload) {
-      clearFieldErrors();
-      const details = payload && Array.isArray(payload.detail) ? payload.detail : [];
-      const messages = [];
-      let firstInvalid = null;
-
-      details.forEach(detail => {
-        const fieldName = Array.isArray(detail?.loc) ? detail.loc[detail.loc.length - 1] : '';
-        const label = fieldLabels[fieldName];
-        const message = isNonEmptyString(detail?.msg)
-          ? detail.msg.replace(/^Value error,\s*/i, '')
-          : 'Please check this value.';
-
-        if (label && formFields[fieldName]) {
-          const field = formFields[fieldName];
-          field.setAttribute('aria-invalid', 'true');
-          if (!firstInvalid) firstInvalid = field;
-          messages.push(`${label}: ${message}`);
-        } else {
-          messages.push(message);
-        }
-      });
-
-      setFormStatus(
-        messages.length ? messages.join(' ') : 'Please review the highlighted fields and try again.',
-        'error'
-      );
-      firstInvalid?.focus();
-    }
-
-    Object.values(formFields).forEach(field => {
-      field?.addEventListener('input', () => field.removeAttribute('aria-invalid'));
-    });
-
-    contactForm?.addEventListener('submit', async (event) => {
-      event.preventDefault();
-      if (formSubmitting || getCooldownSeconds() > 0) return;
-
-      const nameField = formFields.name;
-      const emailField = formFields.email;
-      const messageField = formFields.message;
-      if (!nameField || !emailField || !messageField) return;
-
-      const name = nameField.value.trim();
-      const email = emailField.value.trim();
-      const message = messageField.value.trim();
-
-      clearFieldErrors();
-      if (!contactForm.checkValidity()) {
-        contactForm.reportValidity();
-        return;
       }
 
-      if (name.length < 2 || !email || message.length < 10) {
-        const firstInvalid = [];
-        if (name.length < 2) {
-          nameField.setAttribute('aria-invalid', 'true');
-          firstInvalid.push(nameField);
-        }
-        if (!email) {
-          emailField.setAttribute('aria-invalid', 'true');
-          firstInvalid.push(emailField);
-        }
-        if (message.length < 10) {
-          messageField.setAttribute('aria-invalid', 'true');
-          firstInvalid.push(messageField);
-        }
-        setFormStatus('Please add your name, a valid email address, and at least 10 characters of context.', 'error');
-        firstInvalid[0]?.focus();
-        return;
-      }
+      document.querySelectorAll('[data-case-link]').forEach(link => {
+        link.addEventListener('click', () => {
+          sendProjectView(link.dataset.slug);
+        });
+      });
 
-      const mailtoUrl = buildMailtoUrl(name, email, message);
+      const CONTACT_EMAIL = 'kadiyayug3110@gmail.com';
+      const contactForm = document.getElementById('contactForm');
+      const contactSubmit = document.getElementById('contactSubmit');
+      const contactSubmitLabel = document.getElementById('contactSubmitLabel');
+      const formStatus = document.getElementById('formStatus');
+      const formHint = document.getElementById('formHint');
+      const formUsesApi = Boolean(API_BASE);
+      const formFields = {
+        name: document.getElementById('senderName'),
+        email: document.getElementById('senderEmail'),
+        message: document.getElementById('projectTopic')
+      };
+      const fieldLabels = { name: 'Name', email: 'Email', message: 'Message' };
+
       if (!formUsesApi) {
-        setFormStatusWithLink(
-          'Direct dispatch is not connected in this build.',
-          'Open a prefilled email draft',
-          mailtoUrl,
-          'info'
-        );
-        return;
+        if (formHint) formHint.textContent = 'Prepares a prefilled email draft to my inbox.';
+        if (contactSubmitLabel) contactSubmitLabel.textContent = 'Compose email brief →';
       }
 
-      formSubmitting = true;
-      updateSubmitState();
-      setFormStatus('Sending your brief to the secure inbox…', 'info');
+      const defaultSubmitLabel = contactSubmitLabel?.textContent || 'Compose email brief →';
 
-      try {
-        if (navigator.onLine === false) {
+      let formSubmitting = false;
+      let formCooldownUntil = 0;
+      let cooldownTimer = null;
+      let cooldownMessage = '';
+
+      function setFormStatus(message, state = 'info') {
+        if (!formStatus) return;
+        formStatus.replaceChildren();
+        formStatus.dataset.state = state;
+        if (message) formStatus.textContent = message;
+      }
+
+      function setFormStatusWithLink(message, linkLabel, href, state = 'error') {
+        if (!formStatus) return;
+        const text = document.createElement('span');
+        text.textContent = `${message} `;
+        const link = document.createElement('a');
+        link.href = href;
+        link.textContent = linkLabel;
+        formStatus.replaceChildren(text, link);
+        formStatus.dataset.state = state;
+      }
+
+      function buildMailtoUrl(name, email, message) {
+        const subject = `Portfolio inquiry from ${name || 'the portfolio contact form'}`;
+        const body = `Hi Yug,\n\nName: ${name}\nReturn Email: ${email}\n\nProject / Role Details:\n${message}\n`;
+        return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      }
+
+      function getCooldownSeconds() {
+        return Math.max(0, Math.ceil((formCooldownUntil - Date.now()) / 1000));
+      }
+
+      function updateSubmitState() {
+        const seconds = getCooldownSeconds();
+        const disabled = formSubmitting || seconds > 0;
+
+        if (contactSubmit) {
+          contactSubmit.disabled = disabled;
+          contactSubmit.setAttribute('aria-busy', String(formSubmitting));
+        }
+        if (contactSubmitLabel) {
+          contactSubmitLabel.textContent = formSubmitting
+            ? 'Dispatching brief…'
+            : seconds > 0
+              ? `Retry in ${seconds}s`
+              : defaultSubmitLabel;
+        }
+        if (contactForm) contactForm.setAttribute('aria-busy', String(formSubmitting));
+      }
+
+      function startCooldown(seconds) {
+        formCooldownUntil = Date.now() + Math.max(1, seconds) * 1000;
+        updateSubmitState();
+        clearInterval(cooldownTimer);
+        cooldownTimer = setInterval(() => {
+          if (getCooldownSeconds() <= 0) {
+            clearInterval(cooldownTimer);
+            cooldownTimer = null;
+            formCooldownUntil = 0;
+            if (cooldownMessage) {
+              setFormStatus(cooldownMessage, 'info');
+              cooldownMessage = '';
+            }
+          }
+          updateSubmitState();
+        }, 500);
+      }
+
+      function parseRetryAfter(value) {
+        if (!value) return 60;
+        const seconds = Number(value);
+        if (Number.isFinite(seconds) && seconds > 0) return Math.ceil(seconds);
+        const retryAt = Date.parse(value);
+        if (!Number.isNaN(retryAt)) return Math.max(1, Math.ceil((retryAt - Date.now()) / 1000));
+        return 60;
+      }
+
+      function formatDuration(seconds) {
+        if (seconds < 60) return `${seconds} second${seconds === 1 ? '' : 's'}`;
+        const minutes = Math.ceil(seconds / 60);
+        return `${minutes} minute${minutes === 1 ? '' : 's'}`;
+      }
+
+      function clearFieldErrors() {
+        Object.values(formFields).forEach(field => {
+          if (field) field.removeAttribute('aria-invalid');
+        });
+      }
+
+      function showValidationErrors(payload) {
+        clearFieldErrors();
+        const details = payload && Array.isArray(payload.detail) ? payload.detail : [];
+        const messages = [];
+        let firstInvalid = null;
+
+        details.forEach(detail => {
+          const fieldName = Array.isArray(detail?.loc) ? detail.loc[detail.loc.length - 1] : '';
+          const label = fieldLabels[fieldName];
+          const message = isNonEmptyString(detail?.msg)
+            ? detail.msg.replace(/^Value error,\s*/i, '')
+            : 'Please check this value.';
+
+          if (label && formFields[fieldName]) {
+            const field = formFields[fieldName];
+            field.setAttribute('aria-invalid', 'true');
+            if (!firstInvalid) firstInvalid = field;
+            messages.push(`${label}: ${message}`);
+          } else {
+            messages.push(message);
+          }
+        });
+
+        setFormStatus(
+          messages.length ? messages.join(' ') : 'Please review the highlighted fields and try again.',
+          'error'
+        );
+        firstInvalid?.focus();
+      }
+
+      Object.values(formFields).forEach(field => {
+        field?.addEventListener('input', () => field.removeAttribute('aria-invalid'));
+      });
+
+      contactForm?.addEventListener('submit', async event => {
+        event.preventDefault();
+        if (formSubmitting || getCooldownSeconds() > 0) return;
+
+        const nameField = formFields.name;
+        const emailField = formFields.email;
+        const messageField = formFields.message;
+        if (!nameField || !emailField || !messageField) return;
+
+        const name = nameField.value.trim();
+        const email = emailField.value.trim();
+        const message = messageField.value.trim();
+
+        clearFieldErrors();
+        if (!contactForm.checkValidity()) {
+          contactForm.reportValidity();
+          return;
+        }
+
+        if (name.length < 2 || !email || message.length < 10) {
+          const firstInvalid = [];
+          if (name.length < 2) {
+            nameField.setAttribute('aria-invalid', 'true');
+            firstInvalid.push(nameField);
+          }
+          if (!email) {
+            emailField.setAttribute('aria-invalid', 'true');
+            firstInvalid.push(emailField);
+          }
+          if (message.length < 10) {
+            messageField.setAttribute('aria-invalid', 'true');
+            firstInvalid.push(messageField);
+          }
+          setFormStatus('Please add your name, a valid email address, and at least 10 characters of context.', 'error');
+          firstInvalid[0]?.focus();
+          return;
+        }
+
+        const mailtoUrl = buildMailtoUrl(name, email, message);
+        if (!formUsesApi) {
           setFormStatusWithLink(
-            'You are offline, so the secure inbox cannot be reached.',
+            'Direct dispatch is not connected in this build.',
+            'Open a prefilled email draft',
+            mailtoUrl,
+            'info'
+          );
+          return;
+        }
+
+        formSubmitting = true;
+        updateSubmitState();
+        setFormStatus('Sending your brief to the secure inbox…', 'info');
+
+        try {
+          if (navigator.onLine === false) {
+            setFormStatusWithLink(
+              'You are offline, so the secure inbox cannot be reached.',
+              'Open a prefilled email draft',
+              mailtoUrl,
+              'error'
+            );
+            return;
+          }
+
+          const response = await fetchApi('/inquiries', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ name, email, message })
+          }, 15000);
+
+          if (response.status === 201) {
+            let receipt = null;
+            try {
+              receipt = await response.json();
+            } catch { }
+            contactForm.reset();
+            const reference = receipt && Number.isInteger(receipt.id) ? ` Reference #${receipt.id}.` : '';
+            setFormStatus(`Brief received.${reference} I'll reply to ${email}.`, 'success');
+            window.showToast?.('Brief received — thank you. I will reply soon.');
+            return;
+          }
+
+          if (response.status === 422) {
+            let payload = null;
+            try {
+              payload = await response.json();
+            } catch { }
+            showValidationErrors(payload);
+            return;
+          }
+
+          if (response.status === 429) {
+            const seconds = parseRetryAfter(response.headers.get('Retry-After'));
+            startCooldown(seconds);
+            cooldownMessage = 'The cooldown has ended. You can send your brief again.';
+            setFormStatusWithLink(
+              `Too many submissions from this connection. Please wait ${formatDuration(seconds)} or`,
+              'send this brief by email instead.',
+              mailtoUrl,
+              'error'
+            );
+            return;
+          }
+
+          setFormStatusWithLink(
+            `The secure inbox could not accept the brief right now (status ${response.status}).`,
             'Open a prefilled email draft',
             mailtoUrl,
             'error'
           );
-          return;
-        }
-
-        const response = await fetchApi('/inquiries', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ name, email, message })
-        }, 15000);
-
-        if (response.status === 201) {
-          let receipt = null;
-          try {
-            receipt = await response.json();
-          } catch { }
-          contactForm.reset();
-          const reference = receipt && Number.isInteger(receipt.id) ? ` Reference #${receipt.id}.` : '';
-          setFormStatus(`Brief received.${reference} I'll reply to ${email} within 1–2 business days.`, 'success');
-          showToast('Brief received — thank you. I will reply soon.');
-          return;
-        }
-
-        if (response.status === 422) {
-          let payload = null;
-          try {
-            payload = await response.json();
-          } catch { }
-          showValidationErrors(payload);
-          return;
-        }
-
-        if (response.status === 429) {
-          const seconds = parseRetryAfter(response.headers.get('Retry-After'));
-          startCooldown(seconds);
-          cooldownMessage = 'The cooldown has ended. You can send your brief again.';
+        } catch {
           setFormStatusWithLink(
-            `Too many submissions from this connection. Please wait ${formatDuration(seconds)} or`,
-            'send this brief by email instead.',
+            navigator.onLine === false
+              ? 'You appear to be offline.'
+              : 'The secure inbox is unreachable right now.',
+            'Open a prefilled email draft',
             mailtoUrl,
             'error'
           );
-          return;
+        } finally {
+          formSubmitting = false;
+          updateSubmitState();
         }
+      });
 
-        setFormStatusWithLink(
-          `The secure inbox could not accept the brief right now (status ${response.status}).`,
-          'Open a prefilled email draft',
-          mailtoUrl,
-          'error'
-        );
-      } catch {
-        setFormStatusWithLink(
-          navigator.onLine === false
-            ? 'You appear to be offline.'
-            : 'The secure inbox is unreachable right now.',
-          'Open a prefilled email draft',
-          mailtoUrl,
-          'error'
-        );
-      } finally {
-        formSubmitting = false;
-        updateSubmitState();
-      }
-    });
-
-    const revealElements = Array.from(document.querySelectorAll('.reveal-up'));
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let revealObserver = null;
-
-    function revealElement(element) {
-      if (!element || element.classList.contains('is-visible')) return;
-      if (prefersReducedMotion.matches || !('IntersectionObserver' in window)) {
-        element.classList.add('is-visible');
-        return;
-      }
-
-      if (!revealObserver) {
-        revealObserver = new IntersectionObserver((entries) => {
-          let cardBatchIdx = 0;
-          entries.forEach(entry => {
-            if (!entry.isIntersecting) return;
-            const target = entry.target;
-            if (target.classList.contains('project-card')) {
-              const delayMs = cardBatchIdx * 90;
-              cardBatchIdx += 1;
-              target.style.transitionDelay = `${delayMs}ms`;
-              clearCardDelay(target, delayMs);
-            }
-            target.classList.add('is-visible');
-            revealObserver.unobserve(target);
-          });
-        }, { threshold: 0.12 });
-      }
-
-      revealObserver.observe(element);
-    }
-
-    function revealProjectCards(cards) {
-      cards.forEach(revealElement);
-    }
-
-    revealElements.forEach(revealElement);
-
-    const marqueeTrack = document.getElementById('marqueeTrack');
-    const marqueeToggle = document.getElementById('marqueeToggle');
-    const marqueeToggleLabel = document.getElementById('marqueeToggleLabel');
-
-    if (marqueeTrack && marqueeToggle && marqueeToggleLabel) {
-      const clone = marqueeTrack.firstElementChild.cloneNode(true);
-      clone.setAttribute('aria-hidden', 'true');
-      marqueeTrack.appendChild(clone);
-
-      if (prefersReducedMotion.matches) {
-        marqueeTrack.classList.add('is-paused');
-        marqueeToggle.setAttribute('aria-pressed', 'true');
-        marqueeToggleLabel.textContent = 'Paused';
-        marqueeToggle.disabled = true;
-        marqueeToggle.setAttribute('aria-label', 'Scrolling technology ticker paused by reduced-motion preference');
-      } else {
-        marqueeToggle.addEventListener('click', () => {
-          const isPaused = marqueeTrack.classList.toggle('is-paused');
-          marqueeToggle.setAttribute('aria-pressed', String(isPaused));
-          marqueeToggleLabel.textContent = isPaused ? 'Play' : 'Pause';
-          marqueeToggle.setAttribute('aria-label', isPaused ? 'Resume scrolling technology ticker' : 'Pause scrolling technology ticker');
-        });
-      }
-    }
-
-    loadProjectsFromApi();
+      loadProjectsFromApi();
+    })();
   </script>
 </body>
 

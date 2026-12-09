@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Résumé — Yug Sathavara</title>
+  <meta name="description"
+    content="Résumé of Yug Sathavara, a full-stack developer in Anand, Gujarat, working with FastAPI, PHP/MySQL, RAG pipelines, and native Android.">
+  <meta name="author" content="Yug Sathavara">
+  <meta name="theme-color" content="#F6F5F0">
+  <link rel="canonical" href="https://yug-sathavara-portfolio-v2.vercel.app/resume.html">
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121212'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='28' font-weight='700' fill='%23F6F5F0' text-anchor='middle'%3EYS%3C/text%3E%3C/svg%3E">
+  <meta name="robots" content="noindex, follow">
+
+  <script>document.documentElement.classList.add('js');</script>
+
+  <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
+</head>
+
+<body class="antialiased bg-paper text-ink selection:bg-vermilion selection:text-paper">
+
+  <a href="#resume-sheet" class="skip-link">Skip to résumé</a>
+
+  <div id="toastNotification" class="toast" role="status" aria-live="polite" aria-atomic="true">
+    <div
+      class="bg-ink text-paper border border-ink px-5 py-3.5 rounded-lg shadow-[4px_4px_0px_#E63900] flex items-center gap-3 font-mono text-xs sm:text-sm">
+      <span class="w-2.5 h-2.5 rounded-full bg-sage inline-block" aria-hidden="true"></span>
+      <span id="toastMessage"></span>
+    </div>
+  </div>
+
+  <header class="site-header no-print">
+    <div class="shell site-header__inner">
+      <a href="index.html" class="wordmark" aria-label="YS, Yug Sathavara — home">
+        <span class="wordmark__mark" aria-hidden="true">YS</span>
+        <span class="hidden sm:flex flex-col">
+          <span class="wordmark__name">YUG SATHAVARA</span>
+          <span class="wordmark__meta">FULL-STACK / ANAND, IN</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-4 lg:gap-6">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="index.html#work" class="nav-link">Work</a>
+        <a href="index.html#engineering" class="nav-link">Engineering</a>
+        <a href="index.html#about" class="nav-link">About</a>
+        <a href="index.html#contact" class="nav-link">Contact</a>
+        <a href="resume.html" class="btn-secondary ml-1 !min-h-[2.5rem] !px-3 !py-1.5 !text-[10px]"
+          aria-current="page">
+          Résumé
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"
+            aria-hidden="true">
+            <path stroke-linecap="square" d="M7 17L17 7M7 7h10v10" />
+          </svg>
+        </a>
+      </nav>
+
+      <button type="button" id="mobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false"
+        aria-controls="mobileMenuDrawer"
+        class="md:hidden p-2.5 min-w-[44px] min-h-[44px] border border-ink rounded-md bg-paper hover:bg-surface active:scale-95 transition inline-flex items-center justify-center">
+        <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+          aria-hidden="true">
+          <path stroke-linecap="square" stroke-linejoin="miter" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="menuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2"
+          viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="square" stroke-linejoin="miter" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobileMenuDrawer"
+      class="hidden md:hidden absolute top-full left-0 right-0 border-t border-ink bg-paper px-5 py-4 shadow-[0_6px_0_#121212] max-h-[calc(100dvh-4rem)] overflow-y-auto">
+      <nav aria-label="Mobile primary" class="grid">
+        <a href="index.html" class="mobile-nav-link">Home</a>
+        <a href="index.html#work" class="mobile-nav-link">Work</a>
+        <a href="index.html#engineering" class="mobile-nav-link">Engineering</a>
+        <a href="index.html#about" class="mobile-nav-link">About</a>
+        <a href="index.html#contact" class="mobile-nav-link">Contact</a>
+        <a href="resume.html" class="mobile-nav-link text-vermilionDark" aria-current="page">Résumé ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="py-8 sm:py-12">
+    <div class="shell">
+      <div class="no-print max-w-[210mm] mx-auto mb-6 flex flex-wrap items-center justify-between gap-3">
+        <a href="index.html" class="link-muted">← Portfolio</a>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button type="button" class="btn-secondary !min-h-[2.5rem] !px-3 !py-1.5 !text-[10px]" data-print>
+            Print / Save PDF
+          </button>
+          <a href="assets/resume/Yug-Sathavara-Resume.pdf" download
+            class="btn-primary !min-h-[2.5rem] !px-3 !py-1.5 !text-[10px]">
+            Download PDF
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"
+              aria-hidden="true">
+              <path stroke-linecap="square" d="M12 3v12m0 0l4-4m-4 4l-4-4M4 21h16" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <article id="resume-sheet" class="resume-sheet" aria-labelledby="resume-name">
+        <header class="border-b-2 border-ink pb-4">
+          <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+            <div>
+              <h1 id="resume-name" class="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] leading-none">
+                Yug Sathavara
+              </h1>
+              <p class="mt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-vermilionDark">
+                Full-stack developer · backend systems · Android
+              </p>
+            </div>
+            <div class="font-mono text-[10px] leading-relaxed text-ash sm:text-right">
+              <p>Anand, Gujarat, India</p>
+              <p><a href="mailto:kadiyayug3110@gmail.com" class="underline underline-offset-2">kadiyayug3110@gmail.com</a></p>
+              <p><a href="https://github.com/codeb8624-hash" class="underline underline-offset-2">github.com/codeb8624-hash</a></p>
+            </div>
+          </div>
+        </header>
+
+        <section class="resume-section" aria-labelledby="resume-summary">
+          <h2 id="resume-summary" class="resume-label">Summary</h2>
+          <p class="mt-2 text-[12px] leading-[1.65] text-ink">
+            Full-stack developer building FastAPI services, retrieval-augmented AI pipelines, PHP/MySQL operational
+            systems, and native Android clients. Diploma in Information Technology at GCET with an 8.31 CGPA.
+            Comfortable moving from schema and API contracts to the interface that operational staff actually use.
+          </p>
+        </section>
+
+        <section class="resume-section" aria-labelledby="resume-experience">
+          <h2 id="resume-experience" class="resume-label">Experience</h2>
+          <div class="mt-2.5">
+            <div class="flex flex-wrap items-baseline justify-between gap-x-4">
+              <h3 class="font-display text-[15px] font-bold tracking-tight text-ink">Android &amp; Backend Developer Intern</h3>
+              <span class="font-mono text-[9px] uppercase tracking-[0.1em] text-ash">Internship</span>
+            </div>
+            <p class="font-mono text-[10px] uppercase tracking-[0.08em] text-vermilionDark">AppCrown Infotech · Surat, Gujarat</p>
+            <ul class="mt-2 space-y-1 pl-4 text-[11.5px] leading-[1.6] list-disc marker:text-vermilion">
+              <li>Engineered native Android UI screens and modular features in Java using Android Studio.</li>
+              <li>Integrated REST API endpoints for data synchronization between mobile clients and backend services.</li>
+              <li>Implemented local SQLite CRUD persistence for offline-resilient feature storage.</li>
+              <li>Profiled and debugged application bottlenecks to improve screen responsiveness.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="resume-section" aria-labelledby="resume-projects">
+          <h2 id="resume-projects" class="resume-label">Selected projects</h2>
+          <div class="mt-2.5 space-y-3">
+            <div>
+              <div class="flex flex-wrap items-baseline justify-between gap-x-4">
+                <h3 class="font-display text-[14px] font-bold tracking-tight text-ink">Summra AI — PDF summarizer &amp; document Q&amp;A</h3>
+                <a href="https://github.com/codeb8624-hash/Summra-AI"
+                  class="font-mono text-[9px] uppercase tracking-[0.06em] text-vermilionDark underline underline-offset-2">Public repo</a>
+              </div>
+              <p class="text-[11.5px] leading-[1.6] text-ash">
+                Kotlin/Compose Android client with Room persistence; FastAPI backend that extracts PDFs, chunks text at
+                1,000/200 characters, embeds with all-MiniLM-L6-v2, retrieves from ChromaDB, and generates summaries,
+                grounded answers, notes, quizzes, and flashcards through OpenRouter GPT-4o-mini.
+              </p>
+            </div>
+
+            <div>
+              <div class="flex flex-wrap items-baseline justify-between gap-x-4">
+                <h3 class="font-display text-[14px] font-bold tracking-tight text-ink">SVM School Management System</h3>
+                <a href="https://github.com/codeb8624-hash/SVM-school-management-system"
+                  class="font-mono text-[9px] uppercase tracking-[0.06em] text-vermilionDark underline underline-offset-2">Public repo</a>
+              </div>
+              <p class="text-[11.5px] leading-[1.6] text-ash">
+                PHP/MySQL school ERP with Admin, Teacher, Student, and Parent roles. Attendance marking and archive,
+                results, study-material uploads, notices, fee records, and parent notifications.
+              </p>
+            </div>
+
+            <div>
+              <div class="flex flex-wrap items-baseline justify-between gap-x-4">
+                <h3 class="font-display text-[14px] font-bold tracking-tight text-ink">GCET Event Management System</h3>
+                <span class="font-mono text-[9px] uppercase tracking-[0.06em] text-ash">Private case study</span>
+              </div>
+              <p class="text-[11.5px] leading-[1.6] text-ash">
+                PHP/MySQL campus portal for event proposals, registrations, coordinator and admin approvals,
+                conflict-free scheduling, capacity validation, participant status, and attendance verification.
+              </p>
+            </div>
+
+            <div>
+              <div class="flex flex-wrap items-baseline justify-between gap-x-4">
+                <h3 class="font-display text-[14px] font-bold tracking-tight text-ink">Hariom Machinery ERP</h3>
+                <span class="font-mono text-[9px] uppercase tracking-[0.06em] text-ash">Private client work</span>
+              </div>
+              <p class="text-[11.5px] leading-[1.6] text-ash">
+                Full-stack web ERP over relational SQL for machinery inventory, stock inward/outward, supplier and
+                client records, orders, quotation-to-invoice billing, and tabular operational reporting.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8">
+          <section class="resume-section" aria-labelledby="resume-education">
+            <h2 id="resume-education" class="resume-label">Education</h2>
+            <h3 class="mt-2 font-display text-[14px] font-bold tracking-tight text-ink">Diploma in Information Technology</h3>
+            <p class="text-[11.5px] leading-[1.6] text-ash">
+              GH Patel College of Engineering &amp; Technology (GCET), Anand
+            </p>
+            <p class="mt-1 font-mono text-[9px] uppercase tracking-[0.08em] text-ash">2026 · CGPA 8.31 / 10</p>
+          </section>
+
+          <section class="resume-section" aria-labelledby="resume-certification">
+            <h2 id="resume-certification" class="resume-label">Certification</h2>
+            <h3 class="mt-2 font-display text-[14px] font-bold tracking-tight text-ink">Python Essentials 1</h3>
+            <p class="text-[11.5px] leading-[1.6] text-ash">Cisco Networking Academy</p>
+          </section>
+        </div>
+
+        <section class="resume-section" aria-labelledby="resume-skills">
+          <h2 id="resume-skills" class="resume-label">Technical toolkit</h2>
+          <dl class="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-1 text-[11px] leading-[1.55]">
+            <div class="flex gap-2"><dt class="w-20 shrink-0 font-mono text-[9px] uppercase tracking-[0.08em] text-vermilionDark">Languages</dt><dd class="text-ink">Python, JavaScript, PHP, Java, Kotlin, SQL, HTML/CSS</dd></div>
+            <div class="flex gap-2"><dt class="w-20 shrink-0 font-mono text-[9px] uppercase tracking-[0.08em] text-vermilionDark">Backend</dt><dd class="text-ink">FastAPI, Pydantic, SQLAlchemy, REST, JWT, RBAC</dd></div>
+            <div class="flex gap-2"><dt class="w-20 shrink-0 font-mono text-[9px] uppercase tracking-[0.08em] text-vermilionDark">Frontend</dt><dd class="text-ink">React, Vite, Tailwind CSS, semantic HTML, AJAX</dd></div>
+            <div class="flex gap-2"><dt class="w-20 shrink-0 font-mono text-[9px] uppercase tracking-[0.08em] text-vermilionDark">Databases</dt><dd class="text-ink">MySQL/MariaDB, PostgreSQL, SQLite/Room, ChromaDB</dd></div>
+            <div class="flex gap-2"><dt class="w-20 shrink-0 font-mono text-[9px] uppercase tracking-[0.08em] text-vermilionDark">AI</dt><dd class="text-ink">RAG, embeddings, ChromaDB, OpenRouter, context design</dd></div>
+            <div class="flex gap-2"><dt class="w-20 shrink-0 font-mono text-[9px] uppercase tracking-[0.08em] text-vermilionDark">Android</dt><dd class="text-ink">Kotlin, Jetpack Compose, Room, Retrofit/OkHttp, Material 3</dd></div>
+          </dl>
+        </section>
+
+        <p class="mt-4 border-t border-ink pt-2 font-mono text-[8.5px] uppercase tracking-[0.08em] text-ash">
+          Portfolio: yug-sathavara-portfolio-v2.vercel.app · Case files and code samples available on request.
+        </p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="no-print border-t border-ink bg-ink text-paper py-8 mt-8">
+    <div class="shell flex flex-wrap items-center justify-between gap-4">
+      <p class="font-mono text-[10px] uppercase tracking-wider text-paper/50">© <span id="currentYear">2026</span> Yug Sathavara</p>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="index.html" class="font-mono text-[10px] uppercase tracking-wider text-paper/75 hover:text-amber">Portfolio</a>
+        <a href="index.html#work" class="font-mono text-[10px] uppercase tracking-wider text-paper/75 hover:text-amber">Work</a>
+        <a href="index.html#contact" class="font-mono text-[10px] uppercase tracking-wider text-paper/75 hover:text-amber">Contact</a>
+        <a href="https://github.com/codeb8624-hash" target="_blank" rel="noopener noreferrer"
+          class="font-mono text-[10px] uppercase tracking-wider text-paper/75 hover:text-amber">GitHub ↗</a>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>

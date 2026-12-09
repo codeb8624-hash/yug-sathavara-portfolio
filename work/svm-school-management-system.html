@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SVM School Management System — Case File | Yug Sathavara</title>
+  <meta name="description"
+    content="Case study of SVM School Management System: a PHP/MySQL school ERP with admin, teacher, student, and parent portals for attendance, results, materials, notices, and fees.">
+  <meta name="author" content="Yug Sathavara">
+  <meta name="theme-color" content="#F6F5F0">
+  <link rel="canonical" href="https://yug-sathavara-portfolio-v2.vercel.app/work/svm-school-management-system.html">
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121212'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='28' font-weight='700' fill='%23F6F5F0' text-anchor='middle'%3EYS%3C/text%3E%3C/svg%3E">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Yug Sathavara — Portfolio">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:title" content="SVM School Management System — Case File">
+  <meta property="og:description"
+    content="A PHP/MySQL school ERP built around four roles: admin, teacher, student, and parent.">
+  <meta property="og:url" content="https://yug-sathavara-portfolio-v2.vercel.app/work/svm-school-management-system.html">
+  <meta property="og:image" content="https://yug-sathavara-portfolio-v2.vercel.app/og-image.png">
+
+  <script>document.documentElement.classList.add('js');</script>
+
+  <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../site.js" defer></script>
+  <script src="../case-study.js" defer></script>
+</head>
+
+<body class="antialiased bg-paper text-ink selection:bg-vermilion selection:text-paper">
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div id="toastNotification" class="toast" role="status" aria-live="polite" aria-atomic="true">
+    <div
+      class="bg-ink text-paper border border-ink px-5 py-3.5 rounded-lg shadow-[4px_4px_0px_#E63900] flex items-center gap-3 font-mono text-xs sm:text-sm">
+      <span class="w-2.5 h-2.5 rounded-full bg-sage inline-block" aria-hidden="true"></span>
+      <span id="toastMessage"></span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="shell site-header__inner">
+      <a href="../index.html" class="wordmark" aria-label="YS, Yug Sathavara — home">
+        <span class="wordmark__mark" aria-hidden="true">YS</span>
+        <span class="hidden sm:flex flex-col">
+          <span class="wordmark__name">YUG SATHAVARA</span>
+          <span class="wordmark__meta">FULL-STACK / ANAND, IN</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-4 lg:gap-6">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="../index.html#work" class="nav-link" aria-current="location">Work</a>
+        <a href="../index.html#engineering" class="nav-link">Engineering</a>
+        <a href="../index.html#about" class="nav-link">About</a>
+        <a href="../index.html#contact" class="nav-link">Contact</a>
+        <a href="../resume.html" class="btn-secondary ml-1 !min-h-[2.5rem] !px-3 !py-1.5 !text-[10px]">
+          Résumé
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"
+            aria-hidden="true">
+            <path stroke-linecap="square" d="M7 17L17 7M7 7h10v10" />
+          </svg>
+        </a>
+      </nav>
+
+      <button type="button" id="mobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false"
+        aria-controls="mobileMenuDrawer"
+        class="md:hidden p-2.5 min-w-[44px] min-h-[44px] border border-ink rounded-md bg-paper hover:bg-surface active:scale-95 transition inline-flex items-center justify-center">
+        <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+          aria-hidden="true">
+          <path stroke-linecap="square" stroke-linejoin="miter" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="menuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2"
+          viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="square" stroke-linejoin="miter" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobileMenuDrawer"
+      class="hidden md:hidden absolute top-full left-0 right-0 border-t border-ink bg-paper px-5 py-4 shadow-[0_6px_0_#121212] max-h-[calc(100dvh-4rem)] overflow-y-auto">
+      <nav aria-label="Mobile primary" class="grid">
+        <a href="../index.html" class="mobile-nav-link">Home</a>
+        <a href="../index.html#work" class="mobile-nav-link" aria-current="location">Work</a>
+        <a href="../index.html#engineering" class="mobile-nav-link">Engineering</a>
+        <a href="../index.html#about" class="mobile-nav-link">About</a>
+        <a href="../index.html#contact" class="mobile-nav-link">Contact</a>
+        <a href="../resume.html" class="mobile-nav-link text-vermilionDark">Résumé ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="hero" aria-labelledby="case-title">
+      <div class="shell">
+        <a href="../index.html#work" class="link-muted">← All case files</a>
+
+        <div class="mt-8 max-w-5xl">
+          <p class="eyebrow">Case file 02 / School ERP</p>
+          <h1 id="case-title" class="case-title mt-4">SVM School Management System.</h1>
+          <p class="case-deck">
+            A role-based PHP/MySQL application that moves attendance, results, study materials, notices, and fees out of
+            disconnected registers and into one shared record for four kinds of users.
+          </p>
+
+          <dl class="case-meta">
+            <div class="case-meta__item">
+              <dt class="case-meta__label">Scope</dt>
+              <dd class="case-meta__value">Academic ERP</dd>
+            </div>
+            <div class="case-meta__item">
+              <dt class="case-meta__label">Role</dt>
+              <dd class="case-meta__value">Solo build — UI, PHP, database workflows</dd>
+            </div>
+            <div class="case-meta__item">
+              <dt class="case-meta__label">Stack</dt>
+              <dd class="case-meta__value">PHP · MySQL · AJAX · Tailwind CSS</dd>
+            </div>
+            <div class="case-meta__item">
+              <dt class="case-meta__label">Visibility</dt>
+              <dd class="case-meta__value"><span class="badge">Public repo</span></dd>
+            </div>
+          </dl>
+        </div>
+
+        <figure class="case-lead">
+          <div class="figure-frame">
+            <div class="figure-frame__label"><span>Admin management panel</span><span>Fig. 01 / actual UI</span></div>
+            <div class="plate plate--auto p-2 sm:p-3">
+              <img src="../assets/projects/svm-admin-dashboard.webp"
+                alt="SVM admin dashboard with cards for registering teachers, students, and parents, plus attendance, fees management, results, notification sending, and notification history."
+                width="1200" height="517" loading="eager" decoding="async" class="block w-full h-auto">
+            </div>
+          </div>
+          <figcaption class="figure-caption">
+            <span>Frame from the project’s public showcase video</span>
+            <span>Cropped to the generic management panel; no school branding or personal data</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="shell">
+      <div class="case-layout">
+        <div class="case-aside">
+          <nav class="toc" aria-label="On this page">
+            <p class="toc__title">Case file index</p>
+            <a href="#overview" class="toc-link"><span class="toc-link__num">01</span> Overview</a>
+            <a href="#problem" class="toc-link"><span class="toc-link__num">02</span> Problem</a>
+            <a href="#solution" class="toc-link"><span class="toc-link__num">03</span> Solution</a>
+            <a href="#features" class="toc-link"><span class="toc-link__num">04</span> Role features</a>
+            <a href="#architecture" class="toc-link"><span class="toc-link__num">05</span> Architecture</a>
+            <a href="#decisions" class="toc-link"><span class="toc-link__num">06</span> Decisions</a>
+            <a href="#data" class="toc-link"><span class="toc-link__num">07</span> Data model</a>
+            <a href="#security" class="toc-link"><span class="toc-link__num">08</span> Security</a>
+            <a href="#challenges" class="toc-link"><span class="toc-link__num">09</span> Challenges</a>
+            <a href="#testing" class="toc-link"><span class="toc-link__num">10</span> Testing</a>
+            <a href="#future" class="toc-link"><span class="toc-link__num">11</span> Future work</a>
+          </nav>
+          <a href="https://github.com/codeb8624-hash/SVM-school-management-system" target="_blank"
+            rel="noopener noreferrer" class="link-arrow mt-5">
+            Public repository
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"
+              aria-hidden="true">
+              <path stroke-linecap="square" d="M7 17L17 7M7 7h10v10" />
+            </svg>
+          </a>
+          <p class="mt-3 font-mono text-[10px] uppercase leading-relaxed tracking-[0.08em] text-ash">
+            No public live demo. Local XAMPP setup is documented in the repository.
+          </p>
+        </div>
+
+        <article>
+          <section id="overview" class="case-section">
+            <span class="case-section__index">01 / Overview</span>
+            <h2>A school’s daily record, split across four roles.</h2>
+            <div class="prose-dossier">
+              <p>
+                SVM is a modular school management system built with PHP and MySQL/MariaDB. The application is organised
+                around four primary roles: Admin, Teacher, Student, and Parent. Each role sees a different slice of the
+                same operational data.
+              </p>
+              <p>
+                Admin owns registration and oversight. Teachers mark attendance, enter marks, upload study material, and
+                post notices. Students view their attendance, results, and materials. Parents see their child’s
+                attendance, materials, fees, and notifications.
+              </p>
+              <p>
+                The project includes a public screen-recording that demonstrates the main UI and workflows. The frame
+                above is a real crop from that recording, not a reconstruction.
+              </p>
+            </div>
+          </section>
+
+          <section id="problem" class="case-section">
+            <span class="case-section__index">02 / Problem</span>
+            <h2>Paper registers do not reconcile themselves.</h2>
+            <div class="prose-dossier">
+              <p>
+                Daily attendance, academic marks, study material, fee status, and notices tend to live in separate
+                places. A teacher’s register does not automatically update a student’s view. A fee change does not
+                automatically notify a parent. Student and parent records are duplicated across files.
+              </p>
+              <p>
+                The design problem is not “make a dashboard.” It is to give each role the smallest useful view of one
+                shared record, with clear ownership of who can write what.
+              </p>
+            </div>
+          </section>
+
+          <section id="solution" class="case-section">
+            <span class="case-section__index">03 / Solution</span>
+            <h2>One database, four guarded entry points.</h2>
+            <div class="prose-dossier">
+              <p>
+                The application uses a page-per-workflow structure: separate directories for <code>admin</code>,
+                <code>teacher</code>, <code>student</code>, and <code>parent</code>, with shared connection code in
+                <code>includes</code> and authentication in <code>auth</code>.
+              </p>
+              <p>
+                A single login form posts credentials by AJAX. The server verifies the password, stores the user ID,
+                role, and name in the session, and returns a role-specific redirect. Every protected page checks the
+                session role before rendering or mutating data.
+              </p>
+              <div class="schema-list mt-6">
+                <div class="schema-item"><strong>Admin</strong><span>registration + oversight</span></div>
+                <div class="schema-item"><strong>Teacher</strong><span>attendance + marks + materials</span></div>
+                <div class="schema-item"><strong>Student</strong><span>own attendance + results + materials</span></div>
+                <div class="schema-item"><strong>Parent</strong><span>child attendance + fees + notices</span></div>
+              </div>
+            </div>
+          </section>
+
+          <section id="features" class="case-section">
+            <span class="case-section__index">04 / Role features</span>
+            <h2>What each role can actually do.</h2>
+            <div class="prose-dossier">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-6">
+                <div class="border-t-2 border-ink pt-3">
+                  <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-vermilionDark">Admin</p>
+                  <ul class="mt-2">
+                    <li>Authenticate into the admin dashboard.</li>
+                    <li>Register teachers, students, and parents.</li>
+                    <li>View attendance, fees, and results.</li>
+                    <li>Send notifications and review notification history.</li>
+                  </ul>
+                </div>
+                <div class="border-t-2 border-ink pt-3">
+                  <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-vermilionDark">Teacher</p>
+                  <ul class="mt-2">
+                    <li>View the student list.</li>
+                    <li>Mark and view attendance.</li>
+                    <li>Enter results and marks.</li>
+                    <li>Upload study material and post notices.</li>
+                  </ul>
+                </div>
+                <div class="border-t-2 border-ink pt-3">
+                  <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-vermilionDark">Student</p>
+                  <ul class="mt-2">
+                    <li>View personal attendance.</li>
+                    <li>View published results.</li>
+                    <li>Download study materials.</li>
+                  </ul>
+                </div>
+                <div class="border-t-2 border-ink pt-3">
+                  <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-vermilionDark">Parent</p>
+                  <ul class="mt-2">
+                    <li>View the child’s attendance.</li>
+                    <li>View the child’s study materials.</li>
+                    <li>View fees and notification history.</li>
+                  </ul>
+                </div>
+              </div>
+              <p class="case-note mt-6">
+                <strong>Not claimed:</strong> online payments. The public repository contains no payment-gateway code.
+                Fees are recorded and displayed; no transaction provider is integrated.
+              </p>
+            </div>
+          </section>
+
+          <section id="architecture" class="case-section">
+            <span class="case-section__index">05 / Architecture</span>
+            <h2>A classic server-rendered PHP application.</h2>
+            <div class="prose-dossier">
+              <p>
+                There is no framework or router. Each workflow is a PHP page that opens a <code>mysqli</code>
+                connection, checks the session role, reads or writes records, and renders HTML. AJAX is used where a
+                partial interaction is useful, particularly login and notification flows.
+              </p>
+              <p>
+                This structure is easy to inspect and deploy on shared hosting, but it pushes discipline onto every
+                file: the connection, authorization check, query, and output escaping must be repeated correctly. That
+                tradeoff is visible in the security section below.
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 items-stretch mt-6">
+                <div class="node"><strong>Browser</strong><span>Tailwind UI · AJAX</span></div>
+                <div class="node"><strong>PHP pages</strong><span>session role guard</span></div>
+                <div class="node"><strong>MySQL</strong><span>shared operational tables</span></div>
+              </div>
+            </div>
+          </section>
+
+          <section id="decisions" class="case-section">
+            <span class="case-section__index">06 / Technical decisions</span>
+            <h2>Practical choices for a local school deployment.</h2>
+            <div class="prose-dossier">
+              <h3>Page-per-role directories</h3>
+              <p>
+                Separate <code>admin</code>, <code>teacher</code>, <code>student</code>, and <code>parent</code>
+                directories make ownership obvious. A teacher file does not accidentally live beside an admin file.
+              </p>
+              <h3>Session role guards</h3>
+              <p>
+                Every protected page checks <code>$_SESSION['role']</code> against the role it serves. This is simple
+                and effective at the page boundary; it is not a substitute for object-level authorization on every
+                record.
+              </p>
+              <h3>Attendance archive instead of unbounded growth</h3>
+              <p>
+                The admin attendance overview moves records older than 30 days into
+                <code>attendance_archive</code> before deleting them from the live table. The summary stays fast while
+                the historical record remains available in the archive table.
+              </p>
+              <h3>Bulk attendance entry</h3>
+              <p>
+                Teachers submit a class, batch, date, and a status per student. The server loops over the submitted
+                student-status pairs and inserts one row per student. It is straightforward and matches the physical
+                register workflow.
+              </p>
+              <h3>Bounded file uploads</h3>
+              <p>
+                Study materials accept PDF, DOC, DOCX, TXT, PNG, JPG, and JPEG files up to 5 MB, with a generated
+                filename stored under <code>assets/materials</code>.
+              </p>
+            </div>
+          </section>
+
+          <section id="data" class="case-section">
+            <span class="case-section__index">07 / Data model</span>
+            <h2>Tables inferred from the application’s own queries.</h2>
+            <div class="prose-dossier">
+              <p>
+                The public repository does not include a SQL dump or migration history. The table list below is derived
+                from the queries in the PHP source. It is intentionally a table map, not a fabricated DDL listing.
+              </p>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8">
+                <div class="schema-list mt-6 !grid-cols-1">
+                  <div class="schema-item"><strong>users</strong><span>identity · role · status</span></div>
+                  <div class="schema-item"><strong>students</strong><span>user link · class · batch · roll</span></div>
+                  <div class="schema-item"><strong>teachers</strong><span>user link · subject · institution</span></div>
+                  <div class="schema-item"><strong>parents</strong><span>user link · student link · phone</span></div>
+                  <div class="schema-item"><strong>subjects</strong><span>subject name · class · teacher</span></div>
+                  <div class="schema-item"><strong>attendance</strong><span>student · class · batch · date · status</span></div>
+                </div>
+                <div class="schema-list mt-6 !grid-cols-1">
+                  <div class="schema-item"><strong>attendance_archive</strong><span>aged attendance rows</span></div>
+                  <div class="schema-item"><strong>results</strong><span>student · subject · exam · marks · grade</span></div>
+                  <div class="schema-item"><strong>fees</strong><span>student · amount · due date</span></div>
+                  <div class="schema-item"><strong>study_materials</strong><span>teacher · title · file path</span></div>
+                  <div class="schema-item"><strong>notifications</strong><span>user or role · title · message</span></div>
+                </div>
+              </div>
+              <p class="case-note mt-6">
+                <strong>Evidence limit:</strong> column-level definitions, indexes, and foreign-key constraints cannot
+                be verified from the public repository. The relationships above reflect the joins used in the code.
+              </p>
+            </div>
+          </section>
+
+          <section id="security" class="case-section">
+            <span class="case-section__index">08 / Security</span>
+            <h2>Honest boundaries, not a security badge.</h2>
+            <div class="prose-dossier">
+              <p>
+                The project README describes an intended security model: hashed passwords, prepared statements,
+                role-based access, CSRF protection, and server-side authorization. The implementation only partially
+                matches that intent, and this case file says so.
+              </p>
+              <h3>Implemented</h3>
+              <ul>
+                <li>New student accounts are hashed with <code>password_hash()</code>; login verifies with <code>password_verify()</code>.</li>
+                <li>The login lookup uses a prepared statement.</li>
+                <li>Protected pages check the session role before rendering.</li>
+                <li>Uploads are extension-checked and size-limited.</li>
+                <li>Some output is escaped with <code>htmlspecialchars()</code>; some inserts use <code>mysqli_real_escape_string()</code>.</li>
+              </ul>
+              <h3>Not safe to claim</h3>
+              <ul>
+                <li>Several endpoints interpolate IDs and form values directly into SQL. Prepared statements are not used consistently.</li>
+                <li>Login contains a legacy plaintext-password fallback using <code>hash_equals()</code>.</li>
+                <li>No CSRF tokens are present on state-changing forms.</li>
+                <li>There is no centralized authorization layer; each page repeats its own check.</li>
+                <li>The application stores the database connection in page-level code and uses local XAMPP credentials.</li>
+              </ul>
+              <p class="callout">
+                <strong>Verdict:</strong> this is a functional academic ERP, not a hardened production deployment. The
+                gaps are documented as the next engineering work, not hidden behind a “secure” label.
+              </p>
+            </div>
+          </section>
+
+          <section id="challenges" class="case-section">
+            <span class="case-section__index">09 / Challenges</span>
+            <h2>Keeping four views of one record consistent.</h2>
+            <div class="prose-dossier">
+              <h3>Multi-step registration</h3>
+              <p>
+                Creating a student writes a <code>users</code> row and then a <code>students</code> row. There is no
+                transaction around the two inserts, so a failure between them can leave an orphaned account. That is a
+                real consistency risk, not a theoretical one.
+              </p>
+              <h3>Attendance volume</h3>
+              <p>
+                Bulk marking inserts one row per student per day. The archive step keeps the live table bounded, but
+                the insert loop itself is not batched.
+              </p>
+              <h3>Role-specific visibility</h3>
+              <p>
+                Students and parents must only see their own records. Page-level role checks are necessary but not
+                sufficient; record ownership has to be enforced in the query as well.
+              </p>
+              <h3>Unstyled edge cases</h3>
+              <p>
+                The UI is consistent on the main flows, but error states and legacy screens are uneven. The screenshot
+                represents the polished admin panel, not every page in the application.
+              </p>
+            </div>
+          </section>
+
+          <section id="testing" class="case-section">
+            <span class="case-section__index">10 / Testing</span>
+            <h2>Manual verification, no automated suite.</h2>
+            <div class="prose-dossier">
+              <p>
+                The repository documents local setup with XAMPP and a walkthrough video, but it contains no automated
+                test suite. Verification has been manual: start Apache and MySQL, load the application, and exercise
+                the role flows.
+              </p>
+              <p>
+                This is the weakest part of the project. Before it could be used by a real institution, it would need
+                authentication tests, authorization tests per role, registration transaction tests, and at least a
+                smoke test for every protected page.
+              </p>
+            </div>
+          </section>
+
+          <section id="future" class="case-section">
+            <span class="case-section__index">11 / Future work</span>
+            <h2>What a production pass would change.</h2>
+            <div class="prose-dossier">
+              <ul>
+                <li>Replace every interpolated query with a prepared statement; remove the plaintext password fallback.</li>
+                <li>Add CSRF protection to all state-changing forms and centralize authorization.</li>
+                <li>Wrap multi-table registration in a transaction and add a schema migration path.</li>
+                <li>Add automated tests for each role and each protected route.</li>
+                <li>Move configuration and credentials out of page-level code into environment configuration.</li>
+                <li>Publish a redacted schema and a sanitized demo dataset so the system can be reviewed without exposing student data.</li>
+              </ul>
+              <p>
+                The repository remains the source of truth:
+                <a href="https://github.com/codeb8624-hash/SVM-school-management-system" target="_blank"
+                  rel="noopener noreferrer">github.com/codeb8624-hash/SVM-school-management-system</a>.
+              </p>
+            </div>
+          </section>
+
+          <a href="gcet-event-management-system.html" class="next-project mt-14">
+            <span>
+              <span class="next-project__label">Next case file / 03</span>
+              <span class="next-project__title">GCET Event Management System</span>
+            </span>
+            <span class="next-project__arrow" aria-hidden="true">→</span>
+          </a>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="border-t border-ink bg-ink text-paper py-10 mt-16">
+    <div class="shell grid grid-cols-1 md:grid-cols-12 gap-8">
+      <div class="md:col-span-5">
+        <a href="../index.html" class="inline-flex items-center gap-3">
+          <span
+            class="w-9 h-9 bg-paper text-ink font-mono font-bold text-sm flex items-center justify-center rounded-md">YS</span>
+          <span class="font-display text-sm font-bold tracking-tight">YUG SATHAVARA</span>
+        </a>
+        <p class="mt-4 max-w-[36ch] text-sm leading-relaxed text-paper/60">
+          Full-stack developer in Anand, Gujarat. Backend systems, retrieval pipelines, and operational software.
+        </p>
+      </div>
+
+      <nav aria-label="Footer" class="md:col-span-4">
+        <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-paper/60">Index</p>
+        <div class="mt-3 grid grid-cols-2 gap-x-6">
+          <a href="../index.html#work" class="inline-flex min-h-[44px] items-center font-mono text-xs uppercase tracking-wider text-paper/75 hover:text-amber">Work</a>
+          <a href="../index.html#engineering" class="inline-flex min-h-[44px] items-center font-mono text-xs uppercase tracking-wider text-paper/75 hover:text-amber">Engineering</a>
+          <a href="../index.html#about" class="inline-flex min-h-[44px] items-center font-mono text-xs uppercase tracking-wider text-paper/75 hover:text-amber">About</a>
+          <a href="../index.html#contact" class="inline-flex min-h-[44px] items-center font-mono text-xs uppercase tracking-wider text-paper/75 hover:text-amber">Contact</a>
+          <a href="../resume.html" class="inline-flex min-h-[44px] items-center font-mono text-xs uppercase tracking-wider text-paper/75 hover:text-amber">Résumé</a>
+          <a href="https://github.com/codeb8624-hash" target="_blank" rel="noopener noreferrer"
+            class="inline-flex min-h-[44px] items-center font-mono text-xs uppercase tracking-wider text-paper/75 hover:text-amber">GitHub ↗</a>
+        </div>
+      </nav>
+
+      <div class="md:col-span-3">
+        <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-paper/60">Colophon</p>
+        <p class="mt-3 text-xs leading-relaxed text-paper/60">
+          Semantic HTML, compiled Tailwind, and a FastAPI backend. Set in Space Grotesk, Plus Jakarta Sans, and
+          JetBrains Mono.
+        </p>
+        <p class="mt-4 font-mono text-[10px] uppercase tracking-wider text-paper/60">
+          © <span id="currentYear">2026</span> Yug Sathavara
+        </p>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>

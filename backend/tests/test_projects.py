@@ -35,6 +35,9 @@ def test_seed_facts_are_truthful(client):
     )
     assert by_slug[SVM_SLUG]["visibility"] == "public"
     assert by_slug[SVM_SLUG]["category"] == "erp"
+    assert "Tailwind CSS" in by_slug[SVM_SLUG]["stack"]
+    assert "Razorpay" not in by_slug[SVM_SLUG]["stack"]
+    assert "Razorpay" not in by_slug[SVM_SLUG]["description"]
 
     for private_slug in (GCET_SLUG, HARIOM_SLUG):
         assert by_slug[private_slug]["visibility"] == "private"

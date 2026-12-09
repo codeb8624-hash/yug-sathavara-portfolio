@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GCET Event Management System — Case File | Yug Sathavara</title>
+  <meta name="description"
+    content="Case study of the GCET Event Management System: a private PHP/MySQL portal for event proposals, registrations, approvals, scheduling, participant status, and attendance verification.">
+  <meta name="author" content="Yug Sathavara">
+  <meta name="theme-color" content="#F6F5F0">
+  <link rel="canonical" href="https://yug-sathavara-portfolio-v2.vercel.app/work/gcet-event-management-system.html">
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121212'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='28' font-weight='700' fill='%23F6F5F0' text-anchor='middle'%3EYS%3C/text%3E%3C/svg%3E">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Yug Sathavara — Portfolio">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:title" content="GCET Event Management System — Case File">
+  <meta property="og:description"
+    content="A private campus event portal covering proposals, registrations, approvals, scheduling, and attendance verification.">
+  <meta property="og:url" content="https://yug-sathavara-portfolio-v2.vercel.app/work/gcet-event-management-system.html">
+  <meta property="og:image" content="https://yug-sathavara-portfolio-v2.vercel.app/og-image.png">
+
+  <script>document.documentElement.classList.add('js');</script>
+
+  <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../site.js" defer></script>
+  <script src="../case-study.js" defer></script>
+</head>
+
+<body class="antialiased bg-paper text-ink selection:bg-vermilion selection:text-paper">
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div id="toastNotification" class="toast" role="status" aria-live="polite" aria-atomic="true">
+    <div
+      class="bg-ink text-paper border border-ink px-5 py-3.5 rounded-lg shadow-[4px_4px_0px_#E63900] flex items-center gap-3 font-mono text-xs sm:text-sm">
+      <span class="w-2.5 h-2.5 rounded-full bg-sage inline-block" aria-hidden="true"></span>
+      <span id="toastMessage"></span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="shell site-header__inner">
+      <a href="../index.html" class="wordmark" aria-label="YS, Yug Sathavara — home">
+        <span class="wordmark__mark" aria-hidden="true">YS</span>
+        <span class="hidden sm:flex flex-col">
+          <span class="wordmark__name">YUG SATHAVARA</span>
+          <span class="wordmark__meta">FULL-STACK / ANAND, IN</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-4 lg:gap-6">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="../index.html#work" class="nav-link" aria-current="location">Work</a>
+        <a href="../index.html#engineering" class="nav-link">Engineering</a>
+        <a href="../index.html#about" class="nav-link">About</a>
+        <a href="../index.html#contact" class="nav-link">Contact</a>
+        <a href="../resume.html" class="btn-secondary ml-1 !min-h-[2.5rem] !px-3 !py-1.5 !text-[10px]">
+          Résumé
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"
+            aria-hidden="true">
+            <path stroke-linecap="square" d="M7 17L17 7M7 7h10v10" />
+          </svg>
+        </a>
+      </nav>
+
+      <button type="button" id="mobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false"
+        aria-controls="mobileMenuDrawer"
+        class="md:hidden p-2.5 min-w-[44px] min-h-[44px] border border-ink rounded-md bg-paper hover:bg-surface active:scale-95 transition inline-flex items-center justify-center">
+        <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+          aria-hidden="true">
+          <path stroke-linecap="square" stroke-linejoin="miter" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="menuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2"
+          viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="square" stroke-linejoin="miter" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobileMenuDrawer"
+      class="hidden md:hidden absolute top-full left-0 right-0 border-t border-ink bg-paper px-5 py-4 shadow-[0_6px_0_#121212] max-h-[calc(100dvh-4rem)] overflow-y-auto">
+      <nav aria-label="Mobile primary" class="grid">
+        <a href="../index.html" class="mobile-nav-link">Home</a>
+        <a href="../index.html#work" class="mobile-nav-link" aria-current="location">Work</a>
+        <a href="../index.html#engineering" class="mobile-nav-link">Engineering</a>
+        <a href="../index.html#about" class="mobile-nav-link">About</a>
+        <a href="../index.html#contact" class="mobile-nav-link">Contact</a>
+        <a href="../resume.html" class="mobile-nav-link text-vermilionDark">Résumé ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="hero" aria-labelledby="case-title">
+      <div class="shell">
+        <a href="../index.html#work" class="link-muted">← All case files</a>
+
+        <div class="mt-8 max-w-5xl">
+          <p class="eyebrow">Case file 03 / Campus operations</p>
+          <h1 id="case-title" class="case-title mt-4">GCET Event Management System.</h1>
+          <p class="case-deck">
+            A private academic portal for college-wide technical and cultural events. Proposals, registrations,
+            approvals, scheduling, participant status, and attendance verification move through one role-based
+            workflow.
+          </p>
+
+          <dl class="case-meta">
+            <div class="case-meta__item">
+              <dt class="case-meta__label">Scope</dt>
+              <dd class="case-meta__value">Academic operations</dd>
+            </div>
+            <div class="case-meta__item">
+              <dt class="case-meta__label">Role</dt>
+              <dd class="case-meta__value">Builder — workflow, database, interface</dd>
+            </div>
+            <div class="case-meta__item">
+              <dt class="case-meta__label">Documented stack</dt>
+              <dd class="case-meta__value">PHP · MySQL · JavaScript · HTML5/CSS3</dd>
+            </div>
+            <div class="case-meta__item">
+              <dt class="case-meta__label">Visibility</dt>
+              <dd class="case-meta__value"><span class="badge badge--private">Private case study</span></dd>
+            </div>
+          </dl>
+        </div>
+
+        <figure class="case-lead">
+          <div class="figure-frame">
+            <div class="figure-frame__label"><span>Event lifecycle</span><span>Fig. 01 / documented workflow</span></div>
+            <div class="plate plate--auto p-5 sm:p-7" role="img"
+              aria-label="GCET event lifecycle. A coordinator submits a proposal, an administrator reviews and approves it, the event is scheduled without conflicts, students register within validated capacity, and attendance verifies participation. Roles are student, event coordinator, and administrator.">
+              <div class="grid grid-cols-1 md:grid-cols-5 gap-2 items-stretch">
+                <div class="node"><strong>01 / Propose</strong><span>coordinator submits event</span></div>
+                <div class="node"><strong>02 / Approve</strong><span>admin reviews proposal</span></div>
+                <div class="node"><strong>03 / Schedule</strong><span>conflict check</span></div>
+                <div class="node"><strong>04 / Register</strong><span>capacity validated</span></div>
+                <div class="node"><strong>05 / Verify</strong><span>attendance + status</span></div>
+              </div>
+              <div class="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <div class="role-tile"><strong>Student</strong>browse · register · attend</div>
+                <div class="role-tile"><strong>Coordinator</strong>propose · manage event</div>
+                <div class="role-tile"><strong>Administrator</strong>approve · oversee</div>
+              </div>
+              <div class="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] uppercase tracking-[0.1em] text-ash">
+                <span>proposal</span><span aria-hidden="true">→</span><span>approval</span><span aria-hidden="true">→</span>
+                <span>registration</span><span aria-hidden="true">→</span><span>participation record</span>
+              </div>
+            </div>
+          </div>
+          <figcaption class="figure-caption">
+            <span>Reconstructed from the documented project scope</span>
+            <span>Source and UI are private</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="shell">
+      <div class="case-layout">
+        <div class="case-aside">
+          <nav class="toc" aria-label="On this page">
+            <p class="toc__title">Case file index</p>
+            <a href="#overview" class="toc-link"><span class="toc-link__num">01</span> Overview</a>
+            <a href="#problem" class="toc-link"><span class="toc-link__num">02</span> Problem</a>
+            <a href="#solution" class="toc-link"><span class="toc-link__num">03</span> Solution</a>
+            <a href="#features" class="toc-link"><span class="toc-link__num">04</span> Features</a>
+            <a href="#architecture" class="toc-link"><span class="toc-link__num">05</span> Architecture</a>
+            <a href="#decisions" class="toc-link"><span class="toc-link__num">06</span> Decisions</a>
+            <a href="#data" class="toc-link"><span class="toc-link__num">07</span> Data model</a>
+            <a href="#challenges" class="toc-link"><span class="toc-link__num">08</span> Challenges</a>
+            <a href="#testing" class="toc-link"><span class="toc-link__num">09</span> Testing</a>
+            <a href="#future" class="toc-link"><span class="toc-link__num">10</span> Future work</a>
+          </nav>
+          <a href="../index.html#contact" class="link-arrow mt-5">
+            Request a walkthrough
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"
+              aria-hidden="true">
+              <path stroke-linecap="square" d="M7 17L17 7M7 7h10v10" />
+            </svg>
+          </a>
+          <p class="mt-3 font-mono text-[10px] uppercase leading-relaxed tracking-[0.08em] text-ash">
+            Private source. No public repository or live demo is claimed.
+          </p>
+        </div>
+
+        <article>
+          <section id="overview" class="case-section">
+            <span class="case-section__index">01 / Overview</span>
+            <h2>Campus events need a record, not a group chat.</h2>
+            <div class="prose-dossier">
+              <p>
+                GCET runs technical and cultural events across multiple departments. The work of proposing an event,
+                getting it approved, opening registrations, checking capacity, and verifying who actually attended is
+                usually spread across forms, spreadsheets, and messages.
+              </p>
+              <p>
+                This private academic portal centralizes that lifecycle. It gives students a place to register, event
+                coordinators a place to propose and manage, and administrators a place to approve and oversee.
+              </p>
+              <p class="case-note">
+                <strong>Evidence note:</strong> the source and UI are private. This case file is based on the documented
+                project scope: PHP, MySQL, JavaScript, HTML5/CSS3, role-based access, event proposals, registrations,
+                approvals, scheduling, capacity validation, participant status, and attendance verification. No
+                screenshot or public schema is presented as if it were available.
+              </p>
+            </div>
+          </section>
+
+          <section id="problem" class="case-section">
+            <span class="case-section__index">02 / Problem</span>
+            <h2>Approvals without a paper trail.</h2>
+            <div class="prose-dossier">
+              <p>
+                When event proposals arrive through different channels, there is no reliable way to answer basic
+                questions: which events are approved, who is allowed to register, how many seats remain, and who
+                actually attended.
+              </p>
+              <p>
+                The portal needed to make the state of an event explicit and keep the approval and participation
+                history attached to it. That is a data-modelling problem before it is a UI problem.
+              </p>
+            </div>
+          </section>
+
+          <section id="solution" class="case-section">
+            <span class="case-section__index">03 / Solution</span>
+            <h2>One lifecycle, three role views.</h2>
+            <div class="prose-dossier">
+              <p>
+                The system models an event as a record that moves through proposal, approval, scheduling, registration,
+                and participation. Students, coordinators, and administrators see the actions that belong to their
+                role, not a single shared admin screen.
+              </p>
+              <p>
+                Registration capacity is validated on the server, so a full event cannot be overbooked by a stale page.
+                Scheduling checks against existing events to avoid conflicts. Attendance verification closes the loop
+                between a registration and actual participation.
+              </p>
+              <div class="schema-list mt-6">
+                <div class="schema-item"><strong>Proposal</strong><span>coordinator submits event details</span></div>
+                <div class="schema-item"><strong>Approval</strong><span>administrator reviews and records decision</span></div>
+                <div class="schema-item"><strong>Registration</strong><span>student joins within capacity</span></div>
+                <div class="schema-item"><strong>Participation</strong><span>attendance verified and stored</span></div>
+              </div>
+            </div>
+          </section>
+
+          <section id="features" class="case-section">
+            <span class="case-section__index">04 / Features</span>
+            <h2>What the documented scope covers.</h2>
+            <div class="prose-dossier">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-6">
+                <div class="border-t-2 border-ink pt-3">
+                  <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-vermilionDark">Student</p>
+                  <ul class="mt-2">
+                    <li>Browse approved events.</li>
+                    <li>Register for an event.</li>
+                    <li>View registration and participant status.</li>
+                  </ul>
+                </div>
+                <div class="border-t-2 border-ink pt-3">
+                  <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-vermilionDark">Event coordinator</p>
+                  <ul class="mt-2">
+                    <li>Submit an event proposal.</li>
+                    <li>Manage event details and registrations.</li>
+                    <li>Verify participation and attendance.</li>
+                  </ul>
+                </div>
+                <div class="border-t-2 border-ink pt-3">
+                  <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-vermilionDark">Administrator</p>
+                  <ul class="mt-2">
+                    <li>Review proposals and record approvals.</li>
+                    <li>Oversee schedules and capacity.</li>
+                    <li>Access participation history and reports.</li>
+                  </ul>
+                </div>
+                <div class="border-t-2 border-ink pt-3">
+                  <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-vermilionDark">System</p>
+                  <ul class="mt-2">
+                    <li>Role-based dashboards.</li>
+                    <li>Conflict-free scheduling checks.</li>
+                    <li>Capacity validation on registration.</li>
+                    <li>Normalized relational records for approvals and participation.</li>
+                  </ul>
+                </div>
+              </div>
+              <p class="case-note mt-6">
+                <strong>Not claimed:</strong> ticketing, payments, public event discovery, QR check-in, or automated
+                email delivery. None of those are part of the documented scope.
+              </p>
+            </div>
+          </section>
+
+          <section id="architecture" class="case-section">
+            <span class="case-section__index">05 / Architecture</span>
+            <h2>A server-rendered portal with role-scoped flows.</h2>
+            <div class="prose-dossier">
+              <p>
+                The documented stack is PHP, MySQL, JavaScript, HTML5/CSS3, and role-based access control. The
+                architecture is a conventional server-rendered web application: the browser submits forms, PHP
+                validates the session and role, applies workflow rules, writes to MySQL, and returns the next view.
+              </p>
+              <p>
+                The important architectural boundary is not a framework. It is the role boundary: a student action
+                cannot perform an approval, and an approval cannot be inferred from a browser request.
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-4 gap-2 items-stretch mt-6">
+                <div class="node"><strong>Browser</strong><span>role-specific UI</span></div>
+                <div class="node"><strong>PHP</strong><span>session + workflow rules</span></div>
+                <div class="node"><strong>MySQL</strong><span>events · registrations</span></div>
+                <div class="node"><strong>Attendance</strong><span>participation record</span></div>
+              </div>
+              <p class="case-note mt-6">
+                <strong>Evidence limit:</strong> the private source is not available for public inspection, so this
+                describes the documented architecture, not a line-by-line audit of the implementation.
+              </p>
+            </div>
+          </section>
+
+          <section id="decisions" class="case-section">
+            <span class="case-section__index">06 / Technical decisions</span>
+            <h2>Rules belong on the server.</h2>
+            <div class="prose-dossier">
+              <h3>Role-based dashboards, not one universal screen</h3>
+              <p>
+                Each role gets the actions it owns. This reduces accidental writes and makes the interface easier to
+                explain to people who only care about their part of the process.
+              </p>
+              <h3>Server-side capacity validation</h3>
+              <p>
+                A registration is only accepted if seats remain at the moment the request is processed. Checking only
+                in the browser would allow two last-seat registrations to race.
+              </p>
+              <h3>Explicit approval state</h3>
+              <p>
+                An event is not “probably approved” because a message was sent. The approval is a recorded transition
+                in the database, which makes the current state and history queryable.
+              </p>
+              <h3>Normalized event and participation records</h3>
+              <p>
+                Keeping events, registrations, approvals, and attendance as related records avoids duplicating the
+                same facts across rows and makes audit queries possible.
+              </p>
+              <h3>Conflict checks at scheduling time</h3>
+              <p>
+                The schedule is validated when an event is placed, rather than relying on coordinators to notice a
+                clash after the fact.
+              </p>
+            </div>
+          </section>
+
+          <section id="data" class="case-section">
+            <span class="case-section__index">07 / Data model</span>
+            <h2>The entities the workflow requires.</h2>
+            <div class="prose-dossier">
+              <p>
+                No public schema exists for this project. The documented scope implies a small set of related entities.
+                The list below is an architectural reading of that scope, not a claim about exact table or column names.
+              </p>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8">
+                <div class="schema-list mt-6 !grid-cols-1">
+                  <div class="schema-item"><strong>users / roles</strong><span>student · coordinator · admin</span></div>
+                  <div class="schema-item"><strong>events</strong><span>title · schedule · capacity · state</span></div>
+                  <div class="schema-item"><strong>proposals</strong><span>submitted event details</span></div>
+                </div>
+                <div class="schema-list mt-6 !grid-cols-1">
+                  <div class="schema-item"><strong>registrations</strong><span>student · event · status</span></div>
+                  <div class="schema-item"><strong>approvals</strong><span>decision · reviewer · timestamp</span></div>
+                  <div class="schema-item"><strong>attendance</strong><span>participation verification</span></div>
+                </div>
+              </div>
+              <p class="case-note mt-6">
+                <strong>Evidence limit:</strong> exact keys, indexes, constraints, and table names are private. They are
+                deliberately not invented here.
+              </p>
+            </div>
+          </section>
+
+          <section id="challenges" class="case-section">
+            <span class="case-section__index">08 / Challenges</span>
+            <h2>The hard parts are state and trust.</h2>
+            <div class="prose-dossier">
+              <h3>Approval state can fork</h3>
+              <p>
+                A proposal that is edited after approval must either return to review or preserve a clear version
+                history. Without that rule, the approved record and the visible event can disagree.
+              </p>
+              <h3>Capacity is a moving number</h3>
+              <p>
+                Registration counts, cancellations, and manual coordinator changes all affect the same seat count.
+                The server has to be the authority, and the displayed number has to be treated as a snapshot.
+              </p>
+              <h3>Participation is not registration</h3>
+              <p>
+                A registered student is not necessarily an attendee. Keeping the two states separate is what makes
+                attendance verification meaningful.
+              </p>
+              <h3>Private evidence</h3>
+              <p>
+                The project cannot be reviewed publicly. That limits independent verification and is a presentation
+                problem as much as a privacy one; a redacted walkthrough is the honest next step.
+              </p>
+            </div>
+          </section>
+
+          <section id="testing" class="case-section">
+            <span class="case-section__index">09 / Testing</span>
+            <h2>Not publicly documented.</h2>
+            <div class="prose-dossier">
+              <p>
+                There is no public test suite, test report, or reproducible demo for this private project. The
+                workflow was exercised during development, but that cannot be independently verified from the public
+                record.
+              </p>
+              <p>
+                This case file therefore makes no claim about automated coverage, load behaviour, or production
+                readiness. The correct next step is a redacted demo and a documented test matrix covering role access,
+                approval transitions, capacity limits, and scheduling conflicts.
+              </p>
+            </div>
+          </section>
+
+          <section id="future" class="case-section">
+            <span class="case-section__index">10 / Future work</span>
+            <h2>Make the system reviewable without exposing it.</h2>
+            <div class="prose-dossier">
+              <ul>
+                <li>Produce a redacted walkthrough covering each role and the full event lifecycle.</li>
+                <li>Publish an anonymized schema and a written test matrix.</li>
+                <li>Add automated tests for approval transitions, capacity validation, and schedule conflicts.</li>
+                <li>Add a clear audit view for proposal edits and approval decisions.</li>
+                <li>Document deployment and backup procedures for a campus environment.</li>
+              </ul>
+              <p>
+                To request a private walkthrough, use the
+                <a href="../index.html#contact">contact section</a> and mention the GCET event system.
+              </p>
+            </div>
+          </section>
+
+          <a href="hariom-machinery-erp.html" class="next-project mt-14">
+            <span>
+              <span class="next-project__label">Next case file / 04</span>
+              <span class="next-project__title">Hariom Machinery ERP</span>
+            </span>
+            <span class="next-project__arrow" aria-hidden="true">→</span>
+          </a>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="border-t border-ink bg-ink text-paper py-10 mt-16">
+    <div class="shell grid grid-cols-1 md:grid-cols-12 gap-8">
+      <div class="md:col-span-5">
+        <a href="../index.html" class="inline-flex items-center gap-3">
+          <span
+            class="w-9 h-9 bg-paper text-ink font-mono font-bold text-sm flex items-center justify-center rounded-md">YS</span>
+          <span class="font-display text-sm font-bold tracking-tight">YUG SATHAVARA</span>
+        </a>
+        <p class="mt-4 max-w-[36ch] text-sm leading-relaxed text-paper/60">
+          Full-stack developer in Anand, Gujarat. Backend systems, retrieval pipelines, and operational software.
+        </p>
+      </div>
+
+      <nav aria-label="Footer" class="md:col-span-4">
+        <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-paper/60">Index</p>
+        <div class="mt-3 grid grid-cols-2 gap-x-6">
+          <a href="../index.html#work" class="inline-flex min-h-[44px] items-center font-mono text-xs uppercase tracking-wider text-paper/75 hover:text-amber">Work</a>
+          <a href="../index.html#engineering" class="inline-flex min-h-[44px] items-center font-mono text-xs uppercase tracking-wider text-paper/75 hover:text-amber">Engineering</a>
+          <a href="../index.html#about" class="inline-flex min-h-[44px] items-center font-mono text-xs uppercase tracking-wider text-paper/75 hover:text-amber">About</a>
+          <a href="../index.html#contact" class="inline-flex min-h-[44px] items-center font-mono text-xs uppercase tracking-wider text-paper/75 hover:text-amber">Contact</a>
+          <a href="../resume.html" class="inline-flex min-h-[44px] items-center font-mono text-xs uppercase tracking-wider text-paper/75 hover:text-amber">Résumé</a>
+          <a href="https://github.com/codeb8624-hash" target="_blank" rel="noopener noreferrer"
+            class="inline-flex min-h-[44px] items-center font-mono text-xs uppercase tracking-wider text-paper/75 hover:text-amber">GitHub ↗</a>
+        </div>
+      </nav>
+
+      <div class="md:col-span-3">
+        <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-paper/60">Colophon</p>
+        <p class="mt-3 text-xs leading-relaxed text-paper/60">
+          Semantic HTML, compiled Tailwind, and a FastAPI backend. Set in Space Grotesk, Plus Jakarta Sans, and
+          JetBrains Mono.
+        </p>
+        <p class="mt-4 font-mono text-[10px] uppercase tracking-wider text-paper/60">
+          © <span id="currentYear">2026</span> Yug Sathavara
+        </p>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>

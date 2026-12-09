@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Summra AI — Case File | Yug Sathavara</title>
+  <meta name="description"
+    content="Case study of Summra AI: a Kotlin Android client and FastAPI RAG backend that summarizes PDFs and answers grounded questions with ChromaDB and OpenRouter.">
+  <meta name="author" content="Yug Sathavara">
+  <meta name="theme-color" content="#F6F5F0">
+  <link rel="canonical" href="https://yug-sathavara-portfolio-v2.vercel.app/work/summra-ai.html">
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121212'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='28' font-weight='700' fill='%23F6F5F0' text-anchor='middle'%3EYS%3C/text%3E%3C/svg%3E">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Yug Sathavara — Portfolio">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:title" content="Summra AI — Case File">
+  <meta property="og:description"
+    content="A native Android PDF summarizer backed by a FastAPI RAG service, ChromaDB vectors, and OpenRouter.">
+  <meta property="og:url" content="https://yug-sathavara-portfolio-v2.vercel.app/work/summra-ai.html">
+  <meta property="og:image" content="https://yug-sathavara-portfolio-v2.vercel.app/og-image.png">
+
+  <script>document.documentElement.classList.add('js');</script>
+
+  <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../site.js" defer></script>
+  <script src="../case-study.js" defer></script>
+</head>
+
+<body class="antialiased bg-paper text-ink selection:bg-vermilion selection:text-paper">
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div id="toastNotification" class="toast" role="status" aria-live="polite" aria-atomic="true">
+    <div
+      class="bg-ink text-paper border border-ink px-5 py-3.5 rounded-lg shadow-[4px_4px_0px_#E63900] flex items-center gap-3 font-mono text-xs sm:text-sm">
+      <span class="w-2.5 h-2.5 rounded-full bg-sage inline-block" aria-hidden="true"></span>
+      <span id="toastMessage"></span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="shell site-header__inner">
+      <a href="../index.html" class="wordmark" aria-label="YS, Yug Sathavara — home">
+        <span class="wordmark__mark" aria-hidden="true">YS</span>
+        <span class="hidden sm:flex flex-col">
+          <span class="wordmark__name">YUG SATHAVARA</span>
+          <span class="wordmark__meta">FULL-STACK / ANAND, IN</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-4 lg:gap-6">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="../index.html#work" class="nav-link" aria-current="location">Work</a>
+        <a href="../index.html#engineering" class="nav-link">Engineering</a>
+        <a href="../index.html#about" class="nav-link">About</a>
+        <a href="../index.html#contact" class="nav-link">Contact</a>
+        <a href="../resume.html" class="btn-secondary ml-1 !min-h-[2.5rem] !px-3 !py-1.5 !text-[10px]">
+          Résumé
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"
+            aria-hidden="true">
+            <path stroke-linecap="square" d="M7 17L17 7M7 7h10v10" />
+          </svg>
+        </a>
+      </nav>
+
+      <button type="button" id="mobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false"
+        aria-controls="mobileMenuDrawer"
+        class="md:hidden p-2.5 min-w-[44px] min-h-[44px] border border-ink rounded-md bg-paper hover:bg-surface active:scale-95 transition inline-flex items-center justify-center">
+        <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+          aria-hidden="true">
+          <path stroke-linecap="square" stroke-linejoin="miter" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="menuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2"
+          viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="square" stroke-linejoin="miter" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobileMenuDrawer"
+      class="hidden md:hidden absolute top-full left-0 right-0 border-t border-ink bg-paper px-5 py-4 shadow-[0_6px_0_#121212] max-h-[calc(100dvh-4rem)] overflow-y-auto">
+      <nav aria-label="Mobile primary" class="grid">
+        <a href="../index.html" class="mobile-nav-link">Home</a>
+        <a href="../index.html#work" class="mobile-nav-link" aria-current="location">Work</a>
+        <a href="../index.html#engineering" class="mobile-nav-link">Engineering</a>
+        <a href="../index.html#about" class="mobile-nav-link">About</a>
+        <a href="../index.html#contact" class="mobile-nav-link">Contact</a>
+        <a href="../resume.html" class="mobile-nav-link text-vermilionDark">Résumé ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="hero" aria-labelledby="case-title">
+      <div class="shell">
+        <a href="../index.html#work" class="link-muted">← All case files</a>
+
+        <div class="mt-8 max-w-5xl">
+          <p class="eyebrow">Case file 01 / AI &amp; RAG</p>
+          <h1 id="case-title" class="case-title mt-4">Summra AI — PDF summarizer &amp; document Q&amp;A.</h1>
+          <p class="case-deck">
+            A native Android client backed by a FastAPI retrieval service. PDFs become searchable context, and each
+            answer is generated from retrieved passages rather than a single prompt stuffed with the whole document.
+          </p>
+
+          <dl class="case-meta">
+            <div class="case-meta__item">
+              <dt class="case-meta__label">Year</dt>
+              <dd class="case-meta__value">2026</dd>
+            </div>
+            <div class="case-meta__item">
+              <dt class="case-meta__label">Role</dt>
+              <dd class="case-meta__value">Solo build — Android, backend, retrieval</dd>
+            </div>
+            <div class="case-meta__item">
+              <dt class="case-meta__label">Surface</dt>
+              <dd class="case-meta__value">Kotlin / Compose · FastAPI · ChromaDB</dd>
+            </div>
+            <div class="case-meta__item">
+              <dt class="case-meta__label">Visibility</dt>
+              <dd class="case-meta__value"><span class="badge">Public repo</span></dd>
+            </div>
+          </dl>
+        </div>
+
+        <figure class="case-lead">
+          <div class="figure-frame">
+            <div class="figure-frame__label"><span>System architecture</span><span>Fig. 01</span></div>
+            <div class="plate plate--ink plate--auto p-5 sm:p-7" role="img"
+              aria-label="Summra AI architecture. The Android app uses Jetpack Compose, Room, Retrofit, and seven ViewModels. It calls a FastAPI backend with summarize, PDF, chat, and task routes. The backend extracts PDF text with PyMuPDF, embeds 1,000-character chunks with 200-character overlap using all-MiniLM-L6-v2, stores them in ChromaDB, and calls OpenRouter GPT-4o-mini.">
+              <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
+                <div class="border border-paper/40 p-3">
+                  <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-amber mb-3">01 / Android</p>
+                  <div class="space-y-2">
+                    <div class="node"><strong>Compose UI</strong><span>12 routes · 7 ViewModels</span></div>
+                    <div class="node"><strong>Room</strong><span>summaries · collections</span></div>
+                    <div class="node"><strong>Retrofit + OkHttp</strong><span>JSON transport</span></div>
+                  </div>
+                </div>
+                <div class="border border-paper/40 p-3">
+                  <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-amber mb-3">02 / FastAPI</p>
+                  <div class="space-y-2">
+                    <div class="node"><strong>/api/summarize</strong><span>text + PDF</span></div>
+                    <div class="node"><strong>/api/pdf/chat</strong><span>grounded Q&amp;A</span></div>
+                    <div class="node"><strong>/api/pdf/task</strong><span>notes · quiz · cards</span></div>
+                  </div>
+                </div>
+                <div class="border border-paper/40 p-3">
+                  <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-amber mb-3">03 / Retrieval + model</p>
+                  <div class="space-y-2">
+                    <div class="node"><strong>PyMuPDF</strong><span>page text + numbers</span></div>
+                    <div class="node"><strong>ChromaDB</strong><span>384-d · 1,000 / 200 chunks</span></div>
+                    <div class="node"><strong>OpenRouter</strong><span>GPT-4o-mini</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] uppercase tracking-[0.1em] text-paper/60">
+                <span>PDF in</span><span aria-hidden="true">→</span><span>extract</span><span aria-hidden="true">→</span>
+                <span>chunk</span><span aria-hidden="true">→</span><span>embed</span><span aria-hidden="true">→</span>
+                <span>retrieve</span><span aria-hidden="true">→</span><span>grounded answer</span>
+              </div>
+            </div>
+          </div>
+          <figcaption class="figure-caption">
+            <span>Reconstructed from the public repository README</span>
+            <span>No UI screenshot was supplied</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="shell">
+      <div class="case-layout">
+        <div class="case-aside">
+          <nav class="toc" aria-label="On this page">
+            <p class="toc__title">Case file index</p>
+            <a href="#overview" class="toc-link"><span class="toc-link__num">01</span> Overview</a>
+            <a href="#problem" class="toc-link"><span class="toc-link__num">02</span> Problem</a>
+            <a href="#solution" class="toc-link"><span class="toc-link__num">03</span> Solution</a>
+            <a href="#features" class="toc-link"><span class="toc-link__num">04</span> Features</a>
+            <a href="#architecture" class="toc-link"><span class="toc-link__num">05</span> Architecture</a>
+            <a href="#decisions" class="toc-link"><span class="toc-link__num">06</span> Decisions</a>
+            <a href="#data" class="toc-link"><span class="toc-link__num">07</span> Data model</a>
+            <a href="#challenges" class="toc-link"><span class="toc-link__num">08</span> Challenges</a>
+            <a href="#testing" class="toc-link"><span class="toc-link__num">09</span> Testing</a>
+            <a href="#future" class="toc-link"><span class="toc-link__num">10</span> Future work</a>
+          </nav>
+          <a href="https://github.com/codeb8624-hash/Summra-AI" target="_blank" rel="noopener noreferrer"
+            class="link-arrow mt-5">
+            Public repository
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"
+              aria-hidden="true">
+              <path stroke-linecap="square" d="M7 17L17 7M7 7h10v10" />
+            </svg>
+          </a>
+        </div>
+
+        <article>
+          <section id="overview" class="case-section">
+            <span class="case-section__index">01 / Overview</span>
+            <h2>One document, two jobs: understand it, then question it.</h2>
+            <div class="prose-dossier">
+              <p>
+                Summra AI is a personal Android application for working with long documents. It produces summaries in
+                four styles and turns a PDF into a small retrieval corpus that can answer follow-up questions.
+              </p>
+              <p>
+                The system is split in two. A native Kotlin app owns the reading experience, history, and local
+                persistence. A Python/FastAPI service owns PDF extraction, chunking, embeddings, vector search, and
+                calls to the language model.
+              </p>
+              <p>
+                The interesting part is not the summary screen. It is the contract between the two halves: the client
+                sends a document or a document ID, and the backend returns text that can be traced back to pages in
+                the original file.
+              </p>
+            </div>
+          </section>
+
+          <section id="problem" class="case-section">
+            <span class="case-section__index">02 / Problem</span>
+            <h2>A long PDF does not fit in a prompt.</h2>
+            <div class="prose-dossier">
+              <p>
+                Dense multi-page documents exceed a comfortable prompt budget, and sending the entire file every time
+                is slow, expensive, and difficult to ground. A summary can also hide the exact passage it came from,
+                which makes the result hard to trust.
+              </p>
+              <p>
+                The mobile constraint matters too. The app should keep a usable local record of what the user has
+                summarized, even when the network is unavailable, while the heavy processing stays on a machine that
+                can run embeddings and hold a persistent vector store.
+              </p>
+            </div>
+          </section>
+
+          <section id="solution" class="case-section">
+            <span class="case-section__index">03 / Solution</span>
+            <h2>Retrieve the relevant pages. Generate from those pages.</h2>
+            <div class="prose-dossier">
+              <p>
+                The backend extracts text from the PDF, splits it into 1,000-character chunks with 200 characters of
+                overlap, and embeds each chunk with the 384-dimensional <code>all-MiniLM-L6-v2</code> sentence
+                transformer. Chunks and metadata are stored in a persistent ChromaDB collection named
+                <code>summra_documents</code>.
+              </p>
+              <p>
+                A chat request carries a <code>documentId</code> and a question. The service retrieves matching chunks,
+                builds a bounded context, and asks OpenRouter-hosted GPT-4o-mini to answer from that context. The same
+                document index powers task generation for notes, quizzes, flashcards, important questions, and
+                explanations.
+              </p>
+              <div class="code-block">
+                <div class="code-block__bar"><span>Documented pipeline constants</span><span>README</span></div>
+                <pre tabindex="0" aria-label="Documented pipeline constants code sample"><code><span class="tok-com"># Retrieval configuration described in the public README</span>
+CHUNK_SIZE      = <span class="tok-str">1000</span>   <span class="tok-com"># characters</span>
+CHUNK_OVERLAP   = <span class="tok-str">200</span>    <span class="tok-com"># characters</span>
+EMBEDDING_MODEL = <span class="tok-str">"all-MiniLM-L6-v2"</span>
+EMBEDDING_DIM   = <span class="tok-str">384</span>
+COLLECTION      = <span class="tok-str">"summra_documents"</span>
+
+<span class="tok-com"># Metadata stored with every chunk</span>
+documentId, documentName, chunkId, pageNumber</code></pre>
+              </div>
+              <p class="callout">
+                <strong>Design rule:</strong> the model is not asked to remember the document. It is asked to read the
+                retrieved passages and answer within them.
+              </p>
+            </div>
+          </section>
+
+          <section id="features" class="case-section">
+            <span class="case-section__index">04 / Features</span>
+            <h2>What is built, and what is still a shell.</h2>
+            <div class="prose-dossier">
+              <p>
+                The README is unusually direct about screen status. That distinction is preserved here: complete
+                features are listed separately from placeholders and skeleton screens.
+              </p>
+              <h3>Complete</h3>
+              <ul>
+                <li>Text summarization up to 10,000 characters in four styles: concise, detailed, bullet points, and key facts.</li>
+                <li>PDF summarization with RAG-based chat and task generation.</li>
+                <li>Task modes for notes, quizzes, flashcards, important questions, explanations, and translation.</li>
+                <li>Summary history, bookmarks, deletion, and collections with a many-to-many join table.</li>
+                <li>System-aware light and dark theme with Android 12+ dynamic color support.</li>
+                <li>Profile statistics for total summaries and usage.</li>
+              </ul>
+              <h3>Placeholder or skeleton</h3>
+              <ul>
+                <li>Website summarization and YouTube summarization are present as disabled placeholders.</li>
+                <li>Summary detail, history, collections, settings, and profile are described as skeleton screens.</li>
+              </ul>
+              <p class="case-note">
+                <strong>Status note:</strong> this is a working personal build, not a finished store release. The case
+                file documents the implemented architecture, not a roadmap that has already shipped.
+              </p>
+            </div>
+          </section>
+
+          <section id="architecture" class="case-section">
+            <span class="case-section__index">05 / Architecture</span>
+            <h2>Clean boundaries on the client, service modules on the server.</h2>
+            <div class="prose-dossier">
+              <p>
+                The Android project follows MVVM with a clean-architecture package split: <code>ai</code>,
+                <code>data</code>, <code>domain</code>, and <code>ui</code>. Room is the local source of truth for
+                summaries and collections; Retrofit and OkHttp handle transport; Moshi models the wire format.
+              </p>
+              <p>
+                The backend is deliberately decomposed by responsibility: <code>pdf_service</code> extracts text,
+                <code>document_service</code> validates and chunks, <code>embedding_service</code> creates vectors,
+                <code>vector_service</code> owns ChromaDB, <code>rag_service</code> orchestrates retrieval, and
+                <code>chat_service</code> / <code>question_service</code> shape model output.
+              </p>
+              <div class="schema-list mt-6">
+                <div class="schema-item"><strong>POST /api/summarize</strong><span>text + style</span></div>
+                <div class="schema-item"><strong>POST /api/summarize/pdf</strong><span>multipart file + style</span></div>
+                <div class="schema-item"><strong>POST /api/pdf/chat</strong><span>documentId + question + history</span></div>
+                <div class="schema-item"><strong>POST /api/pdf/task</strong><span>documentId + taskType + language</span></div>
+                <div class="schema-item"><strong>GET /health</strong><span>service check</span></div>
+                <div class="schema-item"><strong>GET /</strong><span>health + version</span></div>
+              </div>
+            </div>
+          </section>
+
+          <section id="decisions" class="case-section">
+            <span class="case-section__index">06 / Technical decisions</span>
+            <h2>The choices that shaped the build.</h2>
+            <div class="prose-dossier">
+              <h3>RAG instead of a giant prompt</h3>
+              <p>
+                Chunking and retrieval keep the context bounded and make page-level citations possible. The overlap
+                protects meaning that would otherwise be cut at a chunk boundary.
+              </p>
+              <h3>Room as a first-class store</h3>
+              <p>
+                Summary history and collections are local data, not server data. Keeping them in Room means the
+                reading list survives a backend restart and does not depend on a network round trip.
+              </p>
+              <h3>Service modules over one large route file</h3>
+              <p>
+                PDF parsing, chunking, embeddings, vector storage, and prompting are separate modules. That keeps the
+                API routes thin and makes the retrieval pipeline testable at its boundaries.
+              </p>
+              <h3>Structured task types</h3>
+              <p>
+                Notes, quizzes, flashcards, and exam questions are different output contracts. Treating them as
+                explicit task types is clearer than asking for “something useful” and hoping the model infers the
+                format.
+              </p>
+              <h3>Credentials outside the repository</h3>
+              <p>
+                The OpenRouter key lives in a git-ignored <code>.env</code> file; Android build secrets are kept in
+                <code>local.properties</code>. Neither is committed.
+              </p>
+            </div>
+          </section>
+
+          <section id="data" class="case-section">
+            <span class="case-section__index">07 / Data model</span>
+            <h2>Local records on the phone, vectors on the server.</h2>
+            <div class="prose-dossier">
+              <p>
+                There are two stores with different jobs. Room holds user-facing summaries and collections. ChromaDB
+                holds the embedded document chunks and the metadata needed to cite them.
+              </p>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                <div class="border border-ink bg-paper p-5">
+                  <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-vermilionDark">Room / SQLite</p>
+                  <div class="schema-list mt-2 !grid-cols-1">
+                    <div class="schema-item"><strong>summaries</strong><span>content · style · bookmark</span></div>
+                    <div class="schema-item"><strong>collections</strong><span>name · description</span></div>
+                    <div class="schema-item"><strong>collection_summary_cross_ref</strong><span>many-to-many</span></div>
+                  </div>
+                </div>
+                <div class="border border-ink bg-paper p-5">
+                  <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-vermilionDark">ChromaDB</p>
+                  <div class="schema-list mt-2 !grid-cols-1">
+                    <div class="schema-item"><strong>summra_documents</strong><span>vector collection</span></div>
+                    <div class="schema-item"><strong>documentId</strong><span>document boundary</span></div>
+                    <div class="schema-item"><strong>chunkId · pageNumber</strong><span>citation metadata</span></div>
+                  </div>
+                </div>
+              </div>
+              <p class="case-note mt-6">
+                <strong>Evidence limit:</strong> the public repository does not include a SQL schema dump or migration
+                history. Table names and purposes above come from the README. No column-level DDL is claimed.
+              </p>
+            </div>
+          </section>
+
+          <section id="challenges" class="case-section">
+            <span class="case-section__index">08 / Challenges</span>
+            <h2>Grounding, boundaries, and a moving target.</h2>
+            <div class="prose-dossier">
+              <h3>Keeping answers attached to pages</h3>
+              <p>
+                Retrieval is only useful if the answer can point back to the source. Storing <code>pageNumber</code>
+                with each chunk makes that possible, but the UI still has to present sources without overwhelming the
+                answer.
+              </p>
+              <h3>Chunk boundaries</h3>
+              <p>
+                A fixed character window is simple and predictable, but it can split a sentence or a definition. The
+                200-character overlap is a pragmatic mitigation, not a semantic parser.
+              </p>
+              <h3>Configuration friction</h3>
+              <p>
+                The Android client points at a backend address configured in <code>AIConfig.kt</code> and
+                <code>RetrofitClient.kt</code>. A hard-coded development IP is workable on a local network and awkward
+                everywhere else; it is a deployment constraint, not a hidden feature.
+              </p>
+              <h3>Partial UI</h3>
+              <p>
+                Several screens are skeletons. The backend pipeline is further along than the surrounding app shell,
+                and the case file reflects that imbalance instead of presenting the app as complete.
+              </p>
+            </div>
+          </section>
+
+          <section id="testing" class="case-section">
+            <span class="case-section__index">09 / Testing</span>
+            <h2>What was actually verified.</h2>
+            <div class="prose-dossier">
+              <p>
+                The README records one concrete verification event: after fixing a brace imbalance in
+                <code>YoutubeSummaryScreen</code>, <code>./gradlew assembleDebug</code> passed on 3 July 2026.
+              </p>
+              <p>
+                There is no automated Android test suite or backend test suite documented in the repository. That is a
+                real gap. The retrieval pipeline deserves unit tests around chunking, metadata retention, and route
+                validation before it is treated as production software.
+              </p>
+              <div class="case-note">
+                <strong>Verified:</strong> debug build passes after the documented fix.<br>
+                <strong>Not verified:</strong> end-to-end retrieval quality, model answer accuracy, or automated
+                regression coverage.
+              </div>
+            </div>
+          </section>
+
+          <section id="future" class="case-section">
+            <span class="case-section__index">10 / Future work</span>
+            <h2>Finish the shell, then measure the retrieval.</h2>
+            <div class="prose-dossier">
+              <ul>
+                <li>Complete the skeleton screens for history, collections, detail, settings, and profile.</li>
+                <li>Finish website and YouTube summarization, both currently placeholder flows.</li>
+                <li>Replace the hard-coded backend address with configurable environment profiles.</li>
+                <li>Add unit tests for chunking, metadata, and prompt assembly; add route tests for the FastAPI service.</li>
+                <li>Measure retrieval quality with a small labelled question set before tuning chunk size or model choice.</li>
+              </ul>
+              <p>
+                The public repository is the source of truth for current status:
+                <a href="https://github.com/codeb8624-hash/Summra-AI" target="_blank" rel="noopener noreferrer">github.com/codeb8624-hash/Summra-AI</a>.
+              </p>
+            </div>
+          </section>
+
+          <a href="svm-school-management-system.html" class="next-project mt-14">
+            <span>
+              <span class="next-project__label">Next case file / 02</span>
+              <span class="next-project__title">SVM School Management System</span>
+            </span>
+            <span class="next-project__arrow" aria-hidden="true">→</span>
+          </a>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="border-t border-ink bg-ink text-paper py-10 mt-16">
+    <div class="shell grid grid-cols-1 md:grid-cols-12 gap-8">
+      <div class="md:col-span-5">
+        <a href="../index.html" class="inline-flex items-center gap-3">
+          <span
+            class="w-9 h-9 bg-paper text-ink font-mono font-bold text-sm flex items-center justify-center rounded-md">YS</span>
+          <span class="font-display text-sm font-bold tracking-tight">YUG SATHAVARA</span>
+        </a>
+        <p class="mt-4 max-w-[36ch] text-sm leading-relaxed text-paper/60">
+          Full-stack developer in Anand, Gujarat. Backend systems, retrieval pipelines, and operational software.
+        </p>
+      </div>
+
+      <nav aria-label="Footer" class="md:col-span-4">
+        <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-paper/60">Index</p>
+        <div class="mt-3 grid grid-cols-2 gap-x-6">
+          <a href="../index.html#work" class="inline-flex min-h-[44px] items-center font-mono text-xs uppercase tracking-wider text-paper/75 hover:text-amber">Work</a>
+          <a href="../index.html#engineering" class="inline-flex min-h-[44px] items-center font-mono text-xs uppercase tracking-wider text-paper/75 hover:text-amber">Engineering</a>
+          <a href="../index.html#about" class="inline-flex min-h-[44px] items-center font-mono text-xs uppercase tracking-wider text-paper/75 hover:text-amber">About</a>
+          <a href="../index.html#contact" class="inline-flex min-h-[44px] items-center font-mono text-xs uppercase tracking-wider text-paper/75 hover:text-amber">Contact</a>
+          <a href="../resume.html" class="inline-flex min-h-[44px] items-center font-mono text-xs uppercase tracking-wider text-paper/75 hover:text-amber">Résumé</a>
+          <a href="https://github.com/codeb8624-hash" target="_blank" rel="noopener noreferrer"
+            class="inline-flex min-h-[44px] items-center font-mono text-xs uppercase tracking-wider text-paper/75 hover:text-amber">GitHub ↗</a>
+        </div>
+      </nav>
+
+      <div class="md:col-span-3">
+        <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-paper/60">Colophon</p>
+        <p class="mt-3 text-xs leading-relaxed text-paper/60">
+          Semantic HTML, compiled Tailwind, and a FastAPI backend. Set in Space Grotesk, Plus Jakarta Sans, and
+          JetBrains Mono.
+        </p>
+        <p class="mt-4 font-mono text-[10px] uppercase tracking-wider text-paper/60">
+          © <span id="currentYear">2026</span> Yug Sathavara
+        </p>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>

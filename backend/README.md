@@ -2,7 +2,7 @@
 
 Modular FastAPI backend for Yug Sathavara's portfolio. It serves truthful project data, accepts validated inquiries, exposes a JWT-protected admin workflow, and records privacy-safe telemetry and audit trails.
 
-> The frontend in the repository root is API-aware: when `window.PORTFOLIO_API_BASE` is configured and the API is reachable, it loads projects, submits inquiries, and records views. Without a configured base, or when the API is unreachable, it makes no unnecessary request and falls back to built-in project cards and a prefilled email draft. The backend has not been deployed. There are no live demo URLs for the portfolio projects.
+> The frontend in the repository root is API-aware: when `window.PORTFOLIO_API_BASE` is configured and the API is reachable, it loads projects, submits inquiries, and records views. Without a configured base, or when the API is unreachable, it makes no unnecessary request and falls back to the static project ledger and a prefilled email draft. The backend has not been deployed. There are no live demo URLs for the portfolio projects.
 
 ## Stack
 
@@ -115,12 +115,12 @@ Interactive docs are available at `http://127.0.0.1:8000/docs` in development. T
 The frontend resolves its API base as follows:
 
 1. `window.PORTFOLIO_API_BASE`, when set before the main inline script. A bare origin gets `/api/v1` appended; an `/api` ending gets `/v1`; an existing `/api/v1` path is preserved. Root-relative (`/api/v1`), `http:`, and `https:` values are accepted; malformed or ambiguous values disable API access.
-2. If no base is configured, API access stays disabled. The page makes no `/api/v1` request, uses the built-in project cards, and turns the composer into a prefilled email flow. For same-origin API hosting, set `window.PORTFOLIO_API_BASE = '/api/v1'`.
+2. If no base is configured, API access stays disabled. The page makes no `/api/v1` request, uses the static project ledger, and turns the composer into a prefilled email flow. For same-origin API hosting, set `window.PORTFOLIO_API_BASE = '/api/v1'`.
 
 Integration behavior:
 
-- `GET /api/v1/projects` is fetched once on load with `cache: 'no-store'` and an 8-second timeout. Records are validated, sorted by `display_order`, merged with curated modal copy by slug, and rendered with `createElement`/`textContent`. The static cards remain in the HTML as the no-JS/offline fallback; if the request fails, they stay in place.
-- Category and visibility filters run after rendering and preserve the user's selection, and keyboard focus, across an in-flight request.
+- `GET /api/v1/projects` is fetched once on load with `cache: 'no-store'` and an 8-second timeout. Records are validated, sorted by `display_order`, and used to patch the curated ledger rows by slug through `data-field` hooks with `textContent` and validated URLs. The static rows remain in the HTML as the no-JS/offline fallback; if the request fails, they stay in place and the layout is untouched.
+- Case links point to durable `work/*.html` pages. Clicking one sends at most one telemetry view per slug per page load, and only after the project fetch succeeded.
 - `POST /api/v1/telemetry/view` fires once per project slug per page load, only after a successful project fetch; failures are silent.
 - `POST /api/v1/inquiries` sends only `name`, `email`, and `message`. The button enters a busy state, is disabled during the request and any `429` cooldown, and `422` locators are mapped back to the matching fields.
 - `422`, `429`, non-2xx, timeout, and network failures render a status message with a prefilled `mailto:` fallback; submitted values are preserved unless the API returns `201`.
@@ -167,9 +167,9 @@ cd backend
 python -m pytest -v
 ```
 
-Current local result: **72 passed** on Python 3.14.7. Coverage includes health, project filters, inquiry validation, idempotent seeding, login/refresh, `401`/`403`, admin CRUD, audit logs, daily telemetry deduplication, XSS/SQLi inputs, malformed/expired/tampered/`alg=none` JWTs, token-type confusion, brute-force/spam `429`s, CORS (including exposed `Retry-After`), security headers, mass assignment, sanitized validation errors, live XAMPP MySQL connectivity, table creation, pooling, and sanitized database-failure `503`s.
+Current local result: **71 passed, 1 skipped** (72 collected) on Python 3.14.7. The skip is the optional live MySQL integration test when XAMPP is unavailable. Coverage includes health, project listing and filters, inquiry validation, idempotent seeding, login/refresh, `401`/`403`, admin CRUD, audit logs, daily telemetry deduplication, XSS/SQLi inputs, malformed/expired/tampered/`alg=none` JWTs, token-type confusion, brute-force/spam `429`s, CORS (including exposed `Retry-After`), security headers, mass assignment, sanitized validation errors, live XAMPP MySQL connectivity, table creation, pooling, and sanitized database-failure `503`s.
 
-Browser integration was verified separately in Chromium against the live API and static server: project rendering, category/visibility filters, modal telemetry, inquiry `201`/`422`/`429`/network paths, `503` project fallback, no-JS/print layouts, zero console errors, and no broken internal anchors all passed (12/12 integration checks plus 5/5 race checks). The static-only path also passed 2/2 checks with zero API requests, zero console/page errors, and the email-composer fallback.
+Browser integration was verified separately in Chromium against the live API and static server. All 11 checks passed: live API patch, case navigation plus telemetry, inquiry `201`, `422`, `429`, network fallback, project `503` fallback, the no-API static path, no-JS behavior, case-file structure and truthful links, and the résumé/mobile-nav checks. The static-only path made zero API requests with zero console/page errors.
 
 ## Production notes
 
@@ -177,5 +177,5 @@ Browser integration was verified separately in Chromium against the live API and
 - XAMPP MySQL on port `3307` is the local default. Use PostgreSQL (or a managed MySQL instance) with migrations (e.g., Alembic) before evolving production schemas; `create_all` is startup convenience, not a migration strategy.
 - The live database test uses the throwaway `portfolio_db_test` schema and drops it afterwards. It skips only when `127.0.0.1:3307` is unreachable; start XAMPP MySQL before running the full suite if you want that integration test to execute.
 - The rate limiter is **per process**. Use a shared store such as Redis for multi-instance deployments. It currently keys on the direct socket peer; behind a reverse proxy, add trusted-proxy handling before relying on per-client limits.
-- Keep the backend seed, fallback project cards, and curated `projectDetails` synchronized. The API is the runtime source of truth when configured and reachable; the static cards must match it for no-JS, unconfigured, and offline visitors.
+- Keep the backend seed, static ledger rows, and case files synchronized. The API is the runtime source of truth when configured and reachable; the static rows must match it for no-JS, unconfigured, and offline visitors.
 - Do not add unverified repository or demo URLs. Private projects must remain `repo_url = null`.
