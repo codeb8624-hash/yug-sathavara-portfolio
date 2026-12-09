@@ -64,7 +64,7 @@
   }
 
   function initReveal() {
-    const elements = Array.from(document.querySelectorAll('.reveal-up'));
+    const elements = Array.from(document.querySelectorAll('.reveal-up, .reveal-figure'));
     if (!elements.length) return;
 
     if (prefersReducedMotion.matches || !('IntersectionObserver' in window)) {
@@ -72,11 +72,26 @@
       return;
     }
 
+    const hasExplicitDelay = element =>
+      element.classList.contains('delay-100') ||
+      element.classList.contains('delay-200') ||
+      element.classList.contains('delay-300');
+
     const observer = new IntersectionObserver((entries, instance) => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-visible');
-        instance.unobserve(entry.target);
+      const batch = entries
+        .filter(entry => entry.isIntersecting)
+        .sort((a, b) =>
+          a.boundingClientRect.top - b.boundingClientRect.top ||
+          a.boundingClientRect.left - b.boundingClientRect.left);
+
+      batch.forEach((entry, index) => {
+        const element = entry.target;
+        if (batch.length > 1 && !hasExplicitDelay(element)) {
+          const delay = Math.min(index * 55, 220);
+          element.style.setProperty('--reveal-delay', `${delay}ms`);
+        }
+        element.classList.add('is-visible');
+        instance.unobserve(element);
       });
     }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
 
@@ -109,12 +124,24 @@
       input.remove();
     }
     showToast(copied ? successMessage : `Copy failed. Select and copy manually: ${text}`);
+    return copied;
   }
 
   function initCopyButtons() {
     document.querySelectorAll('[data-copy]').forEach(button => {
-      button.addEventListener('click', () => {
-        copyToClipboard(button.dataset.copy, button.dataset.copyMsg || 'Copied.');
+      let resetTimer;
+      button.addEventListener('click', async () => {
+        const copied = await copyToClipboard(
+          button.dataset.copy,
+          button.dataset.copyMsg || 'Copied.'
+        );
+        if (!copied) return;
+
+        window.clearTimeout(resetTimer);
+        button.classList.remove('is-copied');
+        void button.offsetWidth;
+        button.classList.add('is-copied');
+        resetTimer = window.setTimeout(() => button.classList.remove('is-copied'), 1200);
       });
     });
   }
