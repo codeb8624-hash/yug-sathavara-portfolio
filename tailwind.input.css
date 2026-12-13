@@ -1922,3 +1922,44 @@
     padding-block: 2rem !important;
   }
 }
+
+
+/* Decorative Three.js hero field — never required for content or navigation. */
+.hero {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero > .shell {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-3d {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.56;
+}
+
+@media (max-width: 767px) {
+  .hero-3d {
+    opacity: 0.22;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-3d {
+    opacity: 0.3;
+  }
+}
+
+@media print {
+  .hero-3d {
+    display: none !important;
+  }
+}

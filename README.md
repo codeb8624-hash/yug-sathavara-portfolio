@@ -36,6 +36,7 @@ The site is API-aware but fully usable as a static deployment. Project case file
 - **Résumé:** `resume.html` prints to one A4 page and links to a generated PDF built from verified facts.
 - **Mobile navigation:** disclosure drawer with `aria-expanded`, accurate labels, outside-click and `Escape` close, and focus return.
 - **Motion with control:** masked hero lines, one-time reveals, tactile hovers; reduced-motion users get static content.
+- **Three.js hero field (progressive enhancement):** a lightweight wireframe/orbit visualization with subtle pointer response; it is decorative, pauses when the tab is hidden, renders a still frame for reduced-motion users, and leaves the hero intact when WebGL is unavailable.
 - **Resilience:** content remains visible with JavaScript disabled, when the API is not configured or unreachable, and in print.
 - **Accessibility:** skip link, visible focus rings, 44px targets, AA contrast, labelled fields, status live regions, and a focusable code block.
 - **Performance:** self-hosted variable fonts, no third-party font requests, CLS 0, and no horizontal overflow from 320–1440px.

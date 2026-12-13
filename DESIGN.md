@@ -211,3 +211,13 @@ The result should read as “engineer’s field notebook, art-directed” — wa
 - An unconfigured static deployment must not call `/api/v1` or surface API errors. It uses the built-in cards and the email composer without console noise; same-origin API hosting is enabled explicitly.
 - No placeholder names, fake companies, dead Unsplash links, or filler copy such as “Scroll to explore.”
 - No AI copywriting clichés: “Elevate,” “Seamless,” “Unleash,” “Next-Gen,” “Revolutionize.”
+
+
+### Three-dimensional hero field
+
+- The home hero may include a decorative Three.js wireframe/orbit field, positioned behind all readable content.
+- Use only the existing paper, ink, ash, and deep-vermilion palette. No glow, gradient, or glass treatment.
+- The scene is non-interactive decoration: it never captures pointer input or changes page content.
+- Keep the render budget low (capped pixel ratio and frame rate), pause when the tab is hidden, and render a static frame for reduced-motion users.
+- If WebGL or the module CDN is unavailable, the hero content and navigation remain fully usable with no error UI.
+- Hide the canvas in print and reduce its opacity on narrow screens.
