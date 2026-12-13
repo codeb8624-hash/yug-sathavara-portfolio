@@ -1,8 +1,13 @@
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js';
+let THREE;
+try {
+  THREE = await import('https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js');
+} catch (error) {
+  // The CDN is optional; the static hero remains available offline.
+}
 
 const canvas = document.querySelector('[data-hero-3d]');
 const hero = canvas?.closest('.hero');
-if (!canvas || !hero) {
+if (!canvas || !hero || !THREE) {
   // The rest of the portfolio remains fully usable without this enhancement.
 } else {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -112,6 +117,8 @@ if (!canvas || !hero) {
       camera.updateProjectionMatrix();
       field.position.x = Math.min(2.65, Math.max(0.72, (width / height) * 1.55));
       field.position.y = width < 640 ? 0.35 : 0.05;
+      camera.position.set(field.position.x, field.position.y, 7.8);
+      camera.lookAt(field.position);
       render();
     };
 
@@ -126,8 +133,9 @@ if (!canvas || !hero) {
         pointerY += (targetY - pointerY) * 0.035;
         field.rotation.y += 0.0018;
         field.rotation.x += 0.0008;
-        field.rotation.y += pointerX * 0.0007;
-        field.rotation.x += pointerY * 0.0005;
+        camera.position.x = field.position.x + pointerX * 0.12;
+        camera.position.y = field.position.y + pointerY * 0.08;
+        camera.lookAt(field.position);
         orbitA.rotation.z += 0.0005;
         orbitB.rotation.x -= 0.00035;
         render();
@@ -173,7 +181,8 @@ if (!canvas || !hero) {
     });
 
     if ('ResizeObserver' in window) {
-      new ResizeObserver(resize).observe(hero);
+      const resizeObserver = new ResizeObserver(resize);
+      resizeObserver.observe(hero);
     } else {
       window.addEventListener('resize', resize, { passive: true });
     }
