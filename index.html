@@ -77,6 +77,7 @@
   <!-- Rebuild styles.css after editing classes: npx tailwindcss@3.4.17 -c tailwind.config.js -i tailwind.input.css -o styles.css --minify -->
   <link rel="stylesheet" href="styles.css">
   <script src="site.js" defer></script>
+  <script type="module" src="hero-3d.js"></script>
 
   <noscript>
     <style>
@@ -180,6 +181,7 @@
 
   <main id="main-content" tabindex="-1">
     <section class="hero" aria-labelledby="hero-title">
+      <canvas class="hero-3d" data-hero-3d aria-hidden="true"></canvas>
       <div class="shell">
         <div class="hero-meta hero-enter enter-d-1">
           <span>Portfolio / 2026</span>
